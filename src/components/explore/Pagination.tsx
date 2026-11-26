@@ -1,4 +1,5 @@
 import { CaretLeft, CaretRight } from "@phosphor-icons/react"
+import { useT } from "@/i18n"
 
 interface PageItemPage {
   type: "page"
@@ -52,6 +53,7 @@ export default function Pagination({
   pageCount,
   onPageChange,
 }: PaginationProps) {
+  const t = useT()
   const items = buildPageItems(currentPage, pageCount)
 
   const pageButton = (active: boolean) =>
@@ -66,13 +68,13 @@ export default function Pagination({
 
   return (
     <div className="mt-10 flex justify-center">
-      <nav aria-label="Phân trang" className="flex items-center gap-2">
+      <nav aria-label={t("common.pagination")} className="flex items-center gap-2">
         <button
           type="button"
           className={arrowButton}
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          aria-label="Trang trước"
+          aria-label={t("common.previousPage")}
         >
           <CaretLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -93,7 +95,7 @@ export default function Pagination({
               className={pageButton(item.page === currentPage)}
               onClick={() => onPageChange(item.page)}
               aria-current={item.page === currentPage ? "page" : undefined}
-              aria-label={`Trang ${item.page}`}
+              aria-label={t("common.pageNumber", { page: item.page })}
             >
               {item.page}
             </button>
@@ -105,7 +107,7 @@ export default function Pagination({
           className={arrowButton}
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === pageCount}
-          aria-label="Trang sau"
+          aria-label={t("common.nextPage")}
         >
           <CaretRight className="h-4 w-4" aria-hidden="true" />
         </button>

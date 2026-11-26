@@ -5,6 +5,8 @@ import { homepageImageByKey } from "@/data/homepageImages"
 import { loadPublishedTours } from "@/data/toursRepository"
 import { navigateTo } from "@/lib/useHashRoute"
 import MediaImage from "@/lib/MediaImage"
+import { useT } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
 function goRegion(event: { preventDefault(): void }, slug: RegionSlug) {
   event.preventDefault()
@@ -14,29 +16,30 @@ function goRegion(event: { preventDefault(): void }, slug: RegionSlug) {
 const otherRegionConfig: Record<
   string,
   {
-    placeholderText: string
+    placeholderText: MessageKey
     placeholderBoxClass: string
-    description: string
+    description: MessageKey
   }
 > = {
   "mien-bac": {
-    placeholderText: "Ảnh Miền Bắc",
+    placeholderText: "home.regions.northPhoto",
     placeholderBoxClass: "bg-[#EAF4FF] border-[#1971C2]/40 text-[#1971C2]",
-    description: "Núi cao, làng nghề, vịnh đảo và phiên chợ vùng cao.",
+    description: "home.regions.northDescription",
   },
   "mien-trung": {
-    placeholderText: "Ảnh Miền Trung",
+    placeholderText: "home.regions.centralPhoto",
     placeholderBoxClass: "bg-[#FFEDE5] border-[#C2410C]/40 text-[#C2410C]",
-    description: "Di sản, hang động, phố cổ và dải biển nhiều nắng.",
+    description: "home.regions.centralDescription",
   },
   "mien-nam": {
-    placeholderText: "Ảnh Miền Nam",
+    placeholderText: "home.regions.southPhoto",
     placeholderBoxClass: "bg-[#FFF4D6] border-[#B7791F]/40 text-[#8A5A00]",
-    description: "Rừng ngập mặn, đảo xa và miền sông nước trù phú.",
+    description: "home.regions.southDescription",
   },
 }
 
 export default function RegionExplorer() {
+  const t = useT()
   const [counts, setCounts] = useState<Record<string, number>>({})
 
   useEffect(() => {
@@ -56,7 +59,7 @@ export default function RegionExplorer() {
   }, [])
 
   const count = (slug: string) =>
-    counts[slug] !== undefined ? `${counts[slug]} tour` : "Xem tour"
+    counts[slug] !== undefined ? t("home.regions.tourCount", { count: counts[slug] }) : t("home.regions.viewTours")
   const [home, ...others] = regions
 
   return (
@@ -64,9 +67,9 @@ export default function RegionExplorer() {
       aria-labelledby="region-title"
       className="page-container pb-16 lg:pb-24"
     >
-      <p className="t-eyebrow !text-lake">KHÁM PHÁ THEO VÙNG</p>
+      <p className="t-eyebrow !text-lake">{t("home.regions.eyebrow")}</p>
       <h2 id="region-title" className="t-h2 text-ink">
-        Khám phá Việt Nam qua từng vùng miền
+        {t("home.regions.heading")}
       </h2>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[616fr_632fr] lg:gap-8">
@@ -78,7 +81,7 @@ export default function RegionExplorer() {
         >
           <MediaImage
             src={homepageImageByKey.konPringVillage} slug="kon-pring-village"
-            alt="Làng Kon Pring giữa rừng thông, Măng Đen, Kon Tum"
+            alt={t("home.regions.konPringAlt")}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -86,7 +89,7 @@ export default function RegionExplorer() {
           {/* Desktop bottom overlay panel */}
           <div className="relative hidden bg-paper/95 p-6 lg:block lg:p-8">
             <p className="t-caption font-bold uppercase tracking-[0.8px] text-forest">
-              VÙNG NHÀ · {count(home.slug)}
+              {t("home.regions.homeLabel", { count: count(home.slug) })}
             </p>
             <h3 className="t-h3 mt-1 text-[32px] font-bold leading-[42px] text-ink">
               {home.name}
@@ -95,7 +98,7 @@ export default function RegionExplorer() {
               {home.characterisation}
             </p>
             <p className="mt-2 text-xs text-subtle">
-              Ảnh: làng Kon Pring, Kon Tum
+              {t("home.regions.homePhotoCaption")}
             </p>
           </div>
           {/* Mobile bottom overlay panel */}
@@ -104,7 +107,7 @@ export default function RegionExplorer() {
               {home.name}
             </h3>
             <p className="mt-1 text-sm text-body">
-              {count(home.slug)} · Rừng già, thác nước, cồng chiêng
+              {count(home.slug)} · {t("home.regions.homeShort")}
             </p>
           </div>
         </a>
@@ -112,11 +115,8 @@ export default function RegionExplorer() {
         {/* Desktop: 3 tinted horizontal cards */}
         <ul className="m-0 hidden list-none flex-col gap-4 p-0 lg:flex">
           {others.map((region) => {
-            const conf = otherRegionConfig[region.slug] ?? {
-              placeholderText: `Ảnh ${region.name}`,
-              placeholderBoxClass: "bg-leaf border-line text-forest",
-              description: region.characterisation,
-            }
+            const conf = otherRegionConfig[region.slug]
+            const description = conf ? t(conf.description) : region.characterisation
             return (
               <li key={region.slug} className="flex-1">
                 <a
@@ -127,7 +127,7 @@ export default function RegionExplorer() {
                   <MediaImage
                     src={region.image}
                     slug={region.slug}
-                    alt={`Ảnh ${region.name}`}
+                    alt={t("home.regions.photoOf", { region: region.name })}
                     className="h-[112px] w-[160px] shrink-0 rounded-photo object-cover"
                   />
                   <div className="min-w-0 flex-1 py-1">
@@ -135,7 +135,7 @@ export default function RegionExplorer() {
                       {region.name}
                     </h3>
                     <p className="mt-1 text-[15px] leading-[22px] text-subtle">
-                      {conf.description}
+                      {description}
                     </p>
                   </div>
                   <span className="shrink-0 pr-6 text-right font-bold text-forest">

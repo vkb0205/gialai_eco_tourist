@@ -1,4 +1,6 @@
 import type { RegionSlug } from "./regions"
+import { translate } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
 /**
  * ============================================================================
@@ -73,7 +75,7 @@ const IMG_BUS =
 const IMG_PICKUP =
   "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=900&q=80"
 
-export const vehicles: Vehicle[] = [
+const vehicleData: Vehicle[] = [
   // Sedans
   {
     id: 1,
@@ -89,9 +91,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-trung", "mien-nam"],
     image: IMG_SEDAN,
-    blurb:
-      "Sedan nhỏ gọn, tiết kiệm nhiên liệu - lý cho di chuyển 2-4 khách trong thành phố và cung đường ngắn.",
-    features: ["Điều hòa", "Bluetooth", "Cản lăn"],
+    blurb: "",
+    features: [],
     b2bCapable: false,
   },
   {
@@ -108,9 +109,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-trung"],
     image: IMG_SEDAN,
-    blurb:
-      "Sedan hạng A giá mềm, rộng ghế sau - phù hợp đưa đón sân bay Pleiku và chuyến ngắn.",
-    features: ["Điều hòa", "Camera lùi", "Bluetooth"],
+    blurb: "",
+    features: [],
     b2bCapable: false,
   },
   {
@@ -127,9 +127,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-nam"],
     image: IMG_SEDAN,
-    blurb:
-      "Sedan hạng C cao cấp, chạy êm và tiết kiệm - cho khách cần sự thoải mái trên đường dài.",
-    features: ["Điều hòa tự động", "Camera 360", "Cruise control"],
+    blurb: "",
+    features: [],
     b2bCapable: false,
   },
 
@@ -148,9 +147,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["mien-bac", "tay-nguyen"],
     image: IMG_SUV,
-    blurb:
-      "SUV 7 chỗ gầm cao, vượt đèo dốc Tây Bắc an toàn - tài xế địa phương am hiểu cung đường núi.",
-    features: ["7 chỗ", "Gầm cao", "4WD", "Điều hòa 2 vùng"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
@@ -167,9 +165,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-trung"],
     image: IMG_SUV,
-    blurb:
-      "MPV 7 chỗ rộng rãi, ghế xếp gọn - linh hoạt cho gia đình hoặc nhóm nhỏ 5-7 người.",
-    features: ["7 chỗ", "Ghế da", "Cửa lùa"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
@@ -186,9 +183,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["mien-bac", "tay-nguyen", "mien-nam"],
     image: IMG_SUV,
-    blurb:
-      "SUV cao cấp 4WD, sức kéo mạnh và khung gầm vững - cho những chuyến phiêu lưu đường xa.",
-    features: ["7 chỗ", "4WD", "Lane assist", "Điều hòa 3 vùng"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
 
@@ -207,9 +203,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-trung", "mien-nam"],
     image: IMG_VAN,
-    blurb:
-      "MPV 8 chỗ hybrid, rộng và tiết kiệm - xe phổ dụng nhất cho nhóm 6-8 khách thuê kèm tài xế.",
-    features: ["8 chỗ", "Hybrid", "Điều hòa sau"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
@@ -226,9 +221,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac", "mien-trung", "mien-nam"],
     image: IMG_VAN,
-    blurb:
-      "Van 12 chỗ chở - phổ biến cho đoàn 10-12 khách, có tài xế am hiểu tuyến đường.",
-    features: ["12 chỗ", "Khoang hành lý riêng", "Điều hòa cả xe"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
@@ -245,9 +239,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac", "mien-trung", "mien-nam"],
     image: IMG_VAN,
-    blurb:
-      "Van 16 chỗ cao cấp, ghế ngả và đọc đèn - cho đoàn công tác hoặc nhóm 14-16 người.",
-    features: ["16 chỗ", "Ghế ngả", "Đọc đèn", "USB sạc"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
 
@@ -266,9 +259,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac", "mien-trung", "mien-nam"],
     image: IMG_MINIBUS,
-    blurb:
-      "Minibus 19 chỗ cao cấp - thường dùng cho đoàn công tác, team building, sự kiện B2B.",
-    features: ["19 chỗ", "Ghế da ngả", "Màn hình DVD", "Tủ lạnh nhỏ"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
@@ -285,9 +277,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac", "mien-trung", "mien-nam"],
     image: IMG_MINIBUS,
-    blurb:
-      "Minibus 24 chỗ - giải pháp trung chuyển cho đoàn 20-24 khách giữa các điểm tham quan.",
-    features: ["24 chỗ", "Khoang hành lý lớn", "Điều hòa mạnh"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
 
@@ -295,7 +286,7 @@ export const vehicles: Vehicle[] = [
   {
     id: 12,
     slug: "hyundai-county-29",
-    name: "Hyundai County 29 chỗ",
+    name: "Hyundai County",
     brand: "Hyundai",
     category: "bus",
     seats: 29,
@@ -306,15 +297,14 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac", "mien-trung", "mien-nam"],
     image: IMG_BUS,
-    blurb:
-      "Xe buýt 29 chỗ - standard cho đoàn lớn 25-29 khách, phù hợp charter tour và trung chuyển dài.",
-    features: ["29 chỗ", "Khoang hành lý hầm", "Điều hòa cả xe", "Micro"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
     id: 13,
     slug: "hyundai-universe-45",
-    name: "Hyundai Universe 45 chỗ",
+    name: "Hyundai Universe",
     brand: "Hyundai",
     category: "bus",
     seats: 45,
@@ -325,15 +315,14 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac", "mien-trung", "mien-nam"],
     image: IMG_BUS,
-    blurb:
-      "Xe giường nằm 45 chỗ - chuyên cung đường dài Bắc-Nam, charter đoàn 40+ khách, có phụ xe.",
-    features: ["45 chỗ giường nằm", "Hầm hành lý lớn", "WC (tùy xe)", "Phụ xe"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
     id: 14,
     slug: "thaco-kinglong-35",
-    name: "Thaco Kinglong 35 chỗ",
+    name: "Thaco Kinglong",
     brand: "Thaco",
     category: "bus",
     seats: 35,
@@ -344,9 +333,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac", "mien-trung", "mien-nam"],
     image: IMG_BUS,
-    blurb:
-      "Xe khách 35 chỗ ghế ngồi - cho đoàn tham quan 30-35 khách, thường đặt cho tour trọn gói.",
-    features: ["35 chỗ ghế ngồi", "Điều hòa", "Màn hình LED", "Khoang hành lý hầm"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
 
@@ -365,9 +353,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac"],
     image: IMG_PICKUP,
-    blurb:
-      "Bán tải 5 chỗ 4WD - chở hành lý cồng kềnh, lội nước nhẹ, cho những chuyến off-road Tây Nguyên.",
-    features: ["4WD", "Thùng chở đồ", "Off-road", "5 chỗ"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
@@ -384,9 +371,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "co-tai-xe",
     regionSlugs: ["tay-nguyen", "mien-bac"],
     image: IMG_PICKUP,
-    blurb:
-      "Bán tải 5 chỗ giá tốt - cho nhóm nhỏ cần chở thiết bị cắm trại hoặc trekking.",
-    features: ["4WD", "Thùng chở đồ", "5 chỗ"],
+    blurb: "",
+    features: [],
     b2bCapable: true,
   },
   {
@@ -403,9 +389,8 @@ export const vehicles: Vehicle[] = [
     driverOption: "tu-lai",
     regionSlugs: ["tay-nguyen", "mien-nam"],
     image: IMG_SEDAN,
-    blurb:
-      "Sedan hạng A giá rẻ, tự lái - cho khách có GPLX B2, muốn tự do khám phá Pleiku và xung quanh.",
-    features: ["Tự lái", "GPS", "Camera lùi"],
+    blurb: "",
+    features: [],
     b2bCapable: false,
   },
   {
@@ -422,9 +407,53 @@ export const vehicles: Vehicle[] = [
     driverOption: "tu-lai",
     regionSlugs: ["tay-nguyen", "mien-nam", "mien-trung"],
     image: IMG_SUV,
-    blurb:
-      "Hatchback/SUV gầm cao hạng A, tự lái - tiết kiệm và dễ xử lý cho cung đường thành phố.",
-    features: ["Tự lái", "GPS", "Camera 360", "Apple CarPlay"],
+    blurb: "",
+    features: [],
     b2bCapable: false,
   },
 ]
+
+const vehicleMessageKeys: Record<string, { blurb: MessageKey; features: MessageKey; name?: MessageKey }> = {
+  "toyota-vios": { blurb: "vehicleData.toyotaVios.blurb", features: "vehicleData.toyotaVios.features" },
+  "hyundai-accent": { blurb: "vehicleData.hyundaiAccent.blurb", features: "vehicleData.hyundaiAccent.features" },
+  "mazda-3": { blurb: "vehicleData.mazda3.blurb", features: "vehicleData.mazda3.features" },
+  "toyota-fortuner": { blurb: "vehicleData.fortuner.blurb", features: "vehicleData.fortuner.features" },
+  "hyundai-custin": { blurb: "vehicleData.custin.blurb", features: "vehicleData.custin.features" },
+  "ford-everest": { blurb: "vehicleData.everest.blurb", features: "vehicleData.everest.features" },
+  "toyota-innova": { blurb: "vehicleData.innova.blurb", features: "vehicleData.innova.features" },
+  "hyundai-solati": { blurb: "vehicleData.solati.blurb", features: "vehicleData.solati.features" },
+  "ford-transit": { blurb: "vehicleData.transit.blurb", features: "vehicleData.transit.features" },
+  "mercedes-sprinter": { blurb: "vehicleData.sprinter.blurb", features: "vehicleData.sprinter.features" },
+  "samco-county": { blurb: "vehicleData.samcoCounty.blurb", features: "vehicleData.samcoCounty.features" },
+  "hyundai-county-29": {
+    blurb: "vehicleData.hyundaiCounty.blurb",
+    features: "vehicleData.hyundaiCounty.features",
+    name: "vehicleData.name.hyundaiCounty",
+  },
+  "hyundai-universe-45": {
+    blurb: "vehicleData.universe.blurb",
+    features: "vehicleData.universe.features",
+    name: "vehicleData.name.hyundaiUniverse",
+  },
+  "thaco-kinglong-35": {
+    blurb: "vehicleData.kinglong.blurb",
+    features: "vehicleData.kinglong.features",
+    name: "vehicleData.name.thacoKinglong",
+  },
+  "ford-ranger": { blurb: "vehicleData.ranger.blurb", features: "vehicleData.ranger.features" },
+  "mitsubishi-triton": { blurb: "vehicleData.triton.blurb", features: "vehicleData.triton.features" },
+  "kia-soluto": { blurb: "vehicleData.solutoSelfDrive.blurb", features: "vehicleData.solutoSelfDrive.features" },
+  "vinfast-fadil": { blurb: "vehicleData.fadil.blurb", features: "vehicleData.fadil.features" },
+}
+
+export const vehicles: Vehicle[] = vehicleData.map((vehicle) => {
+  const keys = vehicleMessageKeys[vehicle.slug]
+  return new Proxy(vehicle, {
+    get(target, property, receiver) {
+      if (property === "blurb") return translate(keys.blurb)
+      if (property === "features") return translate(keys.features).split(" · ")
+      if (property === "name" && keys.name) return translate(keys.name)
+      return Reflect.get(target, property, receiver)
+    },
+  })
+})

@@ -1,31 +1,38 @@
 import type { TourItineraryDay, TourItineraryItem } from "@/data/toursRepository"
+import { useT } from "@/i18n"
 
 const TONES = ["bg-sunlight", "bg-sky", "bg-blush", "bg-leaf"]
-const DAY_PARTS = ["Sáng", "Trưa", "Chiều", "Tối"]
+const DAY_PART_KEYS: Record<string, "tour.itinerary.morning" | "tour.itinerary.noon" | "tour.itinerary.afternoon" | "tour.itinerary.evening"> = {
+  Sáng: "tour.itinerary.morning",
+  Trưa: "tour.itinerary.noon",
+  Chiều: "tour.itinerary.afternoon",
+  Tối: "tour.itinerary.evening",
+}
 
-function rowLabel(item: TourItineraryItem): string {
+function rowLabel(item: TourItineraryItem, t: ReturnType<typeof useT>): string {
   const candidate = item.timeLabel?.trim() ?? ""
-  if (DAY_PARTS.includes(candidate)) return candidate
-  if (DAY_PARTS.includes(item.title)) return item.title
+  if (candidate in DAY_PART_KEYS) return t(DAY_PART_KEYS[candidate])
+  if (item.title in DAY_PART_KEYS) return t(DAY_PART_KEYS[item.title])
 
   const hour = Number((item.startTime ?? "").slice(0, 2))
   if (Number.isFinite(hour) && item.startTime) {
-    if (hour < 11) return "Sáng"
-    if (hour < 14) return "Trưa"
-    if (hour < 18) return "Chiều"
-    return "Tối"
+    if (hour < 11) return t("tour.itinerary.morning")
+    if (hour < 14) return t("tour.itinerary.noon")
+    if (hour < 18) return t("tour.itinerary.afternoon")
+    return t("tour.itinerary.evening")
   }
 
   return ""
 }
 
 function Day({ day, index }: { day: TourItineraryDay; index: number }) {
+  const t = useT()
   const rows = day.items.filter((item) => item.title || item.description)
 
   return (
     <li className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-[56px_minmax(0,1fr)] md:gap-6">
       <div className={`hidden size-14 flex-col items-center justify-center rounded-button text-xs font-bold leading-4 text-ink md:flex ${TONES[index % TONES.length]}`}>
-        Ngày
+        {t("tour.itinerary.day", { day: "" }).trim()}
         <span className="text-base">{day.dayNumber}</span>
       </div>
       <article className="min-h-[416px] min-w-0 rounded-card bg-paper p-4 shadow-card md:min-h-[248px] md:p-6">
@@ -35,7 +42,7 @@ function Day({ day, index }: { day: TourItineraryDay; index: number }) {
           </span>
           <div className="min-w-0">
             <p className="m-0 text-xs font-bold uppercase leading-[18px] tracking-[0.4px] text-forest md:hidden">
-              Ngày {day.dayNumber}
+              {t("tour.itinerary.day", { day: day.dayNumber })}
             </p>
             <h3 className="m-0 font-display text-[18px] font-bold leading-[26px] text-ink md:text-[22px] md:leading-[33px]">
               {day.title}
@@ -46,7 +53,7 @@ function Day({ day, index }: { day: TourItineraryDay; index: number }) {
         {rows.length > 0 ? (
           <dl className="m-0 mt-6 grid gap-5 md:mt-4 md:gap-[18px]">
             {rows.map((item) => {
-              const label = rowLabel(item)
+              const label = rowLabel(item, t)
               const isSummary = item.title === day.title && !item.description
               if (isSummary) return null
               return (
@@ -75,9 +82,9 @@ function Day({ day, index }: { day: TourItineraryDay; index: number }) {
 
         {(day.meals.length > 0 || day.overnightLocation) && (
           <p className="m-0 mt-5 border-t border-line pt-3 text-[13px] leading-5 text-subtle">
-            {day.meals.length > 0 && <><strong className="text-ink">Bữa ăn:</strong> {day.meals.join(" · ")}</>}
+            {day.meals.length > 0 && <><strong className="text-ink">{t("tour.itinerary.meals")}</strong> {day.meals.join(" · ")}</>}
             {day.meals.length > 0 && day.overnightLocation && "  ·  "}
-            {day.overnightLocation && <><strong className="text-ink">Nghỉ đêm:</strong> {day.overnightLocation}{day.accommodationNotes ? ` — ${day.accommodationNotes}` : ""}</>}
+            {day.overnightLocation && <><strong className="text-ink">{t("tour.itinerary.overnight")}</strong> {day.overnightLocation}{day.accommodationNotes ? ` — ${day.accommodationNotes}` : ""}</>}
           </p>
         )}
       </article>

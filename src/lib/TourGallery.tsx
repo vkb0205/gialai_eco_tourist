@@ -2,6 +2,7 @@
 import { CaretLeft, CaretRight, X } from "@phosphor-icons/react"
 import MediaImage from "@/lib/MediaImage"
 import type { TourGalleryImage } from "@/data/toursRepository"
+import { useT } from "@/i18n"
 
 export default function TourGallery({
   images,
@@ -10,6 +11,7 @@ export default function TourGallery({
   images: TourGalleryImage[]
   destinations: string[]
 }) {
+  const t = useT()
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -40,7 +42,7 @@ export default function TourGallery({
       key={image.path ?? `${image.slug}-${index}`}
       type="button"
       onClick={(event) => launch(index, event.currentTarget)}
-      aria-label={`Open image ${index + 1}: ${image.alt}`}
+      aria-label={t("tour.gallery.openImage", { index: index + 1, alt: image.alt })}
       className={`group relative block min-w-0 overflow-hidden bg-leaf focus-visible:z-10 ${className}`}
     >
       <MediaImage
@@ -67,10 +69,10 @@ export default function TourGallery({
           {openButton(current, active, "size-full")}
           {count > 1 && (
             <>
-              <button type="button" onClick={() => step(-1)} aria-label="Previous image" className="absolute left-3 top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink shadow-card">
+              <button type="button" onClick={() => step(-1)} aria-label={t("tour.gallery.previous")} className="absolute left-3 top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink shadow-card">
                 <CaretLeft size={20} aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next image" className="absolute right-3 top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink shadow-card">
+              <button type="button" onClick={() => step(1)} aria-label={t("tour.gallery.next")} className="absolute right-3 top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink shadow-card">
                 <CaretRight size={20} aria-hidden="true" />
               </button>
             </>
@@ -92,7 +94,7 @@ export default function TourGallery({
       )}
       <dialog
         ref={dialogRef}
-        aria-label="Tour photo gallery"
+        aria-label={t("tour.gallery.aria")}
         onClose={() => {
           setOpen(false)
           requestAnimationFrame(() => openerRef.current?.focus())
@@ -111,7 +113,7 @@ export default function TourGallery({
         className="m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-night/95 p-0 text-paper backdrop:bg-night/95"
       >
         <div className="relative flex h-full flex-col items-center justify-center gap-4 p-4 md:p-10">
-          <button type="button" onClick={finishClose} aria-label="Close gallery" className="absolute right-4 top-4 flex size-12 items-center justify-center rounded-button bg-paper text-ink">
+          <button type="button" onClick={finishClose} aria-label={t("tour.gallery.close")} className="absolute right-4 top-4 flex size-12 items-center justify-center rounded-button bg-paper text-ink">
             <X size={22} aria-hidden="true" />
           </button>
           <MediaImage src={current.src} slug={current.slug} alt={current.alt} className="max-h-[76dvh] max-w-full rounded-photo object-contain" />
@@ -120,8 +122,8 @@ export default function TourGallery({
           </p>
           {count > 1 && (
             <div className="flex gap-3">
-              <button type="button" onClick={() => step(-1)} aria-label="Previous image" className="flex size-12 items-center justify-center rounded-button bg-paper text-ink"><CaretLeft size={20} aria-hidden="true" /></button>
-              <button type="button" onClick={() => step(1)} aria-label="Next image" className="flex size-12 items-center justify-center rounded-button bg-paper text-ink"><CaretRight size={20} aria-hidden="true" /></button>
+              <button type="button" onClick={() => step(-1)} aria-label={t("tour.gallery.previous")} className="flex size-12 items-center justify-center rounded-button bg-paper text-ink"><CaretLeft size={20} aria-hidden="true" /></button>
+              <button type="button" onClick={() => step(1)} aria-label={t("tour.gallery.next")} className="flex size-12 items-center justify-center rounded-button bg-paper text-ink"><CaretRight size={20} aria-hidden="true" /></button>
             </div>
           )}
         </div>

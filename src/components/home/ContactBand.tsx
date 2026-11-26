@@ -1,7 +1,9 @@
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
+import { useT } from "@/i18n"
 
 export default function ContactBand() {
+  const t = useT()
   return (
     <section
       id="contact"
@@ -13,11 +15,10 @@ export default function ContactBand() {
           id="contact-title"
           className="max-w-[720px] text-[28px] font-bold leading-[36px] text-ink lg:text-[32px] lg:leading-[42px]"
         >
-          Chưa biết chọn tour nào? Nói chuyện với người đã đi.
+          {t("home.contact.heading")}
         </h2>
         <p className="mt-5 max-w-[600px] text-base leading-[26px] text-body">
-          Gửi ngày đi và số người, chúng tôi gợi ý lịch trình và báo giá trong
-          ngày. Không cần đặt cọc online.
+          {t("home.contact.description")}
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
@@ -26,13 +27,13 @@ export default function ContactBand() {
             rel="noreferrer noopener"
             className="btn-primary min-h-14 min-w-[220px] justify-center"
           >
-            Nhắn Zalo
+            {t("home.contact.zalo")}
           </a>
           <a
             href="tel:02693760898"
             className="btn-blue min-h-14 min-w-[260px] justify-center"
           >
-            Gọi 0269 376 0898
+            {t("home.contact.call")}
           </a>
           <a
             href="#/services?service=general"
@@ -42,7 +43,7 @@ export default function ContactBand() {
             }}
             className="btn-outline min-h-14 min-w-[240px] justify-center bg-transparent"
           >
-            Gửi yêu cầu tư vấn
+            {t("home.contact.enquiry")}
           </a>
         </div>
       </div>

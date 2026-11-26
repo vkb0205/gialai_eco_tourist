@@ -1,4 +1,6 @@
+import { useT } from "@/i18n"
 export default function CustomTourBanner() {
+  const t = useT()
   return (
     <aside
       aria-labelledby="custom-tour-title"
@@ -9,11 +11,10 @@ export default function CustomTourBanner() {
           id="custom-tour-title"
           className="t-h2 custom-tour-title m-0 text-2xl font-bold leading-tight text-ink md:text-[28px]"
         >
-          Không thấy lịch trình vừa ý? Thiết kế tour riêng.
+          {t("explore.custom.title")}
         </h2>
         <p className="custom-tour-description m-0 mt-2 text-base text-body md:text-[18px] md:leading-relaxed">
-          Gia đình, công ty, nhóm bạn: báo số người và ngày đi, chúng tôi gửi đề
-          xuất trong 24 giờ.
+          {t("explore.custom.description")}
         </p>
       </div>
 
@@ -23,7 +24,7 @@ export default function CustomTourBanner() {
         rel="noopener noreferrer"
         className="inline-flex min-h-14 w-[240px] shrink-0 items-center justify-center rounded-[28px] bg-sunflower px-0 text-[15px] font-bold text-ink shadow-xs transition-colors hover:bg-forest hover:text-paper"
       >
-        Nhắn Zalo tư vấn
+        {t("explore.custom.zalo")}
       </a>
     </aside>
   )

@@ -31,6 +31,8 @@ import ContactDock from "@/components/ui/ContactDock"
 import TourCardSkeleton from "@/components/explore/TourCardSkeleton"
 import Pagination from "@/components/explore/Pagination"
 import { FunnelSimple, X } from "@phosphor-icons/react"
+import { useLang, useRichT, useT } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
 /** Tours displayed on each numbered page. */
 const PAGE_SIZE = 9
@@ -38,13 +40,16 @@ const PAGE_SIZE = 9
 const SKELETON_COUNT = PAGE_SIZE
 
 export default function ExplorePage({ query }: { query: string }) {
+  const t = useT()
+  const rich = useRichT()
+  const lang = useLang()
   const state = useMemo(() => parseFilterState(query), [query])
   const [dataset, setDataset] = useState<Tour[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const result = useMemo(() => filterTours(dataset, state), [dataset, state])
   const activeCount = countActiveFilters(state)
-  const chips = useMemo(() => buildActiveChips(state), [state])
+  const chips = useMemo(() => buildActiveChips(state), [state, lang])
 
   useEffect(() => {
     let active = true
@@ -58,7 +63,7 @@ export default function ExplorePage({ query }: { query: string }) {
       .catch(() => {
         if (!active) return
         setDataset([])
-        setLoadError("Không thể tải dữ liệu hành trình lúc này.")
+        setLoadError(t("explore.header.loadingError"))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -147,10 +152,10 @@ export default function ExplorePage({ query }: { query: string }) {
             if (kind === "region") return regionName(value)
             if (kind === "facet" && groupKey)
               return facetOptionLabel(groupKey, value)
-            return `từ khóa "${value}"`
+            return t("common.keywordQuoted", { keyword: value })
           })
         : null,
-    [dataset, loadError, result.total, state],
+    [dataset, loadError, result.total, state, lang, t],
   )
 
   const pageCount = Math.max(1, Math.ceil(result.total / PAGE_SIZE))
@@ -181,6 +186,27 @@ export default function ExplorePage({ query }: { query: string }) {
     )
   }
 
+  const selectedType = state.facets.tourGroup[0]
+  const selectedDestination = state.facets.destination[0]
+  const groupTitles: Record<string, MessageKey> = {
+    domestic: "nav.domestic",
+    international: "nav.international",
+    cruise: "nav.cruises",
+    students: "nav.students",
+    veterans: "nav.veterans",
+  }
+  const selectedGroupTitle = selectedType
+    ? t(groupTitles[selectedType] ?? "nav.explore")
+    : selectedDestination
+      ? t("nav.international")
+      : undefined
+  const selectionTitle = selectedDestination && selectedGroupTitle
+    ? t("explore.header.selectionTitle", {
+        group: selectedGroupTitle,
+        destination: facetOptionLabel("destination", selectedDestination),
+      })
+    : selectedGroupTitle
+
   return (
     <div className="bg-air pb-24 lg:pb-16">
       {/* 1. Page Header */}
@@ -188,6 +214,7 @@ export default function ExplorePage({ query }: { query: string }) {
         keyword={state.keyword}
         onKeywordChange={onKeywordChange}
         catalogueSize={dataset.length}
+        selectionTitle={selectionTitle}
       />
 
       <div className="page-container pt-6 lg:pt-10">
@@ -213,7 +240,7 @@ export default function ExplorePage({ query }: { query: string }) {
 
           <section aria-labelledby="results-heading" className="min-w-0">
             <h2 id="results-heading" className="sr-only">
-              Kết quả hành trình
+              {t("explore.header.resultsHeading")}
             </h2>
 
           {/* 3. Result count line and active filter chips */}
@@ -223,15 +250,14 @@ export default function ExplorePage({ query }: { query: string }) {
               aria-atomic="true"
               className="m-0 text-[15px] font-normal leading-[22px] text-body"
             >
-              Đang hiện{" "}
-              <strong className="font-bold text-ink">
+              {rich("explore.results.showingOf", {
+                shown: (<strong className="font-bold text-ink">
                 {ready && !loading ? visibleTours.length : 0}
-              </strong>{" "}
-              trên{" "}
-              <strong className="font-bold text-ink">
+              </strong>),
+                total: (<strong className="font-bold text-ink">
                 {ready && !loading ? result.total : 0}
-              </strong>{" "}
-              tour
+              </strong>),
+              })}
             </p>
 
             <button
@@ -243,7 +269,7 @@ export default function ExplorePage({ query }: { query: string }) {
               className="inline-flex min-h-11 items-center gap-2 rounded-button border border-ink/20 bg-paper px-4 text-sm font-bold text-ink hover:bg-leaf lg:hidden"
             >
               <FunnelSimple size={16} aria-hidden="true" />
-              Bộ lọc
+              {t("explore.filters.title")}
               {activeCount > 0 && (
                 <span className="flex size-6 items-center justify-center rounded-full bg-forest text-xs font-bold tabular-nums text-paper">
                   {activeCount}
@@ -254,7 +280,7 @@ export default function ExplorePage({ query }: { query: string }) {
 
           {chips.length > 0 && (
               <div className="mb-[18px] flex flex-wrap items-center gap-2">
-                <span className="sr-only">Bộ lọc đang áp dụng:</span>
+                <span className="sr-only">{t("explore.filters.applied")}</span>
                 {chips.map((chip) => (
                   <button
                     key={`${chip.kind}-${
@@ -266,7 +292,7 @@ export default function ExplorePage({ query }: { query: string }) {
                   >
                     <span>{chip.label}</span>
                     <X size={13} aria-hidden="true" />
-                    <span className="sr-only">, gỡ bộ lọc này</span>
+                    <span className="sr-only">{t("common.removeAppliedFilter")}</span>
                   </button>
                 ))}
 
@@ -275,7 +301,7 @@ export default function ExplorePage({ query }: { query: string }) {
                   onClick={onClearAll}
                   className="ml-2 text-xs font-bold text-forest underline underline-offset-4 hover:text-forest-hover"
                 >
-                  Xóa bộ lọc
+                  {t("explore.filters.clear")}
                 </button>
               </div>
             )}

@@ -3,6 +3,7 @@ import { X } from "@phosphor-icons/react"
 import type { FacetKey } from "@/data/filters"
 import type { FilterState, SortMode } from "@/lib/filterTours"
 import ExploreFilters from "./ExploreFilters"
+import { useT } from "@/i18n"
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -43,6 +44,7 @@ export default function FilterDrawer({
   onClearAll: () => void
   triggerRef: React.RefObject<HTMLButtonElement | null>
 }) {
+  const t = useT()
   const panelRef = useRef<HTMLDivElement | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement | null>(null)
 
@@ -122,15 +124,15 @@ export default function FilterDrawer({
               id="filter-drawer-title"
               className="m-0 text-xl font-bold text-ink"
             >
-              Bộ lọc hành trình
+              {t("explore.filters.drawerTitle")}
             </h2>
-            <p className="m-0 mt-1 text-[15px] text-body">Chọn điều kiện</p>
+            <p className="m-0 mt-1 text-[15px] text-body">{t("explore.filters.drawerChoose")}</p>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label="Đóng bộ lọc"
+            aria-label={t("explore.filters.drawerClose")}
             className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-colors hover:bg-leaf"
           >
             <X size={20} aria-hidden="true" />
@@ -157,7 +159,7 @@ export default function FilterDrawer({
             onClick={onClose}
             className="min-h-12 w-full rounded-button bg-forest px-5 text-[15px] font-bold text-paper transition-colors hover:bg-forest-hover"
           >
-            Xem {resultCount} hành trình
+            {t("explore.filters.drawerShow", { count: resultCount })}
           </button>
         </div>
       </div>

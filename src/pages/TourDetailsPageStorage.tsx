@@ -17,6 +17,7 @@ import PriceBlock from "@/components/tour-detail/PriceBlock"
 import PolicyAccordion, { type PolicyItem } from "@/components/tour-detail/PolicyAccordion"
 import SimilarTours from "@/pages/SimilarToursStorage"
 import { navigateTo } from "@/lib/useHashRoute"
+import { useT } from "@/i18n"
 
 const COLLAPSE_AT = 280
 
@@ -35,6 +36,7 @@ function ReadMore({
   text: string
   mobileText?: string
 }) {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const id = useId()
   const long = text.length > COLLAPSE_AT
@@ -66,7 +68,7 @@ function ReadMore({
           aria-controls={id}
           className={`mt-2 inline-flex min-h-11 items-center font-bold text-forest underline underline-offset-4 ${mobileText ? "hidden md:inline-flex" : ""}`}
         >
-          {open ? "Thu gọn" : "Xem thêm"}
+          {open ? t("tour.detail.collapse") : t("tour.detail.expand")}
         </button>
       )}
     </div>
@@ -132,27 +134,29 @@ function Highlights({ items }: { items: string[] }) {
 }
 
 function MobilePrice({ tour }: { tour: TourDetails }) {
+  const t = useT()
   return (
-    <section aria-label="Giá tour" className="rounded-card bg-sunlight px-4 pb-3 pt-4 xl:hidden">
+    <section aria-label={t("tour.detail.priceAria")} className="rounded-card bg-sunlight px-4 pb-3 pt-4 xl:hidden">
       <p className="m-0 font-display text-[24px] font-bold leading-9 text-ink">
         {priceLabel(tour)}
       </p>
       <p className="m-0 mt-1 text-[13px] leading-[22px] text-body">
-        Giá chốt theo ngày đi và số người.
+        {t("tour.detail.priceNote")}
         <br />
-        Nhắn Zalo để nhận lịch trình và báo giá.
+        {t("tour.detail.zaloPrice")}
       </p>
     </section>
   )
 }
 
 function ContactActions({ slug }: { slug: string }) {
+  const t = useT()
   const enquiryQuery = `service=general&tour=${encodeURIComponent(slug)}`
 
   return (
     <section aria-labelledby="tour-contact-title" className="rounded-card bg-leaf p-6">
       <h2 id="tour-contact-title" className="m-0 text-[18px] font-bold leading-7 text-ink">
-        Liên hệ đặt tour
+        {t("tour.detail.contactBooking")}
       </h2>
       <div className="mt-4 grid gap-3">
         <a
@@ -162,14 +166,14 @@ function ContactActions({ slug }: { slug: string }) {
           className="flex min-h-12 items-center justify-center gap-2 rounded-button bg-forest px-4 text-sm font-bold text-paper hover:bg-forest-hover"
         >
           <ChatCircleDots size={19} aria-hidden="true" />
-          Nhắn Zalo xin lịch
+          {t("tour.detail.zaloSchedule")}
         </a>
         <a
           href="tel:02693760898"
           className="flex min-h-12 items-center justify-center gap-2 rounded-button bg-sunflower px-4 text-sm font-bold text-ink hover:brightness-95"
         >
           <Phone size={19} aria-hidden="true" />
-          Gọi 0269 376 0898
+          {t("services.call")}
         </a>
         <a
           href={`#/services?${enquiryQuery}`}
@@ -179,7 +183,7 @@ function ContactActions({ slug }: { slug: string }) {
           }}
           className="flex min-h-12 items-center justify-center rounded-button bg-paper px-4 text-sm font-bold text-ink hover:bg-air"
         >
-          Gửi yêu cầu tư vấn
+          {t("common.sendEnquiry")}
         </a>
       </div>
     </section>
@@ -187,48 +191,51 @@ function ContactActions({ slug }: { slug: string }) {
 }
 
 function TourFAQ() {
+  const t = useT()
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-40 rounded-card bg-sunlight p-5 md:p-6">
       <h2 id="faq-title" className="m-0 font-display text-[20px] font-bold leading-7 text-ink">
-        <span className="hidden md:inline">Câu hỏi thường gặp</span>
-        <span className="md:hidden">Cần biết trước khi đi</span>
+        <span className="hidden md:inline">{t("tour.detail.faq")}</span>
+        <span className="md:hidden">{t("tour.detail.faqMobile")}</span>
       </h2>
       <div className="mt-4">
         <h3 className="m-0 text-sm font-bold leading-5 text-ink">
-          <span className="hidden md:inline">Có phải thanh toán online?</span>
-          <span className="md:hidden">Có cần thanh toán trực tuyến?</span>
+          <span className="hidden md:inline">{t("tour.detail.onlinePayment")}</span>
+          <span className="md:hidden">{t("tour.detail.onlinePaymentMobile")}</span>
         </h3>
         <p className="m-0 mt-2 text-[13px] leading-[20px] text-body">
-          <span className="hidden md:inline">Bạn trao đổi lịch trình và nhận báo giá qua Zalo, điện thoại hoặc biểu mẫu.</span>
-          <span className="md:hidden">Không. Tư vấn viên gửi báo giá và hướng dẫn xác nhận trực tiếp qua Zalo hoặc điện thoại.</span>
+          <span className="hidden md:inline">{t("tour.detail.paymentAnswer")}</span>
+          <span className="md:hidden">{t("tour.detail.paymentAnswerMobile")}</span>
         </p>
       </div>
       <div className="mt-4 hidden md:block">
-        <h3 className="m-0 text-sm font-bold leading-5 text-ink">Có thể đi nhóm riêng?</h3>
-        <p className="m-0 mt-2 text-[13px] leading-[20px] text-body">Có. Gửi số người, ngày dự kiến và nhu cầu; chúng tôi tư vấn hành trình phù hợp.</p>
+        <h3 className="m-0 text-sm font-bold leading-5 text-ink">{t("tour.detail.privateGroupQuestion")}</h3>
+        <p className="m-0 mt-2 text-[13px] leading-[20px] text-body">{t("tour.detail.privateGroupAnswer")}</p>
       </div>
       <div className="mt-4 hidden md:block">
-        <h3 className="m-0 text-sm font-bold leading-5 text-ink">Lịch giao lưu cồng chiêng?</h3>
-        <p className="m-0 mt-2 text-[13px] leading-[20px] text-body">Xác nhận theo lịch đón khách của làng.</p>
+        <h3 className="m-0 text-sm font-bold leading-5 text-ink">{t("tour.detail.gongScheduleQuestion")}</h3>
+        <p className="m-0 mt-2 text-[13px] leading-[20px] text-body">{t("tour.detail.gongScheduleAnswer")}</p>
       </div>
     </section>
   )
 }
 
 function DesktopContactDock() {
+  const t = useT()
   return (
-    <aside aria-label="Liên hệ nhanh" className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 xl:flex">
+    <aside aria-label={t("tour.detail.quickContact")} className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 xl:flex">
       <a href="https://zalo.me/02693760898" target="_blank" rel="noreferrer noopener" className="flex min-h-11 min-w-16 items-center justify-center rounded-button bg-forest px-4 text-sm font-bold text-paper shadow-card hover:bg-forest-hover">
         Zalo
       </a>
       <a href="tel:02693760898" className="flex min-h-11 min-w-16 items-center justify-center rounded-button bg-sunflower px-4 text-sm font-bold text-ink shadow-card hover:brightness-95">
-        Gọi
+        {t("common.call")}
       </a>
     </aside>
   )
 }
 
 function TourDetailsContent({ tour }: { tour: TourDetails }) {
+  const t = useT()
   const region = regionName(tour.regionSlug)
   const title = mobileTitle(tour.title)
   const images = tour.galleryImages.length
@@ -236,39 +243,39 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
     : [{ src: null, slug: tour.slug, alt: title }]
 
   const policies: PolicyItem[] = [
-    { title: "Huỷ và đổi ngày", body: tour.cancellationPolicy ?? "" },
-    { title: "Trẻ em và người lớn tuổi", body: tour.childPolicy ?? "" },
-    { title: "Phụ thu", body: tour.surchargePolicy ?? "" },
-    { title: "Lưu trú", body: tour.accommodationNotes ?? "" },
-    { title: "Di chuyển", body: tour.transportNotes ?? "" },
+    { title: t("tour.detail.cancelPolicy"), body: tour.cancellationPolicy ?? "" },
+    { title: t("tour.detail.childPolicy"), body: tour.childPolicy ?? "" },
+    { title: t("tour.detail.surchargePolicy"), body: tour.surchargePolicy ?? "" },
+    { title: t("tour.detail.accommodation"), body: tour.accommodationNotes ?? "" },
+    { title: t("tour.detail.transport"), body: tour.transportNotes ?? "" },
   ].filter((policy) => policy.body.trim())
 
   const hasItinerary = tour.itinerary.length > 0
   const hasOverview = Boolean(tour.blurb.trim() || tour.highlights.length > 0)
   const desktopTabs: SectionTab[] = [
-    ...(hasOverview ? [{ id: "gioi-thieu", label: "Tổng quan" }] : []),
-    ...(hasItinerary ? [{ id: "lich-trinh", label: "Lịch trình" }] : []),
+    ...(hasOverview ? [{ id: "gioi-thieu", label: t("tour.detail.overview") }] : []),
+    ...(hasItinerary ? [{ id: "lich-trinh", label: t("tour.detail.itinerary") }] : []),
     ...(tour.inclusions.length > 0 || tour.exclusions.length > 0
-      ? [{ id: "bao-gom", label: "Bao gồm & không" }]
+      ? [{ id: "bao-gom", label: t("tour.detail.inclusionsTab") }]
       : []),
-    ...(policies.length > 0 ? [{ id: "chinh-sach", label: "Lưu ý & chính sách" }] : []),
-    { id: "faq", label: "Câu hỏi thường gặp" },
+    ...(policies.length > 0 ? [{ id: "chinh-sach", label: t("tour.detail.policiesTab") }] : []),
+    { id: "faq", label: t("tour.detail.faq") },
   ]
   const mobileTabs = desktopTabs
     .filter((tab) => ["gioi-thieu", "lich-trinh", "chinh-sach"].includes(tab.id))
-    .map((tab) => tab.id === "chinh-sach" ? { ...tab, label: "Chính sách" } : tab)
+    .map((tab) => tab.id === "chinh-sach" ? { ...tab, label: t("tour.detail.policiesShort") } : tab)
   const groupMeta = tour.groupLabel
     ? tour.groupMax
-      ? `${tour.groupLabel} tối đa ${tour.groupMax} khách`
+      ? t("tour.detail.groupMeta", { label: tour.groupLabel, count: tour.groupMax })
       : tour.groupLabel
     : tour.groupMax
-      ? `Tối đa ${tour.groupMax} khách`
+      ? t("tour.detail.groupMax", { count: tour.groupMax })
       : null
   const mobilePrimaryMeta = [
     tour.durationLabel.replace(" · ", " "),
-    tour.departureText ? `Khởi hành ${tour.departureText}` : null,
+    tour.departureText ? t("tour.detail.departure", { departure: tour.departureText }) : null,
   ].filter(Boolean)
-  const desktopMeta = [groupMeta, tour.departureText ? `Khởi hành ${tour.departureText}` : null]
+  const desktopMeta = [groupMeta, tour.departureText ? t("tour.detail.departure", { departure: tour.departureText }) : null]
     .filter(Boolean)
   if (desktopMeta.length === 0) desktopMeta.push(tour.durationLabel)
   const mobileSecondaryMeta = [groupMeta].filter(Boolean)
@@ -277,13 +284,13 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
     <>
       <article className="mx-auto max-w-[1280px] px-4 pb-20 pt-24 md:px-8 md:pb-24 md:pt-[120px] xl:px-0">
         <header>
-          <nav aria-label="Breadcrumb" className="text-xs font-medium leading-[18px] text-subtle md:text-sm md:leading-[21px]">
+          <nav aria-label={t("services.breadcrumbAria")} className="text-xs font-medium leading-[18px] text-subtle md:text-sm md:leading-[21px]">
             <ol className="m-0 flex list-none flex-wrap items-center gap-x-2 p-0">
               <li className="hidden md:block">
-                <a href="#/" className="inline-flex min-h-6 items-center hover:underline">Trang chủ</a>
+                <a href="#/" className="inline-flex min-h-6 items-center hover:underline">{t("tour.detail.home")}</a>
               </li>
               <li aria-hidden="true" className="hidden md:block">/</li>
-              <li><a href="#/explore" className="inline-flex min-h-6 items-center hover:underline">Khám phá tour</a></li>
+              <li><a href="#/explore" className="inline-flex min-h-6 items-center hover:underline">{t("tour.detail.explore")}</a></li>
               <li aria-hidden="true" className="md:hidden">/</li>
               <li aria-current="page">{region}</li>
             </ol>
@@ -317,13 +324,13 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
               {hasOverview && (
               <Section
                 id="gioi-thieu"
-                eyebrow="Tổng quan"
-                title={tour.slug === "pleiku-kon-tum-mang-den-3n2d-ghep-doan" ? "Ba ngày đi từ phố núi Pleiku lên rừng thông Măng Đen" : title}
-                mobileTitle={tour.slug === "pleiku-kon-tum-mang-den-3n2d-ghep-doan" ? "Ba ngày giữa phố núi và rừng thông" : undefined}
+                eyebrow={t("tour.detail.overview")}
+                title={tour.slug === "pleiku-kon-tum-mang-den-3n2d-ghep-doan" ? t("tour.detail.overviewTitle") : title}
+                mobileTitle={tour.slug === "pleiku-kon-tum-mang-den-3n2d-ghep-doan" ? t("tour.detail.overviewMobileTitle") : undefined}
               >
                 <ReadMore
                   text={tour.blurb}
-                  mobileText={tour.slug === "pleiku-kon-tum-mang-den-3n2d-ghep-doan" ? "Sáng ngắm Biển Hồ, trưa ăn cơm lam ở Kon Tum, tối nghỉ giữa rừng thông Măng Đen. Đi chậm để có thời gian trò chuyện cùng người làng." : undefined}
+                  mobileText={tour.slug === "pleiku-kon-tum-mang-den-3n2d-ghep-doan" ? t("tour.detail.overviewMobileText") : undefined}
                 />
                 <div className="mt-11">
                   <Highlights items={tour.highlights} />
@@ -332,26 +339,26 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
               )}
 
               {hasItinerary && (
-                <Section id="lich-trinh" eyebrow="Lịch trình" title="Từng ngày, từng chặng" mobileTitle="Lịch trình từng ngày" tone="lake">
+                <Section id="lich-trinh" eyebrow={t("tour.detail.itinerary")} title={t("tour.detail.dayByDayTitle")} mobileTitle={t("tour.detail.itineraryMobileTitle")} tone="lake">
                   <Itinerary days={tour.itinerary} />
                 </Section>
               )}
 
               {(tour.inclusions.length > 0 || tour.exclusions.length > 0) && (
-                <Section id="bao-gom" eyebrow="Bao gồm & không bao gồm" title="Bao gồm trong giá" tone="clay" mobileTitleOnly>
+                <Section id="bao-gom" eyebrow={t("tour.detail.inclusionsEyebrow")} title={t("tour.detail.inclusionsTitle")} tone="clay" mobileTitleOnly>
                   <PriceBlock tour={tour} />
                 </Section>
               )}
 
               {policies.length > 0 && (
-                <Section id="chinh-sach" eyebrow="Lưu ý & chính sách" title="Lưu ý & chính sách" tone="clay" mobileTitleOnly>
+                <Section id="chinh-sach" eyebrow={t("tour.detail.policyEyebrow")} title={t("tour.detail.policyEyebrow")} tone="clay" mobileTitleOnly>
                   <PolicyAccordion items={policies} />
                 </Section>
               )}
             </div>
           </div>
 
-          <aside aria-label="Thông tin và hỗ trợ tour" className="grid content-start gap-5">
+          <aside aria-label={t("tour.detail.infoAndSupportAria")} className="grid content-start gap-5">
             <SummaryCard tour={tour} />
             <div className="hidden xl:block"><ContactActions slug={tour.slug} /></div>
             <div className="order-2 xl:order-3"><TourFAQ /></div>
@@ -367,6 +374,7 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
 }
 
 export default function TourDetailsPage({ query }: { query: string }) {
+  const t = useT()
   const slug = new URLSearchParams(query).get("slug")?.trim() ?? ""
   const [tour, setTour] = useState<TourDetails | null>(null)
   const [loading, setLoading] = useState(Boolean(slug))
@@ -402,10 +410,10 @@ export default function TourDetailsPage({ query }: { query: string }) {
     return (
       <section className="bg-air px-4 py-32">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-base text-subtle">Không tìm thấy hành trình này.</p>
+          <p className="text-base text-subtle">{t("tour.detail.notFound")}</p>
           <button type="button" onClick={() => navigateTo("/explore")} className="btn-primary mt-6">
             <ArrowLeft size={18} aria-hidden="true" />
-            Về danh mục
+            {t("tour.detail.backToCatalogue")}
           </button>
         </div>
       </section>
@@ -415,16 +423,16 @@ export default function TourDetailsPage({ query }: { query: string }) {
   return (
     <div className="tour-detail bg-air">
       {loading ? (
-        <div className="mx-auto min-h-[70vh] max-w-[1280px] px-4 pt-24 md:px-8 md:pt-[120px] xl:px-0" role="status" aria-label="Đang tải hành trình">
+        <div className="mx-auto min-h-[70vh] max-w-[1280px] px-4 pt-24 md:px-8 md:pt-[120px] xl:px-0" role="status" aria-label={t("tour.detail.loadingAria")}>
           <div className="h-12 w-2/3 animate-pulse rounded-field bg-leaf" />
           <div className="mt-6 aspect-[16/8] animate-pulse rounded-panel bg-leaf" />
         </div>
       ) : error || !tour ? (
         <div className="min-h-[70vh] bg-air px-4 pt-24 md:pt-[120px]">
           <div role="alert" className="mx-auto max-w-2xl rounded-panel bg-paper px-6 py-14 text-center shadow-card">
-            <p className="text-base text-subtle">Không thể tải nội dung hành trình lúc này.</p>
+            <p className="text-base text-subtle">{t("tour.detail.loadingError")}</p>
             <button type="button" onClick={() => navigateTo("/explore")} className="btn-primary mt-6">
-              Về danh mục
+              {t("tour.detail.backToCatalogue")}
             </button>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { useT } from "@/i18n"
 
 export type SectionTab = { id: string; label: string }
 
@@ -10,6 +11,7 @@ export default function SectionTabs({
   tabs: SectionTab[]
   mobileTabs: SectionTab[]
 }) {
+  const t = useT()
   const [current, setCurrent] = useState(tabs[0]?.id ?? "")
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export default function SectionTabs({
 
   return (
     <nav
-      aria-label="Các phần của tour"
+      aria-label={t("tour.detail.sectionTabsAria")}
       className="sticky top-[72px] z-30 -mx-4 w-[calc(100%+32px)] bg-paper px-4 py-0 backdrop-blur-sm xl:top-[88px] xl:mx-0 xl:w-auto xl:bg-transparent xl:px-0"
     >
       <div className="xl:hidden">{renderTabs(mobileTabs, true)}</div>

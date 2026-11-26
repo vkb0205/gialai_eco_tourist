@@ -3,6 +3,8 @@ import type { FacetKey } from "@/data/filters"
 import { regions } from "@/data/regions"
 import type { Tour } from "@/data/tours"
 import { normalizeForSearch } from "./text"
+import { translate } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
 /**
  * Pure filter, sort, and facet-counting engine.
@@ -20,12 +22,17 @@ export const SORT_MODES = [
 ] as const
 export type SortMode = typeof SORT_MODES[number]
 
-export const SORT_LABELS: Record<SortMode, string> = {
-  "goi-y": "Được hỏi nhiều nhất",
-  "gia-tang": "Giá thấp đến cao",
-  "gia-giam": "Giá cao đến thấp",
-  "thoi-gian": "Số ngày tăng dần",
+const SORT_LABEL_KEYS: Record<SortMode, MessageKey> = {
+  "goi-y": "filter.sort.mostPopular",
+  "gia-tang": "filter.sort.priceLow",
+  "gia-giam": "filter.sort.priceHigh",
+  "thoi-gian": "filter.sort.daysAscending",
 }
+
+/** Sort labels in the active language; read at render time. */
+export const SORT_LABELS = new Proxy({} as Record<SortMode, string>, {
+  get: (_, mode) => translate(SORT_LABEL_KEYS[mode as SortMode]),
+})
 
 export function isSortMode(value: string): value is SortMode {
   return (SORT_MODES as readonly string[]).includes(value)

@@ -4,6 +4,7 @@ import type { FacetKey } from "@/data/filters"
 import { regions } from "@/data/regions"
 import { SORT_LABELS, SORT_MODES } from "@/lib/filterTours"
 import type { FilterState, SortMode } from "@/lib/filterTours"
+import { useT } from "@/i18n"
 
 const EXTRA_FACET_KEYS: FacetKey[] = [
   "price",
@@ -102,10 +103,11 @@ export default function ExploreFilters({
   onClearAll: () => void
   showRegions?: boolean
 }) {
+  const t = useT()
   const allRegionsSelected = state.regions.length === 0
   const sections = [
-    { key: "theme" as const, label: "Chủ đề" },
-    { key: "duration" as const, label: "Thời lượng" },
+    { key: "theme" as const, label: "explore.filters.theme" as const },
+    { key: "duration" as const, label: "explore.filters.duration" as const },
   ]
 
   return (
@@ -116,9 +118,9 @@ export default function ExploreFilters({
             id={`${idPrefix}-regions-label`}
             className="mb-2 text-xs font-bold uppercase tracking-[0.8px] text-subtle"
           >
-            Vùng
+            {t("explore.filters.region")}
           </h3>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Lọc theo vùng">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("explore.filters.regionShortAria")}>
             <button
               type="button"
               onClick={onSelectAllRegions}
@@ -129,7 +131,7 @@ export default function ExploreFilters({
                   : "border border-ink/20 bg-paper text-ink hover:bg-leaf"
               }`}
             >
-              Tất cả
+              {t("explore.filters.all")}
             </button>
             {regions.map((region) => {
               const selected = state.regions.includes(region.slug)
@@ -163,7 +165,7 @@ export default function ExploreFilters({
             id={`${idPrefix}-${key}-label`}
             className="mb-2 text-xs font-bold uppercase tracking-[0.8px] text-subtle"
           >
-            {label}
+            {t(label)}
           </h3>
           <FacetOptions
             groupKey={key}
@@ -181,7 +183,7 @@ export default function ExploreFilters({
           htmlFor={`${idPrefix}-sort`}
           className="mb-2 block text-xs font-bold uppercase tracking-[0.8px] text-subtle"
         >
-          Sắp xếp
+          {t("explore.filters.sort")}
         </label>
         <div className="relative">
           <select
@@ -209,7 +211,7 @@ export default function ExploreFilters({
           id={`${idPrefix}-extra-label`}
           className="mb-2 text-xs font-bold uppercase tracking-[0.8px] text-subtle"
         >
-          Bộ lọc khác
+          {t("explore.filters.other")}
         </h3>
         <div className="flex flex-col gap-1">
           {EXTRA_FACET_KEYS.map((key) => {
@@ -257,7 +259,7 @@ export default function ExploreFilters({
           onClick={onClearAll}
           className="min-h-10 text-sm font-bold text-forest underline underline-offset-4 hover:text-forest-hover"
         >
-          Xóa bộ lọc
+          {t("explore.filters.clear")}
         </button>
       </div>
     </div>

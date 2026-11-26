@@ -29,32 +29,30 @@ export type Difficulty = "de" | "vua" | "kho"
 
 
 export type TourGroup = "domestic" | "international" | "special"
+export type ExploreTourGroup = "domestic" | "international" | "cruise" | "students" | "veterans"
 
-export const tourGroups: Record<TourGroup, { label: string; values: string[] }> = {
+import { translate } from "@/i18n"
+
+export const tourGroups: Record<ExploreTourGroup, { readonly label: string; values: string[] }> = {
   domestic: {
-    label: "Tour trong nước",
-    values: ["Tây Nguyên", "Miền Bắc", "Miền Nam", "Miền Trung"],
+    get label() { return translate("filter.type.domestic") },
+    values: ["Tây Nguyên", "Miền Bắc", "Miền Trung", "Miền Nam"],
   },
   international: {
-    label: "Tour nước ngoài",
-    values: [
-      "Thái Lan",
-      "Campuchia",
-      "Singapore",
-      "Hàn Quốc",
-      "Nhật Bản",
-      "Trung Quốc",
-      "Mỹ",
-      "Khác",
-    ],
+    get label() { return translate("filter.type.international") },
+    values: ["thai-lan", "campuchia", "lao", "singapore", "malaysia", "han-quoc", "nhat-ban", "trung-quoc", "sri-lanka", "indonesia", "bali", "myanmar", "mong-co", "my", "phap", "duc", "bi", "ha-lan"],
   },
-  special: {
-    label: "Tour đặc biệt",
-    values: [
-      "Tour du thuyền",
-      "Tour trải nghiệm học sinh-sinh viên",
-      "Tour Cựu Chiến Binh",
-    ],
+  cruise: {
+    get label() { return translate("filter.type.cruise") },
+    values: ["Tour du thuyền"],
+  },
+  students: {
+    get label() { return translate("filter.type.students") },
+    values: ["Tour trải nghiệm học sinh-sinh viên"],
+  },
+  veterans: {
+    get label() { return translate("filter.type.veterans") },
+    values: ["Tour Cựu Chiến Binh"],
   },
 }
 

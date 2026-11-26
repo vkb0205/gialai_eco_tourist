@@ -6,25 +6,27 @@ import { mediaUrl } from "@/data/siteMedia"
 
 const heroImage = mediaUrl("home/hero.webp") ?? ""
 import { navigateTo } from "@/lib/useHashRoute"
+import { useT } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
-const regionOptions = [
-  { value: "tay-nguyen", label: "Tây Nguyên" },
-  { value: "mien-bac", label: "Miền Bắc" },
-  { value: "mien-trung", label: "Miền Trung" },
-  { value: "mien-nam", label: "Miền Nam" },
+const regionOptions: { value: string; label: MessageKey }[] = [
+  { value: "tay-nguyen", label: "home.region.tayNguyen" },
+  { value: "mien-bac", label: "home.region.north" },
+  { value: "mien-trung", label: "home.region.central" },
+  { value: "mien-nam", label: "home.region.south" },
 ]
-const themeOptions = [
-  { value: "thien-nhien", label: "Thiên nhiên" },
-  { value: "van-hoa", label: "Văn hoá" },
-  { value: "trekking", label: "Trekking" },
-  { value: "phieu-luu", label: "Phiêu lưu" },
-  { value: "am-thuc", label: "Ẩm thực" },
-  { value: "bien-dao", label: "Biển đảo" },
+const themeOptions: { value: string; label: MessageKey }[] = [
+  { value: "thien-nhien", label: "home.theme.nature" },
+  { value: "van-hoa", label: "home.theme.culture" },
+  { value: "trekking", label: "home.theme.trekking" },
+  { value: "phieu-luu", label: "home.theme.adventure" },
+  { value: "am-thuc", label: "home.theme.food" },
+  { value: "bien-dao", label: "home.theme.islands" },
 ]
-const durationOptions = [
-  { value: "1", label: "1 ngày" },
-  { value: "2-3", label: "2 – 3 ngày" },
-  { value: "4+", label: "4 ngày trở lên" },
+const durationOptions: { value: string; label: MessageKey }[] = [
+  { value: "1", label: "home.duration.oneDay" },
+  { value: "2-3", label: "home.duration.twoToThree" },
+  { value: "4+", label: "home.duration.fourPlus" },
 ]
 
 function SearchSelect({
@@ -40,8 +42,9 @@ function SearchSelect({
   value: string
   onChange: (value: string) => void
   anyLabel: string
-  options: { value: string; label: string }[]
+  options: { value: string; label: MessageKey }[]
 }) {
+  const t = useT()
   return (
     <label className="relative block min-h-11 flex-1 px-1 lg:px-8">
       <span className="block t-caption font-bold uppercase tracking-wider text-subtle">
@@ -56,7 +59,7 @@ function SearchSelect({
         <option value="">{anyLabel}</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.label}
+            {t(option.label)}
           </option>
         ))}
       </select>
@@ -70,6 +73,7 @@ function SearchSelect({
 }
 
 export default function HomeHero() {
+  const t = useT()
   const [region, setRegion] = useState("")
   const [theme, setTheme] = useState("")
   const [duration, setDuration] = useState("")
@@ -88,27 +92,25 @@ export default function HomeHero() {
       <div className="absolute inset-y-0 right-0 hidden w-[55%] lg:block">
         <MediaImage
           src={heroImage} slug="home-hero"
-          alt="Biển Hồ nhìn từ trên cao, mặt nước xanh thẫm ôm lấy dải đất phủ thông"
+          alt={t("home.hero.altBienHo")}
           width={1600}
           height={900}
           decoding="async"
           className="h-full w-full object-cover"
         />
         <p className="absolute bottom-40 right-20 rounded-photo bg-paper px-4 py-2 t-caption text-ink">
-          Biển Hồ, Pleiku
+          {t("home.hero.location")}
         </p>
       </div>
 
       <div className="page-container relative py-12 lg:pb-44 lg:pt-24">
         <div className="hero-copy max-w-[760px]">
-          <p className="t-eyebrow !text-clay">HÀNH TRÌNH KHẮP VIỆT NAM</p>
+          <p className="t-eyebrow !text-clay">{t("home.hero.eyebrow")}</p>
           <h1 className="t-h1 text-ink">
-            Khám phá Việt Nam qua những hành trình đáng nhớ
+            {t("home.hero.heading")}
           </h1>
           <p className="t-lead mt-5 max-w-[560px] text-body">
-            Từ núi rừng phía Bắc, di sản miền Trung đến miền sông nước, biển đảo
-            phương Nam và Tây Nguyên, mỗi chuyến đi mở ra một sắc màu Việt Nam.
-            Chúng tôi giúp bạn chọn hành trình phù hợp và chuẩn bị mọi điều cần thiết.
+            {t("home.hero.description")}
           </p>
           <div className="home-hero-actions mt-8 flex flex-wrap gap-3">
             <a
@@ -119,7 +121,7 @@ export default function HomeHero() {
               }}
               className="btn-primary"
             >
-              Khám phá tour <ArrowRight size={18} aria-hidden="true" />
+              {t("home.hero.exploreCta")} <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a
               href="https://zalo.me/02693760898"
@@ -127,7 +129,7 @@ export default function HomeHero() {
               rel="noreferrer noopener"
               className="btn-outline bg-paper/80"
             >
-              Nhắn Zalo tư vấn
+              {t("home.hero.zaloCta")}
             </a>
           </div>
         </div>
@@ -135,7 +137,7 @@ export default function HomeHero() {
         <figure className="m-0 mt-8 lg:hidden">
           <MediaImage
             src={heroImage} slug="home-hero"
-            alt="Biển Hồ nhìn từ trên cao, mặt nước xanh thẫm ôm lấy dải đất phủ thông"
+            alt={t("home.hero.altBienHo")}
             width={1600}
             height={900}
             decoding="async"
@@ -145,37 +147,37 @@ export default function HomeHero() {
 
         <form
           onSubmit={submit}
-          aria-label="Tìm hành trình"
+          aria-label={t("home.hero.searchAria")}
           className="mt-6 flex flex-col gap-4 rounded-panel bg-paper p-5 shadow-search lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:translate-y-1/2 lg:flex-row lg:items-center lg:gap-0 lg:p-6"
         >
           <SearchSelect
-            label="Điểm đến"
+            label={t("home.hero.destination")}
             name="vung"
             value={region}
             onChange={setRegion}
-            anyLabel="Tất cả vùng"
+            anyLabel={t("home.hero.allRegions")}
             options={regionOptions}
           />
           <span aria-hidden="true" className="hidden h-14 w-px bg-line lg:block" />
           <SearchSelect
-            label="Chủ đề"
+            label={t("home.hero.theme")}
             name="theme"
             value={theme}
             onChange={setTheme}
-            anyLabel="Mọi chủ đề"
+            anyLabel={t("home.hero.allThemes")}
             options={themeOptions}
           />
           <span aria-hidden="true" className="hidden h-14 w-px bg-line lg:block" />
           <SearchSelect
-            label="Thời lượng"
+            label={t("home.hero.duration")}
             name="duration"
             value={duration}
             onChange={setDuration}
-            anyLabel="Mọi thời lượng"
+            anyLabel={t("home.hero.allDurations")}
             options={durationOptions}
           />
           <button type="submit" className="home-search-submit btn-primary lg:ml-8 lg:w-64">
-            Tìm hành trình
+            {t("home.hero.searchAria")}
           </button>
         </form>
       </div>

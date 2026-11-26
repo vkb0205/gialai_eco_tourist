@@ -7,44 +7,36 @@
  */
 
 import { mediaUrl } from "@/data/siteMedia"
+import { translate } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
 export type RegionSlug = "tay-nguyen" | "mien-bac" | "mien-trung" | "mien-nam"
 
 export type Region = {
   slug: RegionSlug
-  /** Vietnamese display name, used in pills, chips, and cards. */
-  name: string
+  /** Display name in the active language, used in pills, chips, and cards. */
+  readonly name: string
   /** One line characterising the region, shown as supporting text. */
-  characterisation: string
+  readonly characterisation: string
   /** Representative image for the region. */
   image: string | null
 }
 
+function region(slug: RegionSlug, nameKey: MessageKey, characterisationKey: MessageKey): Region {
+  const image = mediaUrl(`regions/${slug}.webp`)
+  return {
+    slug,
+    get name() { return translate(nameKey) },
+    get characterisation() { return translate(characterisationKey) },
+    image,
+  }
+}
+
 export const regions: Region[] = [
-  {
-    slug: "tay-nguyen",
-    name: "Tây Nguyên",
-    characterisation: "Rừng già, thác nước và nhịp cồng chiêng bản địa.",
-    image: mediaUrl("regions/tay-nguyen.webp"),
-  },
-  {
-    slug: "mien-bac",
-    name: "Miền Bắc",
-    characterisation: "Núi cao, làng nghề, vịnh đảo và những phiên chợ vùng cao.",
-    image: mediaUrl("regions/mien-bac.webp"),
-  },
-  {
-    slug: "mien-trung",
-    name: "Miền Trung",
-    characterisation: "Di sản, hang động, phố cổ và dải biển nhiều nắng.",
-    image: mediaUrl("regions/mien-trung.webp"),
-  },
-  {
-    slug: "mien-nam",
-    name: "Miền Nam",
-    characterisation: "Rừng ngập mặn, đảo xa và miền sông nước trù phú.",
-    image: mediaUrl("regions/mien-nam.webp"),
-  },
+  region("tay-nguyen", "home.region.tayNguyen", "home.regions.tayNguyenDescription"),
+  region("mien-bac", "home.region.north", "region.northCharacterisation"),
+  region("mien-trung", "home.region.central", "home.regions.centralDescription"),
+  region("mien-nam", "home.region.south", "home.regions.southDescription"),
 ]
 
 const regionBySlug = new Map<string, Region>(

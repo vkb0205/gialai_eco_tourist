@@ -1,7 +1,9 @@
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
+import { useT } from "@/i18n"
 
 export default function TourEnquiry({ slug }: { slug: string }) {
+  const t = useT()
   const query = new URLSearchParams({ service: "general", tour: slug }).toString()
 
   return (
@@ -11,10 +13,10 @@ export default function TourEnquiry({ slug }: { slug: string }) {
       className="scroll-mt-40 rounded-card bg-sky p-4 md:p-6"
     >
       <h2 id="tour-enquiry-title" className="m-0 text-[22px] font-bold text-ink">
-        Gửi yêu cầu tư vấn
+        {t("tour.enquiry.title")}
       </h2>
       <p className="m-0 mt-3 text-sm leading-6 text-body">
-        Gửi câu hỏi về hành trình này. Tư vấn viên sẽ liên hệ lại trong ngày.
+        {t("tour.enquiry.description")}
       </p>
       <a
         href={`#/services?${query}`}
@@ -24,7 +26,7 @@ export default function TourEnquiry({ slug }: { slug: string }) {
         }}
         className="btn-primary mt-5 w-full"
       >
-        Gửi yêu cầu tư vấn
+        {t("common.sendEnquiry")}
       </a>
     </section>
   )

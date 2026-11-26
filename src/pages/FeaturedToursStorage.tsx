@@ -4,6 +4,7 @@ import { loadPublishedTours } from "@/data/toursRepository"
 import TourCard from "@/pages/TourCardStorage"
 import type { Tour } from "@/data/tours"
 import { navigateTo } from "@/lib/useHashRoute"
+import { useT } from "@/i18n"
 
 const preferredSlugs = [
   "pleiku-kon-tum-mang-den-3n2d-ghep-doan",
@@ -42,6 +43,7 @@ function sortFeatured(tours: Tour[]): Tour[] {
 }
 
 export default function FeaturedTours() {
+  const t = useT()
   const [tours, setTours] = useState<Tour[]>([])
   const [total, setTotal] = useState(0)
   const [state, setState] = useState<"loading" | "ready" | "error">("loading")
@@ -71,9 +73,9 @@ export default function FeaturedTours() {
     >
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="t-eyebrow !text-clay">TOUR NỔI BẬT MÙA NÀY</p>
+          <p className="t-eyebrow !text-clay">{t("home.featured.eyebrow")}</p>
           <h2 id="featured-title" className="t-h2 text-ink">
-            Những hành trình đáng đi
+            {t("home.featured.heading")}
           </h2>
         </div>
         <a
@@ -84,19 +86,18 @@ export default function FeaturedTours() {
           }}
           className="t-btn hidden min-h-11 items-center gap-2 font-bold text-forest hover:text-forest-hover md:flex"
         >
-          {total > 0 ? `Xem tất cả ${total} tour  →` : "Xem tất cả tour  →"}
+          {total > 0 ? t("home.featured.viewAll", { count: total }) : t("home.featured.viewAllEmpty")}
         </a>
       </div>
 
       {state === "loading" && (
         <p role="status" className="py-16 text-center text-body">
-          Đang tải các hành trình…
+          {t("home.featured.loading")}
         </p>
       )}
       {state === "error" && (
         <p role="alert" className="py-16 text-center text-body">
-          Chưa thể tải hành trình lúc này. Bạn có thể xem toàn bộ danh mục ở
-          trang Khám phá tour.
+          {t("home.featured.error")}
         </p>
       )}
       {state === "ready" && (
@@ -124,7 +125,7 @@ export default function FeaturedTours() {
               }}
               className="btn-outline flex w-full items-center justify-center rounded-full text-center"
             >
-              Xem cả 6 tour nổi bật
+              {t("home.featured.viewSix")}
             </a>
           </div>
         </>

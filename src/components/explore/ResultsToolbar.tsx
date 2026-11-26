@@ -5,6 +5,7 @@ import type { FacetKey } from "@/data/filters"
 import { regionName } from "@/data/regions"
 import { SORT_LABELS, SORT_MODES } from "@/lib/filterTours"
 import type { FilterState, SortMode } from "@/lib/filterTours"
+import { translate, useRichT, useT } from "@/i18n"
 
 interface RegionChip {
   kind: "region"
@@ -50,7 +51,7 @@ export function buildActiveChips(state: FilterState): ActiveChip[] {
     chips.push({
       kind: "keyword",
       value: keyword,
-      label: `Từ khóa: ${keyword}`,
+      label: translate("common.keywordLabel", { keyword }),
     })
   }
 
@@ -88,6 +89,8 @@ const ResultsToolbar = forwardRef<HTMLButtonElement, {
   },
   filterTriggerRef,
 ) {
+  const t = useT()
+  const rich = useRichT()
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -96,7 +99,7 @@ const ResultsToolbar = forwardRef<HTMLButtonElement, {
           aria-atomic="true"
           className="m-0 text-[15px] text-body"
         >
-          Đang hiện <strong className="font-bold text-ink">{total}</strong> tour
+          {rich("explore.results.showingTotal", { total: <strong className="font-bold text-ink">{total}</strong> })}
         </p>
 
         <div className="flex w-full items-center gap-2 sm:w-auto">
@@ -109,7 +112,7 @@ const ResultsToolbar = forwardRef<HTMLButtonElement, {
             className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-button border border-ink/20 bg-paper px-5 text-[15px] font-bold text-ink transition-colors hover:bg-leaf lg:hidden"
           >
             <FunnelSimple size={16} aria-hidden="true" />
-            Bộ lọc
+            {t("explore.filters.title")}
             {activeCount > 0 && (
               <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-forest px-1.5 text-sm font-bold tabular-nums text-paper">
                 {activeCount}
@@ -122,7 +125,7 @@ const ResultsToolbar = forwardRef<HTMLButtonElement, {
               htmlFor="sort-select"
               className="sr-only text-xs font-bold uppercase tracking-[0.8px] text-subtle sm:not-sr-only"
             >
-              Sắp xếp
+              {t("explore.filters.sort")}
             </label>
             <div className="relative min-w-0 flex-1 sm:flex-none">
               <select
@@ -150,7 +153,7 @@ const ResultsToolbar = forwardRef<HTMLButtonElement, {
 
       {chips.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <h2 className="sr-only">Bộ lọc đang áp dụng</h2>
+          <h2 className="sr-only">{t("explore.filters.appliedHeading")}</h2>
           {chips.map((chip) => (
             <button
               key={`${chip.kind}-${
@@ -162,7 +165,7 @@ const ResultsToolbar = forwardRef<HTMLButtonElement, {
             >
               {chip.label}
               <X size={14} aria-hidden="true" />
-              <span className="sr-only">, bỏ bộ lọc này</span>
+              <span className="sr-only">{t("common.removeFilter")}</span>
             </button>
           ))}
 
@@ -171,7 +174,7 @@ const ResultsToolbar = forwardRef<HTMLButtonElement, {
             onClick={onClearAll}
             className="ml-1 min-h-11 text-[15px] font-bold text-forest underline underline-offset-4 hover:text-forest-hover"
           >
-            Xóa tất cả
+            {t("common.clearAll")}
           </button>
         </div>
       )}

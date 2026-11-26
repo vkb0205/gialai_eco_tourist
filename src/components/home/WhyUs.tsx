@@ -1,28 +1,31 @@
+import { useT } from "@/i18n"
+
 const reasons = [
   {
     number: "01",
-    title: "Hướng dẫn viên là người bản địa",
-    mobileTitle: "Hướng dẫn viên bản địa",
-    body: "Nói được tiếng Ba Na, Jrai; giới thiệu bạn với già làng, không phải với quầy lưu niệm.",
-    mobileBody: "Nói tiếng Ba Na, Jrai; đưa bạn gặp già làng.",
+    title: "home.why.localGuide.title",
+    mobileTitle: "home.why.localGuide.mobileTitle",
+    body: "home.why.localGuide.body",
+    mobileBody: "home.why.localGuide.mobileBody",
   },
   {
     number: "02",
-    title: "Đoàn nhỏ, tối đa 12 khách",
-    mobileTitle: "Đoàn nhỏ, tối đa 12 khách",
-    body: "Đủ ít để vào được nhà rông, đủ thân để bữa tối thành buổi trò chuyện.",
-    mobileBody: "Đủ ít để được mời vào nhà rông.",
+    title: "home.why.smallGroups.title",
+    mobileTitle: "home.why.smallGroups.title",
+    body: "home.why.smallGroups.body",
+    mobileBody: "home.why.smallGroups.mobileBody",
   },
   {
     number: "03",
-    title: "Du lịch có trách nhiệm",
-    mobileTitle: "Du lịch có trách nhiệm",
-    body: "Một phần chi phí trả thẳng cho hộ đón khách; không nhựa dùng một lần trên đường rừng.",
-    mobileBody: "Chi phí trả thẳng cho hộ đón khách.",
+    title: "home.why.responsible.title",
+    mobileTitle: "home.why.responsible.title",
+    body: "home.why.responsible.body",
+    mobileBody: "home.why.responsible.mobileBody",
   },
-]
+] as const
 
 export default function WhyUs() {
+  const t = useT()
   return (
     <section
       id="about"
@@ -31,16 +34,15 @@ export default function WhyUs() {
     >
       <div className="page-container grid gap-10 lg:grid-cols-[1fr_1px_1.4fr] lg:gap-12">
         <div>
-          <p className="t-eyebrow !text-lake">VÌ SAO ĐI CÙNG CHÚNG TÔI</p>
+          <p className="t-eyebrow !text-lake">{t("home.why.eyebrow")}</p>
           <h2
             id="why-title"
             className="text-[28px] font-bold leading-[36px] text-ink lg:text-[32px] lg:leading-[42px]"
           >
-            Người địa phương dẫn, nên đường đi khác
+            {t("home.why.title")}
           </h2>
           <p className="mt-5 text-base leading-[26px] text-body">
-            Từ Pleiku, chúng tôi kết nối bạn với những người địa phương am hiểu
-            điểm đến và cùng bạn chọn hành trình phù hợp trên khắp Việt Nam.
+            {t("home.why.description")}
           </p>
         </div>
 
@@ -60,12 +62,12 @@ export default function WhyUs() {
               </span>
               <div>
                 <h3 className="text-lg font-bold leading-[27px] text-ink lg:text-[20px] lg:leading-[30px]">
-                  <span className="hidden lg:inline">{reason.title}</span>
-                  <span className="lg:hidden">{reason.mobileTitle}</span>
+                  <span className="hidden lg:inline">{t(reason.title)}</span>
+                  <span className="lg:hidden">{t(reason.mobileTitle)}</span>
                 </h3>
                 <p className="mt-2 text-sm leading-[22px] text-body lg:text-base lg:leading-[26px]">
-                  <span className="hidden lg:inline">{reason.body}</span>
-                  <span className="lg:hidden">{reason.mobileBody}</span>
+                  <span className="hidden lg:inline">{t(reason.body)}</span>
+                  <span className="lg:hidden">{t(reason.mobileBody)}</span>
                 </p>
               </div>
             </li>

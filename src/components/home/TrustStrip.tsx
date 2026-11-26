@@ -1,26 +1,30 @@
-const items = [
-  { value: "12+ năm", label: "đồng hành trên hành trình khắp Việt Nam", tone: "text-forest" },
+import { useT } from "@/i18n"
+import type { MessageKey } from "@/i18n"
+
+const items: { value: MessageKey; label: MessageKey; tone: string }[] = [
+  { value: "home.trust.12Years", label: "home.trust.highlandsLabel", tone: "text-forest" },
   {
-    value: "Tối đa 12 khách",
-    label: "mỗi đoàn, để không làm ồn bản làng",
+    value: "home.trust.maxGuests",
+    label: "home.trust.smallGroupsLabel",
     tone: "text-lake",
   },
   {
-    value: "100% HDV bản địa",
-    label: "người Gia Lai, Kon Tum, Đắk Lắk",
+    value: "home.trust.localGuides",
+    label: "home.trust.localGuidesLabel",
     tone: "text-clay",
   },
   {
-    value: "Trả lời trong 15'",
-    label: "qua Zalo hoặc điện thoại, giờ hành chính",
+    value: "home.trust.replyTime",
+    label: "home.trust.replyLabel",
     tone: "text-forest",
   },
 ]
 
 export default function TrustStrip() {
+  const t = useT()
   return (
     <section
-      aria-label="Vì sao khách tin chúng tôi"
+      aria-label={t("home.trust.aria")}
       className="page-container pt-12 lg:pt-28"
     >
       <ul className="m-0 grid list-none grid-cols-1 gap-6 border-b border-line p-0 pb-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -29,10 +33,10 @@ export default function TrustStrip() {
             <strong
               className={`block text-[20px] font-bold leading-[30px] ${item.tone}`}
             >
-              {item.value}
+              {t(item.value)}
             </strong>
             <span className="mt-1 block text-sm leading-[21px] text-subtle">
-              {item.label}
+              {t(item.label)}
             </span>
           </li>
         ))}

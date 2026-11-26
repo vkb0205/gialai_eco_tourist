@@ -37,7 +37,12 @@ export function parseFilterState(query: string): FilterState {
   )
 
   for (const group of facetGroups) {
-    const values = readList(params, group.key)
+    let values = readList(params, group.key)
+    if (group.key === "tourGroup") {
+      const special = readList(params, "special").map(normalizeSpecialValue).filter(Boolean)
+      values = [...values.filter((value) => value !== "special"), ...special]
+    }
+    if (group.key === "destination") values = values.map(normalizeDestinationValue)
     const valid = values.filter((value) =>
       group.options.some((option) => option.value === value),
     )
@@ -75,7 +80,13 @@ export function serialiseFilterState(state: FilterState): string {
 
   for (const group of facetGroups) {
     const values = state.facets[group.key] ?? []
-    if (values.length > 0) params.set(group.key, values.join(","))
+    if (values.length === 0) continue
+    if (group.key === "tourGroup" && ["cruise", "students", "veterans"].includes(values[0])) {
+      params.set("tourGroup", "special")
+      params.set("special", values[0])
+    } else {
+      params.set(group.key, values.join(","))
+    }
   }
 
   const keyword = state.keyword.trim()
@@ -84,6 +95,55 @@ export function serialiseFilterState(state: FilterState): string {
   if (state.page && state.page > 1) params.set(PAGE_PARAM, String(state.page))
 
   return params.toString()
+}
+
+const destinationAliases: Record<string, string> = {
+  "thái lan": "thai-lan",
+  thailand: "thai-lan",
+  campuchia: "campuchia",
+  cambodia: "campuchia",
+  "lào": "lao",
+  laos: "lao",
+  singapore: "singapore",
+  malaysia: "malaysia",
+  "hàn quốc": "han-quoc",
+  "south korea": "han-quoc",
+  korea: "han-quoc",
+  "nhật bản": "nhat-ban",
+  japan: "nhat-ban",
+  "trung quốc": "trung-quoc",
+  china: "trung-quoc",
+  "sri lanka": "sri-lanka",
+  indonesia: "indonesia",
+  bali: "bali",
+  myanmar: "myanmar",
+  "mông cổ": "mong-co",
+  mongolia: "mong-co",
+  mỹ: "my",
+  usa: "my",
+  "united states": "my",
+  "united states of america": "my",
+  pháp: "phap",
+  france: "phap",
+  đức: "duc",
+  germany: "duc",
+  bỉ: "bi",
+  belgium: "bi",
+  "hà lan": "ha-lan",
+  netherlands: "ha-lan",
+  "the netherlands": "ha-lan",
+}
+
+function normalizeDestinationValue(value: string): string {
+  return destinationAliases[value.toLocaleLowerCase("vi-VN")] ?? value
+}
+
+function normalizeSpecialValue(value: string): string {
+  const normalized = value.toLocaleLowerCase("vi-VN")
+  if (["cruise", "du-thuyen", "tour du thuyền"].includes(normalized)) return "cruise"
+  if (["students", "student", "hoc-sinh-sinh-vien", "tour trải nghiệm học sinh-sinh viên"].includes(normalized)) return "students"
+  if (["veterans", "veteran", "cuu-chien-binh", "tour cựu chiến binh"].includes(normalized)) return "veterans"
+  return ""
 }
 
 /** Toggle a region slug, preserving everything else. */

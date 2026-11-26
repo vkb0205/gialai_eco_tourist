@@ -3,6 +3,8 @@ import type { CarFacetKey } from "@/data/carRentalFilters"
 import { regions } from "@/data/regions"
 import type { Vehicle } from "@/data/carRental"
 import { normalizeForSearch } from "./text"
+import { translate } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
 /**
  * Pure filter, sort, and facet-counting engine for the car rental catalogue.
@@ -18,12 +20,21 @@ export const CAR_SORT_MODES = [
 ] as const
 export type CarSortMode = typeof CAR_SORT_MODES[number]
 
-export const CAR_SORT_LABELS: Record<CarSortMode, string> = {
-  "goi-y": "Gợi ý của chúng tôi",
-  "gia-tang": "Giá thấp đến cao",
-  "gia-giam": "Giá cao đến thấp",
-  "cho-tang": "Số chỗ tăng dần",
+const carSortLabelKeys: Record<CarSortMode, MessageKey> = {
+  "goi-y": "vehicle.sort.recommended",
+  "gia-tang": "vehicle.sort.priceAscending",
+  "gia-giam": "vehicle.sort.priceDescending",
+  "cho-tang": "vehicle.sort.seatsAscending",
 }
+
+export const CAR_SORT_LABELS: Record<CarSortMode, string> = new Proxy(
+  {} as Record<CarSortMode, string>,
+  {
+    get(_target, mode: CarSortMode) {
+      return translate(carSortLabelKeys[mode])
+    },
+  },
+)
 
 export function isCarSortMode(value: string): value is CarSortMode {
   return (CAR_SORT_MODES as readonly string[]).includes(value)
@@ -70,13 +81,8 @@ export function hasActiveCarFilters(state: CarFilterState): boolean {
   return countActiveCarFilters(state) > 0
 }
 
-const vehicleSearchIndex = new WeakMap<Vehicle, string>()
-
 function searchableText(vehicle: Vehicle): string {
-  const cached = vehicleSearchIndex.get(vehicle)
-  if (cached) return cached
-
-  const text = normalizeForSearch(
+  return normalizeForSearch(
     [
       vehicle.name,
       vehicle.brand,
@@ -87,8 +93,6 @@ function searchableText(vehicle: Vehicle): string {
       ),
     ].join(" "),
   )
-  vehicleSearchIndex.set(vehicle, text)
-  return text
 }
 
 function matchesKeyword(vehicle: Vehicle, foldedKeyword: string): boolean {

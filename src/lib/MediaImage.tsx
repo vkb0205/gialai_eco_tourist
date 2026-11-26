@@ -1,5 +1,7 @@
 ﻿import { useEffect, useRef, useState } from "react"
 
+import { useT } from "@/i18n"
+
 type MediaImageProps = {
   src: string | null | undefined
   slug: string
@@ -24,6 +26,7 @@ export default function MediaImage({
   height,
   fetchPriority,
 }: MediaImageProps) {
+  const t = useT()
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const lastReportedRef = useRef<string | null>(null)
   const missing = !src || failedSrc === src
@@ -51,10 +54,10 @@ export default function MediaImage({
     return (
       <div
         role="img"
-        aria-label={`Image unavailable: ${slug}`}
+        aria-label={t("tour.card.imageUnavailable")}
         className={`media-error-frame ${className}`}
       >
-        <span>Image unavailable</span>
+        <span>{t("tour.card.imageUnavailable")}</span>
         <code>{slug}</code>
       </div>
     )

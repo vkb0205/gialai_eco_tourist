@@ -1,5 +1,7 @@
 import { tourGroups } from "./tours"
-import type { Difficulty, Theme, Tour, TourGroup } from "./tours"
+import type { Difficulty, Theme, Tour, ExploreTourGroup } from "./tours"
+import { translate } from "@/i18n"
+import type { MessageKey } from "@/i18n"
 
 /**
  * Facet group configuration.
@@ -24,15 +26,15 @@ export type FacetKey =
 export type FacetOption = {
   /** Stable value written to the URL. */
   value: string
-  /** Vietnamese label. */
-  label: string
+  /** Label in the active language. */
+  readonly label: string
   /** Whether a given tour satisfies this option. */
   matches: (tour: Tour) => boolean
 }
 
 export type FacetGroup = {
   key: FacetKey
-  label: string
+  readonly label: string
   /**
    * `multiple` lets options inside the group combine as OR (FR-004).
    * `single` restricts the group to one active option at a time.
@@ -41,28 +43,30 @@ export type FacetGroup = {
   options: FacetOption[]
 }
 
-const themeLabels: Record<Theme, string> = {
-  trekking: "Trekking",
-  "van-hoa": "Văn hóa",
-  "thien-nhien": "Thiên nhiên",
-  "phieu-luu": "Phiêu lưu",
-  "am-thuc": "Ẩm thực",
-  "bien-dao": "Biển đảo",
+const themeLabels: Record<Theme, MessageKey> = {
+  trekking: "home.theme.trekking",
+  "van-hoa": "filter.theme.culture",
+  "thien-nhien": "filter.theme.nature",
+  "phieu-luu": "filter.theme.adventure",
+  "am-thuc": "filter.theme.food",
+  "bien-dao": "filter.theme.islands",
 }
 
-const difficultyLabels: Record<Difficulty, string> = {
-  de: "Nhẹ nhàng",
-  vua: "Vừa sức",
-  kho: "Thử thách",
+const difficultyLabels: Record<Difficulty, MessageKey> = {
+  de: "filter.difficulty.easy",
+  vua: "filter.difficulty.moderate",
+  kho: "filter.difficulty.challenging",
 }
 
 /** Public label lookups, reused by cards and chips so wording never diverges. */
 export function themeLabel(theme: string): string {
-  return themeLabels[(theme as Theme)] ?? theme
+  const key = themeLabels[theme as Theme]
+  return key ? translate(key) : theme
 }
 
 export function difficultyLabel(difficulty: string): string {
-  return difficultyLabels[(difficulty as Difficulty)] ?? difficulty
+  const key = difficultyLabels[difficulty as Difficulty]
+  return key ? translate(key) : difficulty
 }
 
 const seasonMonths: Record<string, number[]> = {
@@ -72,60 +76,60 @@ const seasonMonths: Record<string, number[]> = {
   dong: [10, 11, 12],
 }
 
-const seasonLabels: Record<string, string> = {
-  xuan: "Tháng 1 - 3",
-  he: "Tháng 4 - 6",
-  thu: "Tháng 7 - 9",
-  dong: "Tháng 10 - 12",
+const seasonLabels: Record<string, MessageKey> = {
+  xuan: "filter.season.spring",
+  he: "filter.season.summer",
+  thu: "filter.season.autumn",
+  dong: "filter.season.winter",
 }
 
 export const facetGroups: FacetGroup[] = [
   {
     key: "theme",
-    label: "Chủ đề",
+    get label() { return translate("filter.themeHeading") },
     mode: "multiple",
     options: (Object.keys(themeLabels) as Theme[]).map((theme) => ({
       value: theme,
-      label: themeLabels[theme],
+      get label() { return translate(themeLabels[theme]) },
       matches: (tour) => tour.theme === theme,
     })),
   },
   {
     key: "duration",
-    label: "Số ngày",
+    get label() { return translate("filter.durationHeading") },
     mode: "multiple",
     options: [
       {
         value: "1",
-        label: "1 ngày",
+        get label() { return translate("filter.duration.oneDay") },
         matches: (tour) => tour.durationDays === 1,
       },
       {
         value: "2-3",
-        label: "2 - 3 ngày",
+        get label() { return translate("filter.duration.twoToThree") },
         matches: (tour) => tour.durationDays >= 2 && tour.durationDays <= 3,
       },
       {
         value: "4+",
-        label: "4 ngày trở lên",
+        get label() { return translate("filter.duration.fourPlus") },
         matches: (tour) => tour.durationDays >= 4,
       },
     ],
   },
   {
     key: "price",
-    label: "Mức giá",
+    get label() { return translate("filter.priceHeading") },
     mode: "multiple",
     options: [
       {
         value: "duoi-1",
-        label: "Dưới 1 triệu",
+        get label() { return translate("filter.price.underOneMillion") },
         matches: (tour) =>
           tour.priceVnd !== null && tour.priceVnd < 1_000_000,
       },
       {
         value: "1-2",
-        label: "1 - 2 triệu",
+        get label() { return translate("filter.price.oneToTwoMillion") },
         matches: (tour) =>
           tour.priceVnd !== null &&
           tour.priceVnd >= 1_000_000 &&
@@ -133,7 +137,7 @@ export const facetGroups: FacetGroup[] = [
       },
       {
         value: "2-4",
-        label: "2 - 4 triệu",
+        get label() { return translate("filter.price.twoToFourMillion") },
         matches: (tour) =>
           tour.priceVnd !== null &&
           tour.priceVnd >= 2_000_000 &&
@@ -141,7 +145,7 @@ export const facetGroups: FacetGroup[] = [
       },
       {
         value: "tren-4",
-        label: "Trên 4 triệu",
+        get label() { return translate("filter.price.overFourMillion") },
         matches: (tour) =>
           tour.priceVnd !== null && tour.priceVnd >= 4_000_000,
       },
@@ -149,23 +153,23 @@ export const facetGroups: FacetGroup[] = [
   },
   {
     key: "difficulty",
-    label: "Thể lực",
+    get label() { return translate("filter.difficultyHeading") },
     mode: "multiple",
     options: (Object.keys(difficultyLabels) as Difficulty[]).map(
       (difficulty) => ({
         value: difficulty,
-        label: difficultyLabels[difficulty],
+        get label() { return translate(difficultyLabels[difficulty]) },
         matches: (tour) => tour.difficulty === difficulty,
       }),
     ),
   },
   {
     key: "season",
-    label: "Thời điểm khởi hành",
+    get label() { return translate("filter.seasonHeading") },
     mode: "multiple",
     options: Object.keys(seasonMonths).map((season) => ({
       value: season,
-      label: seasonLabels[season],
+      get label() { return translate(seasonLabels[season]) },
       matches: (tour) =>
         tour.departureMonths.some((month) =>
           seasonMonths[season].includes(month),
@@ -174,17 +178,17 @@ export const facetGroups: FacetGroup[] = [
   },
   {
     key: "group",
-    label: "Quy mô nhóm",
+    get label() { return translate("filter.groupHeading") },
     mode: "multiple",
     options: [
       {
         value: "rat-nho",
-        label: "Tối đa 8 người",
+        get label() { return translate("filter.group.upToEight") },
         matches: (tour) => tour.groupMax !== null && tour.groupMax <= 8,
       },
       {
         value: "nho",
-        label: "9 - 12 người",
+        get label() { return translate("filter.group.nineToTwelve") },
         matches: (tour) =>
           tour.groupMax !== null &&
           tour.groupMax > 8 &&
@@ -192,59 +196,93 @@ export const facetGroups: FacetGroup[] = [
       },
       {
         value: "vua",
-        label: "13 người trở lên",
+        get label() { return translate("filter.group.thirteenPlus") },
         matches: (tour) => tour.groupMax !== null && tour.groupMax > 12,
       },
     ],
   },
   {
     key: "tourGroup",
-    label: "Loại hành trình",
+    get label() { return translate("filter.typeHeading") },
     mode: "single",
-    options: (Object.entries(tourGroups) as [TourGroup, (typeof tourGroups)[TourGroup]][]).map(
-      ([value, group]) => ({
-        value,
-        label: group.label,
-        matches: (tour) => tour.tourGroup === value,
-      }),
+    options: (Object.keys(tourGroups) as ExploreTourGroup[]).map(
+      (value) => {
+        const group = tourGroups[value]
+        const specialCategory = group.values[0]
+        return {
+          value,
+          get label() { return group.label },
+          matches: (tour: Tour) => value === "domestic"
+            ? tour.tourGroup === "domestic"
+            : value === "international"
+              ? tour.tourGroup === "international"
+              : tour.tourGroup === "special" && tour.category === specialCategory,
+        }
+      },
     ),
   },
   {
     key: "destination",
-    label: "Điểm đến quốc tế",
+    get label() { return translate("filter.destinationHeading") },
     mode: "multiple",
-    options: [
-      "Thái Lan",
-      "Campuchia",
-      "Singapore",
-      "Hàn Quốc",
-      "Nhật Bản",
-      "Trung Quốc",
-      "Mỹ",
-      "Khác",
-    ].map((value) => ({
+    options: (
+      [
+        ["thai-lan", "filter.destination.thailand"],
+        ["campuchia", "filter.destination.cambodia"],
+        ["lao", "filter.destination.laos"],
+        ["singapore", "filter.destination.singapore"],
+        ["malaysia", "filter.destination.malaysia"],
+        ["han-quoc", "filter.destination.korea"],
+        ["nhat-ban", "filter.destination.japan"],
+        ["trung-quoc", "filter.destination.china"],
+        ["sri-lanka", "filter.destination.sriLanka"],
+        ["indonesia", "filter.destination.indonesia"],
+        ["bali", "filter.destination.bali"],
+        ["myanmar", "filter.destination.myanmar"],
+        ["mong-co", "filter.destination.mongolia"],
+        ["my", "filter.destination.us"],
+        ["phap", "filter.destination.france"],
+        ["duc", "filter.destination.germany"],
+        ["bi", "filter.destination.belgium"],
+        ["ha-lan", "filter.destination.netherlands"],
+      ] as [string, MessageKey][]
+    ).map(([value, key]) => ({
       value,
-      label: value,
+      get label() { return translate(key) },
       matches: (tour) =>
-        tour.tourGroup === "international" && tour.category === value,
-    })),
-  },
-  {
-    key: "special",
-    label: "Hành trình đặc biệt",
-    mode: "multiple",
-    options: [
-      "Tour du thuyền",
-      "Tour trải nghiệm học sinh-sinh viên",
-      "Tour Cựu Chiến Binh",
-    ].map((value) => ({
-      value,
-      label: value,
-      matches: (tour) =>
-        tour.tourGroup === "special" && tour.category === value,
+        tour.tourGroup === "international" && destinationNames(value).some((name) => normalized(tour.category) === normalized(name)),
     })),
   },
 ]
+
+const destinationAliases: Record<string, string[]> = {
+  "thai-lan": ["Thái Lan", "Thailand"],
+  campuchia: ["Campuchia", "Cambodia"],
+  lao: ["Lào", "Laos"],
+  singapore: ["Singapore"],
+  malaysia: ["Malaysia"],
+  "han-quoc": ["Hàn Quốc", "South Korea", "Korea"],
+  "nhat-ban": ["Nhật Bản", "Japan"],
+  "trung-quoc": ["Trung Quốc", "China"],
+  "sri-lanka": ["Sri Lanka"],
+  indonesia: ["Indonesia"],
+  bali: ["Bali"],
+  myanmar: ["Myanmar"],
+  "mong-co": ["Mông Cổ", "Mongolia"],
+  my: ["Mỹ", "USA", "United States", "United States of America"],
+  phap: ["Pháp", "France"],
+  duc: ["Đức", "Germany"],
+  bi: ["Bỉ", "Belgium"],
+  "ha-lan": ["Hà Lan", "Netherlands", "The Netherlands"],
+}
+
+function destinationNames(slug: string): string[] {
+  return destinationAliases[slug] ?? []
+}
+
+function normalized(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim()
+}
 
 const facetGroupByKey = new Map<string, FacetGroup>(
   facetGroups.map((group) => [group.key, group]),

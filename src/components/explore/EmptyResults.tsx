@@ -1,5 +1,6 @@
 import { ArrowCounterClockwise, Binoculars } from "@phosphor-icons/react"
 import type { RelaxSuggestion } from "@/lib/filterTours"
+import { useT } from "@/i18n"
 
 /**
  * Zero-result state (FR-011, SC-007).
@@ -19,6 +20,7 @@ export default function EmptyResults({
   onRelax: (suggestion: RelaxSuggestion) => void
   onClearAll: () => void
 }) {
+  const t = useT()
   return (
     <div className="flex flex-col items-start rounded-panel bg-sky px-6 py-12 text-left lg:items-center lg:px-12 lg:text-center">
       <span
@@ -29,13 +31,13 @@ export default function EmptyResults({
       </span>
 
       <h2 className="m-0 mt-6 text-[28px] font-bold leading-[1.25] text-ink">
-        Chưa có hành trình nào khớp
+        {t("explore.results.noResultsTitle")}
       </h2>
 
       <p className="m-0 mt-3 max-w-[34rem] text-base leading-7 text-body">
         {suggestion
-          ? "Bộ lọc hiện tại hơi hẹp. Bỏ bớt một điều kiện là danh sách mở lại ngay."
-          : "Bộ lọc hiện tại không còn hành trình nào. Hãy bỏ bớt điều kiện hoặc xóa tất cả bộ lọc để xem thêm hành trình."}
+          ? t("explore.results.noResultsNarrow")
+          : t("explore.results.noResultsEmpty")}
       </p>
 
       <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -45,9 +47,9 @@ export default function EmptyResults({
             onClick={() => onRelax(suggestion)}
             className="btn-primary !min-h-12 !px-6 !text-[15px]"
           >
-            Bỏ “{suggestion.label}”
+            {t("explore.results.removeSuggestion", { suggestion: suggestion.label })}
             <span className="font-medium tabular-nums">
-              ({suggestion.resultingCount} hành trình)
+              {t("explore.results.suggestionCount", { count: suggestion.resultingCount })}
             </span>
           </button>
         )}
@@ -58,7 +60,7 @@ export default function EmptyResults({
           className="btn-outline !min-h-12 !gap-2 !bg-paper !px-6 !text-[15px] hover:!bg-leaf"
         >
           <ArrowCounterClockwise size={16} aria-hidden="true" />
-          Xóa tất cả bộ lọc
+          {t("common.clearAllFilters")}
         </button>
       </div>
     </div>

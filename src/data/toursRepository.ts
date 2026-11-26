@@ -3,6 +3,7 @@ import type { RegionSlug } from "@/data/regions"
 import type { Difficulty, Theme, Tour } from "@/data/tours"
 import { isSupabaseConfigured, supabase } from "@/lib/supabase"
 import { mediaUrl } from "@/data/siteMedia"
+import { translate } from "@/i18n"
 
 type JsonObject = Record<string, unknown>
 
@@ -155,6 +156,40 @@ function routeNames(value: unknown): string[] {
     .filter((item): item is string => typeof item === "string")
 }
 
+const internationalDestinationHints: [string, string[]][] = [
+  ["Bali", ["Bali"]],
+  ["Thái Lan", ["Thailand", "Thái Lan", "Bangkok", "Chiang Mai", "Phuket"]],
+  ["Campuchia", ["Cambodia", "Campuchia", "Siem Reap", "Phnom Penh"]],
+  ["Lào", ["Laos", "Lào", "Vientiane", "Luang Prabang"]],
+  ["Singapore", ["Singapore"]],
+  ["Malaysia", ["Malaysia", "Kuala Lumpur", "Penang"]],
+  ["Hàn Quốc", ["South Korea", "Hàn Quốc", "Seoul", "Jeju"]],
+  ["Nhật Bản", ["Japan", "Nhật Bản", "Tokyo", "Kyoto", "Osaka", "Hokkaido"]],
+  ["Trung Quốc", ["China", "Trung Quốc", "Beijing", "Shanghai"]],
+  ["Sri Lanka", ["Sri Lanka", "Colombo", "Kandy"]],
+  ["Indonesia", ["Indonesia", "Jakarta"]],
+  ["Myanmar", ["Myanmar", "Yangon", "Bagan"]],
+  ["Mông Cổ", ["Mongolia", "Mông Cổ", "Ulaanbaatar"]],
+  ["Mỹ", ["USA", "United States", "United States of America", "Mỹ", "New York", "California"]],
+  ["Pháp", ["France", "Pháp", "Paris"]],
+  ["Đức", ["Germany", "Đức", "Berlin"]],
+  ["Bỉ", ["Belgium", "Bỉ", "Brussels"]],
+  ["Hà Lan", ["Netherlands", "The Netherlands", "Hà Lan", "Amsterdam"]],
+]
+
+function normalizeDestinationText(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase()
+}
+
+function inferInternationalDestination(row: PublicTourCardRow): string {
+  const source = normalizeDestinationText(
+    [row.title, row.summary, ...routeNames(row.route)].join(" "),
+  )
+  return internationalDestinationHints.find(([, aliases]) =>
+    aliases.some((alias) => source.includes(normalizeDestinationText(alias))),
+  )?.[0] ?? "Khác"
+}
+
 function toRegionSlug(value: string): RegionSlug {
   return regionSlugMap[value] ?? "tay-nguyen"
 }
@@ -176,13 +211,17 @@ function toDifficulty(value: string | null): Difficulty | null {
 }
 
 function durationLabel(days: number, nights: number): string {
-  return nights === 0 ? `${days} ngày` : `${days} ngày · ${nights} đêm`
+  return nights === 0
+    ? translate("tour.duration.days", { days })
+    : translate("tour.duration.daysAndNights", { days, nights })
 }
 
 function mapTour(row: PublicTourCardRow, coverPath?: string): Tour {
   const regionSlug = toRegionSlug(row.region_slug)
   const category =
-    row.category_code === "international" ? "Khác" : regionName(regionSlug)
+    row.category_code === "international"
+      ? inferInternationalDestination(row)
+      : regionName(regionSlug)
 
   const image = mediaUrl(coverPath ?? row.image_url) ?? ""
 
@@ -195,7 +234,9 @@ function mapTour(row: PublicTourCardRow, coverPath?: string): Tour {
     category,
     theme: toTheme(row.theme),
     durationDays: row.duration_days,
-    durationLabel: durationLabel(row.duration_days, row.duration_nights),
+    get durationLabel() {
+      return durationLabel(row.duration_days, row.duration_nights)
+    },
     priceVnd: row.price_mode === "amount" ? row.card_price_vnd : null,
     difficulty: toDifficulty(row.difficulty),
     groupMax: row.group_max,

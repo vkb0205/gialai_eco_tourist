@@ -1,4 +1,5 @@
 import { isSupabaseConfigured, supabase } from "@/lib/supabase"
+import { translate } from "@/i18n"
 
 export type ServiceSubmissionKey = "general" | "car" | "visa" | "flight"
 
@@ -13,8 +14,7 @@ export type ServiceSubmissionInput = {
   privacyConsent: boolean
 }
 
-const missingConfigurationMessage =
-  "Biểu mẫu chưa được kết nối với hệ thống lưu trữ. Vui lòng gọi trực tiếp cho chúng tôi."
+class ServiceSubmissionConfigurationError extends Error {}
 
 /**
  * Persist a website enquiry without returning the inserted row to the public
@@ -24,7 +24,7 @@ export async function submitServiceSubmission(
   input: ServiceSubmissionInput,
 ): Promise<void> {
   if (!isSupabaseConfigured || !supabase) {
-    throw new Error(missingConfigurationMessage)
+    throw new ServiceSubmissionConfigurationError()
   }
 
   const { error } = await supabase.from("service_submissions").insert({
@@ -45,9 +45,9 @@ export async function submitServiceSubmission(
 
 /** Convert an unknown submit error into a message safe to show to a visitor. */
 export function submissionErrorMessage(error: unknown): string {
-  if (error instanceof Error && error.message === missingConfigurationMessage) {
-    return error.message
+  if (error instanceof ServiceSubmissionConfigurationError) {
+    return translate("services.error.notConfigured")
   }
 
-  return "Không thể ghi nhận yêu cầu lúc này. Vui lòng thử lại hoặc gọi trực tiếp cho chúng tôi."
+  return translate("services.error.submitFailed")
 }

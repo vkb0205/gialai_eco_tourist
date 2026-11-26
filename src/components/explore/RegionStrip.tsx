@@ -1,4 +1,5 @@
 import { regions } from "@/data/regions"
+import { useT } from "@/i18n"
 
 /** Pastel tone per region, matching the v2 design's colourful chips. */
 const TONES: Record<string, string> = {
@@ -26,6 +27,7 @@ export default function RegionStrip({
   onToggle: (slug: string) => void
   onSelectAll: () => void
 }) {
+  const t = useT()
   const allRegionsSelected = selected.length === 0
   const totalCount = Object.values(counts).reduce((sum, count) => sum + count, 0)
 
@@ -38,13 +40,13 @@ export default function RegionStrip({
         id="region-strip-heading"
         className="m-0 shrink-0 text-xs font-bold uppercase tracking-[0.8px] text-subtle"
       >
-        Vùng
+        {t("explore.regionStrip.title")}
       </h2>
 
       <div
         className="min-w-0 flex-1 overflow-x-auto"
         role="group"
-        aria-label="Lọc theo vùng miền"
+        aria-label={t("explore.regionStrip.aria")}
       >
         <div className="flex w-max gap-2">
           <button
@@ -57,12 +59,12 @@ export default function RegionStrip({
                 : "border-ink/20 bg-paper text-ink hover:border-ink"
             }`}
           >
-            Tất cả
+            {t("explore.filters.all")}
             <span className="text-sm font-medium tabular-nums" aria-hidden="true">
               {totalCount}
             </span>
             <span className="sr-only">
-              {totalCount === 1 ? "1 hành trình" : `${totalCount} hành trình`}
+              {totalCount === 1 ? t("explore.regionStrip.countOne") : t("explore.regionStrip.countMany", { count: totalCount })}
             </span>
           </button>
           {regions.map((region) => {
@@ -93,8 +95,8 @@ export default function RegionStrip({
                   {count}
                 </span>
                 <span className="sr-only">
-                  {count === 1 ? "1 hành trình" : `${count} hành trình`}
-                  {disabled ? ", không khả dụng với bộ lọc hiện tại" : ""}
+                  {count === 1 ? t("explore.regionStrip.countOne") : t("explore.regionStrip.countMany", { count })}
+                  {disabled ? t("explore.filters.notAvailable") : ""}
                 </span>
               </button>
             )

@@ -1,3 +1,5 @@
+import { getLang } from "@/i18n"
+
 /**
  * Shared text helpers for the tour catalogue.
  *
@@ -39,8 +41,9 @@ export function formatVnd(amount: number): string {
   const rounded = Math.round(amount)
   const grouped = Math.abs(rounded)
     .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ".")
-  return `${rounded < 0 ? "-" : ""}${grouped}đ`
+    .replace(/\B(?=(\d{3})+(?!\d))/g, getLang() === "en" ? "," : ".")
+  const signed = `${rounded < 0 ? "-" : ""}${grouped}`
+  return getLang() === "en" ? `₫${signed}` : `${signed}đ`
 }
 
 /**

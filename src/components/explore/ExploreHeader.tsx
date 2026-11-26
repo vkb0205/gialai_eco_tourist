@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { MagnifyingGlass, X } from "@phosphor-icons/react"
 import { navigateTo } from "@/lib/useHashRoute"
+import { useT } from "@/i18n"
 
 /**
  * Explore page header: breadcrumb, title, intro and the keyword search.
@@ -15,12 +16,15 @@ export default function ExploreHeader({
   keyword,
   onKeywordChange,
   catalogueSize,
+  selectionTitle,
 }: {
   /** Committed keyword, as held in the URL. */
   keyword: string
   onKeywordChange: (value: string) => void
   catalogueSize: number
+  selectionTitle?: string
 }) {
+  const t = useT()
   const [draft, setDraft] = useState(keyword)
   // Last value this component pushed upward, used to tell our own echo apart
   // from an external change such as removing the keyword chip or going back.
@@ -57,7 +61,7 @@ export default function ExploreHeader({
     <header className="bg-air pb-8 pt-24 lg:pb-5 lg:pt-[116px]">
       <div className="page-container grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12">
         <div>
-          <nav aria-label="Đường dẫn" className="text-sm font-medium text-subtle">
+          <nav aria-label={t("explore.header.breadcrumbAria")} className="text-sm font-medium text-subtle">
             <a
               href="#/"
               onClick={(event) => {
@@ -66,22 +70,22 @@ export default function ExploreHeader({
               }}
               className="inline-flex min-h-11 items-center hover:text-forest"
             >
-              Trang chủ
+              {t("common.home")}
             </a>
             <span aria-hidden="true" className="mx-2">
               /
             </span>
             <span aria-current="page" className="text-ink">
-              Khám phá tour
+              {selectionTitle ?? t("explore.header.title")}
             </span>
           </nav>
           <h1 className="t-h1 explore-title m-0 mt-2 text-ink">
-            Khám phá tour
+            {selectionTitle ?? t("explore.header.title")}
           </h1>
           <p className="t-lead explore-intro m-0 mt-4 max-w-[40rem] text-body">
-            {catalogueSize > 0 ? `${catalogueSize} hành trình` : "Các hành trình"}{" "}
-            nhóm nhỏ khám phá nhiều vùng miền Việt Nam. Giá hiển thị là giá từ mỗi khách;
-            lịch và giá chốt được tư vấn viên xác nhận qua Zalo hoặc điện thoại.
+            {catalogueSize > 0
+              ? t("explore.header.description", { count: catalogueSize })
+              : t("explore.header.descriptionNoCount")}
           </p>
         </div>
 
@@ -94,7 +98,7 @@ export default function ExploreHeader({
           className="w-full"
         >
           <label htmlFor="explore-search" className="sr-only">
-            Tìm hành trình
+            {t("explore.header.searchLabel")}
           </label>
           <div className="flex items-center rounded-button bg-paper pl-5 pr-2 shadow-card focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
             <MagnifyingGlass
@@ -107,7 +111,7 @@ export default function ExploreHeader({
               type="search"
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              placeholder="Thác nước, chèo thuyền…"
+              placeholder={t("explore.header.searchPlaceholder")}
               autoComplete="off"
               maxLength={120}
               className="min-h-14 w-full border-0 bg-transparent px-3 text-base text-ink outline-none placeholder:text-subtle"
@@ -116,7 +120,7 @@ export default function ExploreHeader({
               <button
                 type="button"
                 onClick={clear}
-                aria-label="Xóa từ khóa"
+                aria-label={t("explore.header.clearSearch")}
                 className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink hover:bg-leaf"
               >
                 <X size={16} aria-hidden="true" />

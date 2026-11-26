@@ -4,8 +4,10 @@ import { mediaUrl } from "@/data/siteMedia"
 
 const festivalImage = mediaUrl("home/festival.webp") ?? ""
 import { navigateTo } from "@/lib/useHashRoute"
+import { useT } from "@/i18n"
 
 export default function CultureStory() {
+  const t = useT()
   return (
     <section
       id="story"
@@ -16,7 +18,7 @@ export default function CultureStory() {
         <figure className="m-0">
           <MediaImage
             src={festivalImage} slug="home-festival"
-            alt="Festival Cồng Chiêng Tây Nguyên năm 2026 tại Gia Lai"
+            alt={t("home.culture.imageAlt")}
             width={2835}
             height={1418}
             loading="lazy"
@@ -25,21 +27,18 @@ export default function CultureStory() {
           />
         </figure>
         <div>
-          <p className="t-eyebrow !text-clay">CÂU CHUYỆN CAO NGUYÊN</p>
+          <p className="t-eyebrow !text-clay">{t("home.culture.eyebrow")}</p>
           <h2
             id="culture-title"
             className="text-[28px] font-bold leading-[36px] text-ink lg:text-[32px] lg:leading-[42px]"
           >
-            Cồng chiêng không phải để biểu diễn
+            {t("home.culture.heading")}
           </h2>
           <p className="mt-5 text-base leading-[26px] text-body">
-            Với người Ba Na và Jrai, tiếng chiêng mở đầu mùa rẫy, mừng lúa mới,
-            tiễn người đi xa. UNESCO ghi danh Không gian văn hoá Cồng chiêng Tây
-            Nguyên năm 2005.
+            {t("home.culture.description")}
           </p>
           <p className="mt-4 text-base leading-[26px] text-body">
-            Chúng tôi chỉ đưa khách đến khi làng mời, và luôn hỏi trước khi chụp
-            ảnh.
+            {t("home.culture.respectNote")}
           </p>
           <a
             href="#/explore?theme=van-hoa"
@@ -49,7 +48,7 @@ export default function CultureStory() {
             }}
             className="mt-6 inline-flex min-h-11 items-center gap-2 text-[15px] font-bold text-forest hover:text-forest-hover"
           >
-            Đọc về làng Kon K'Tu, Plei Ốp{" "}
+            {t("home.culture.readMore")}{" "}
             <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
