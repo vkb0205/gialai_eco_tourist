@@ -14,5 +14,11 @@ export const isSupabaseConfigured = Boolean(
  * key used here; the service-role/secret key must never ship to the browser.
  */
 export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl!, supabasePublishableKey!)
+  ? createClient(supabaseUrl!, supabasePublishableKey!, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+    })
   : null

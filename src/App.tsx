@@ -10,6 +10,7 @@ const ExplorePage = lazy(() => import("@/pages/ExplorePage"))
 const ServicesPage = lazy(() => import("@/pages/ServicesPage"))
 const CarRentalPage = lazy(() => import("@/pages/CarRentalPage"))
 const TourDetailsPage = lazy(() => import("@/pages/TourDetailsPageStorage"))
+const AdminApp = lazy(() => import("@/admin/AdminApp"))
 
 /** Reserves the page's height while a route chunk loads, so the footer never jumps up. */
 function PageLoading() {
@@ -35,6 +36,9 @@ export default function App() {
   // data getters that read the active language pick up the new value.
   useLang()
   const t = useT()
+  const isAdminPath =
+    typeof window !== "undefined" &&
+    window.location.pathname.replace(/\/+$/, "") === "/admin"
 
   // Legacy `#section` links still land on the landing page; honour the anchor
   // once the sections have mounted.
@@ -44,6 +48,24 @@ export default function App() {
     if (target)
       requestAnimationFrame(() => target.scrollIntoView({ block: "start" }))
   }, [route.path, route.anchor])
+
+  if (isAdminPath) {
+    return (
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex min-h-screen items-center justify-center bg-[#f5fbf6] px-6 text-sm text-[#566259]"
+          >
+            Đang tải…
+          </div>
+        }
+      >
+        <AdminApp />
+      </Suspense>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#183024]">
