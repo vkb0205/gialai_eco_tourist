@@ -12,3 +12,7 @@ logs/
 *.log
 .claude-replay.*
 .tmp-*
+
+# Local database backups (contain customer data)
+backups/
+supabase/.temp/

@@ -298,7 +298,7 @@ async function main() {
 
   for (const [slug, images] of uploadedTours) {
     const { data: tour, error: lookupError } = await supabase
-      .from("tours")
+      .from("tour_products")
       .select("id")
       .eq("slug", slug)
       .maybeSingle()
@@ -309,7 +309,6 @@ async function main() {
     }
 
     const orderedImages = images.sort((left, right) => left.sort - right.sort)
-    const cover = orderedImages.find((image) => image.isCover)
     const rows = orderedImages.map((image) => ({
       tour_id: tour.id,
       path: image.target,
@@ -329,16 +328,6 @@ async function main() {
       .from("tour_images")
       .upsert(rows, { onConflict: "tour_id,path" })
     if (imageError) throw new Error(`Could not save images for ${slug}: ${imageError.message}`)
-
-    if (cover) {
-      const publicUrl = supabase.storage.from(BUCKET).getPublicUrl(cover.target).data.publicUrl
-      const { error: coverError } = await supabase
-        .from("tours")
-        .update({ image_url: publicUrl })
-        .eq("id", tour.id)
-      if (coverError && /image_url/.test(coverError.message)) continue
-      if (coverError) throw new Error(`Could not update cover for ${slug}: ${coverError.message}`)
-    }
   }
 }
 
