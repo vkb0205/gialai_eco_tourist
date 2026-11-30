@@ -5,6 +5,7 @@ import {
   loadPublishedTourDetails,
   type TourDetails,
 } from "@/data/toursRepository"
+import { useLang } from "@/i18n"
 import church from "@/imports/tours/kon-tum-church.webp"
 import village from "@/imports/homepage/kon-pring-village.jpg"
 import lake from "@/imports/photos/bien-ho-aerial.webp"
@@ -388,6 +389,7 @@ export default function TourDetailsPage({ query }: { query: string }) {
   const [loading, setLoading] = useState(Boolean(slug))
   const [error, setError] = useState(false)
 
+  const lang = useLang()
   useEffect(() => {
     if (!slug) {
       setLoading(false)
@@ -396,7 +398,7 @@ export default function TourDetailsPage({ query }: { query: string }) {
 
     let active = true
     setLoading(true)
-    loadPublishedTourDetails(slug)
+    loadPublishedTourDetails(slug, lang)
       .then((nextTour) => {
         if (!active) return
         setTour(nextTour)
@@ -412,7 +414,7 @@ export default function TourDetailsPage({ query }: { query: string }) {
     return () => {
       active = false
     }
-  }, [slug])
+  }, [slug, lang])
 
   if (!slug || (!loading && !tour && !error)) {
     return (

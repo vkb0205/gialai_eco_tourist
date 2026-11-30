@@ -4,7 +4,7 @@ import { loadPublishedTours } from "@/data/toursRepository"
 import TourCard from "@/pages/TourCardStorage"
 import type { Tour } from "@/data/tours"
 import { navigateTo } from "@/lib/useHashRoute"
-import { useT } from "@/i18n"
+import { useT, useLang } from "@/i18n"
 
 const preferredSlugs = [
   "pleiku-kon-tum-mang-den-3n2d-ghep-doan",
@@ -48,9 +48,10 @@ export default function FeaturedTours() {
   const [total, setTotal] = useState(0)
   const [state, setState] = useState<"loading" | "ready" | "error">("loading")
 
+  const lang = useLang()
   useEffect(() => {
     let active = true
-    loadPublishedTours()
+    loadPublishedTours(lang)
       .then((next) => {
         if (!active) return
         setTours(sortFeatured(next))
@@ -63,7 +64,7 @@ export default function FeaturedTours() {
     return () => {
       active = false
     }
-  }, [])
+  }, [lang])
 
   return (
     <section

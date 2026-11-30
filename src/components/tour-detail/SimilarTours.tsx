@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { loadPublishedTours } from "@/data/toursRepository"
+import { useLang } from "@/i18n"
 import type { Tour } from "@/data/tours"
 import TourCard, { shortTitle } from "@/components/ui/TourCard"
 
@@ -7,9 +8,10 @@ import TourCard, { shortTitle } from "@/components/ui/TourCard"
 export default function SimilarTours({ tour, region }: { tour: Tour; region: string }) {
   const [similar, setSimilar] = useState<Tour[]>([])
 
+  const lang = useLang()
   useEffect(() => {
     let active = true
-    loadPublishedTours()
+    loadPublishedTours(lang)
       .then((all) => {
         if (!active) return
         setSimilar(
@@ -24,7 +26,7 @@ export default function SimilarTours({ tour, region }: { tour: Tour; region: str
     return () => {
       active = false
     }
-  }, [tour.slug, tour.regionSlug])
+  }, [tour.slug, tour.regionSlug, lang])
 
   if (similar.length === 0) return null
 

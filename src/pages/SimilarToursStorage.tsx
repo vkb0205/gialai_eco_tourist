@@ -2,16 +2,17 @@ import { useEffect, useState } from "react"
 import { loadPublishedTours } from "@/data/toursRepository"
 import type { Tour } from "@/data/tours"
 import TourCard, { shortTitle } from "@/components/ui/TourCard"
-import { useT } from "@/i18n"
+import { useT, useLang } from "@/i18n"
 
 /** Other published tours from the same region, using the shared tour card. */
 export default function SimilarTours({ tour, region }: { tour: Tour; region: string }) {
   const t = useT()
   const [similar, setSimilar] = useState<Tour[]>([])
 
+  const lang = useLang()
   useEffect(() => {
     let active = true
-    loadPublishedTours()
+    loadPublishedTours(lang)
       .then((all) => {
         if (!active) return
         setSimilar(
@@ -26,7 +27,7 @@ export default function SimilarTours({ tour, region }: { tour: Tour; region: str
     return () => {
       active = false
     }
-  }, [tour.slug, tour.regionSlug])
+  }, [tour.slug, tour.regionSlug, lang])
 
   if (similar.length === 0) return null
 

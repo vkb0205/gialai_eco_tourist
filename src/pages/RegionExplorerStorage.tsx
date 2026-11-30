@@ -5,7 +5,7 @@ import { homepageImageByKey } from "@/data/homepageImages"
 import { loadPublishedTours } from "@/data/toursRepository"
 import { navigateTo } from "@/lib/useHashRoute"
 import MediaImage from "@/lib/MediaImage"
-import { useT } from "@/i18n"
+import { useT, useLang } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
 function goRegion(event: { preventDefault(): void }, slug: RegionSlug) {
@@ -42,9 +42,10 @@ export default function RegionExplorer() {
   const t = useT()
   const [counts, setCounts] = useState<Record<string, number>>({})
 
+  const lang = useLang()
   useEffect(() => {
     let active = true
-    loadPublishedTours()
+    loadPublishedTours(lang)
       .then((tours) => {
         if (!active) return
         const next: Record<string, number> = {}
@@ -56,7 +57,7 @@ export default function RegionExplorer() {
     return () => {
       active = false
     }
-  }, [])
+  }, [lang])
 
   const count = (slug: string) =>
     counts[slug] !== undefined ? t("home.regions.tourCount", { count: counts[slug] }) : t("home.regions.viewTours")

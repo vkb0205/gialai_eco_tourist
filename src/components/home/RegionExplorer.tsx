@@ -3,6 +3,7 @@ import { regions } from "@/data/regions"
 import type { RegionSlug } from "@/data/regions"
 import { homepageImageByKey } from "@/data/homepageImages"
 import { loadPublishedTours } from "@/data/toursRepository"
+import { useLang } from "@/i18n"
 import { navigateTo } from "@/lib/useHashRoute"
 
 function goRegion(event: { preventDefault(): void }, slug: RegionSlug) {
@@ -38,9 +39,10 @@ const otherRegionConfig: Record<
 export default function RegionExplorer() {
   const [counts, setCounts] = useState<Record<string, number>>({})
 
+  const lang = useLang()
   useEffect(() => {
     let active = true
-    loadPublishedTours()
+    loadPublishedTours(lang)
       .then((tours) => {
         if (!active) return
         const next: Record<string, number> = {}
@@ -52,7 +54,7 @@ export default function RegionExplorer() {
     return () => {
       active = false
     }
-  }, [])
+  }, [lang])
 
   const count = (slug: string) =>
     counts[slug] !== undefined ? `${counts[slug]} tour` : "Xem tour"

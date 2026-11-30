@@ -54,7 +54,7 @@ export default function ExplorePage({ query }: { query: string }) {
   useEffect(() => {
     let active = true
 
-    loadPublishedTours()
+    loadPublishedTours(lang)
       .then((nextTours) => {
         if (!active) return
         setDataset(nextTours)
@@ -72,7 +72,7 @@ export default function ExplorePage({ query }: { query: string }) {
     return () => {
       active = false
     }
-  }, [])
+  }, [lang])
 
   const [drawerOpen, setDrawerOpen] = useState(false)
   const filterTriggerRef = useRef<HTMLButtonElement | null>(null)

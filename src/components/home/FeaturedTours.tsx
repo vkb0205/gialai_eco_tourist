@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { ArrowRight } from "@phosphor-icons/react"
 import { loadPublishedTours } from "@/data/toursRepository"
+import { useLang } from "@/i18n"
 import TourCard from "@/components/ui/TourCard"
 import type { Tour } from "@/data/tours"
 import { navigateTo } from "@/lib/useHashRoute"
@@ -46,9 +47,10 @@ export default function FeaturedTours() {
   const [total, setTotal] = useState(0)
   const [state, setState] = useState<"loading" | "ready" | "error">("loading")
 
+  const lang = useLang()
   useEffect(() => {
     let active = true
-    loadPublishedTours()
+    loadPublishedTours(lang)
       .then((next) => {
         if (!active) return
         setTours(sortFeatured(next))
@@ -61,7 +63,7 @@ export default function FeaturedTours() {
     return () => {
       active = false
     }
-  }, [])
+  }, [lang])
 
   return (
     <section

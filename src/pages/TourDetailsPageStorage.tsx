@@ -17,7 +17,7 @@ import PriceBlock from "@/components/tour-detail/PriceBlock"
 import PolicyAccordion, { type PolicyItem } from "@/components/tour-detail/PolicyAccordion"
 import SimilarTours from "@/pages/SimilarToursStorage"
 import { navigateTo } from "@/lib/useHashRoute"
-import { useT } from "@/i18n"
+import { useT, useLang } from "@/i18n"
 
 const COLLAPSE_AT = 280
 
@@ -380,6 +380,7 @@ export default function TourDetailsPage({ query }: { query: string }) {
   const [loading, setLoading] = useState(Boolean(slug))
   const [error, setError] = useState(false)
 
+  const lang = useLang()
   useEffect(() => {
     if (!slug) {
       setLoading(false)
@@ -388,7 +389,7 @@ export default function TourDetailsPage({ query }: { query: string }) {
 
     let active = true
     setLoading(true)
-    loadPublishedTourDetails(slug)
+    loadPublishedTourDetails(slug, lang)
       .then((nextTour) => {
         if (!active) return
         setTour(nextTour)
@@ -404,7 +405,7 @@ export default function TourDetailsPage({ query }: { query: string }) {
     return () => {
       active = false
     }
-  }, [slug])
+  }, [slug, lang])
 
   if (!slug || (!loading && !tour && !error)) {
     return (
