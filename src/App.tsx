@@ -38,7 +38,7 @@ export default function App() {
   const t = useT()
   const isAdminPath =
     typeof window !== "undefined" &&
-    window.location.pathname.replace(/\/+$/, "") === "/admin"
+    /^\/admin(\/|$)/.test(window.location.pathname)
 
   // Legacy `#section` links still land on the landing page; honour the anchor
   // once the sections have mounted.

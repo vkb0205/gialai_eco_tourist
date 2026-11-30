@@ -1,13 +1,36 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import AdminLogin from "@/admin/AdminLogin"
+import ToastProvider from "@/admin/components/Toast"
+import { fetchNewEnquiryCount } from "@/admin/data/enquiries"
+import EnquiriesScreen from "@/admin/screens/EnquiriesScreen"
+import ToursScreen from "@/admin/screens/ToursScreen"
 import { useAdminSession } from "@/admin/useAdminSession"
 
-const navigationItems = [
-  "Tour",
-  "Khu vực & điểm đến",
-  "Yêu cầu khách hàng",
-  "Cài đặt",
+type AdminView = "tours" | "regions" | "enquiries" | "settings"
+
+const navigationItems: { view: AdminView; label: string }[] = [
+  { view: "tours", label: "Tour" },
+  { view: "regions", label: "Khu vực & điểm đến" },
+  { view: "enquiries", label: "Yêu cầu khách hàng" },
+  { view: "settings", label: "Cài đặt" },
 ]
+
+function viewFromPath(pathname: string): AdminView {
+  const segment = pathname.replace(/\/+$/, "").split("/")[2]
+  return navigationItems.find((item) => item.view === segment)?.view ?? "tours"
+}
+
+function Placeholder() {
+  return (
+    <div className="mx-auto max-w-4xl">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1f7a3a]">Trang quản trị</p>
+      <h1 className="mt-3 font-display text-2xl sm:text-3xl">Đang xây dựng</h1>
+      <p className="mt-3 max-w-xl text-sm leading-6 text-[#5b675f]">
+        Khu vực này sẽ sớm có mặt.
+      </p>
+    </div>
+  )
+}
 
 function LoadingScreen() {
   return (
@@ -23,6 +46,36 @@ function LoadingScreen() {
 export default function AdminApp() {
   const { status, user, signIn, signOut } = useAdminSession()
   const [signOutError, setSignOutError] = useState("")
+  const [view, setView] = useState<AdminView>(() => viewFromPath(window.location.pathname))
+  const [newCount, setNewCount] = useState<number | null>(null)
+
+  useEffect(() => {
+    const onPop = () => setView(viewFromPath(window.location.pathname))
+    window.addEventListener("popstate", onPop)
+    return () => window.removeEventListener("popstate", onPop)
+  }, [])
+
+  const navigate = useCallback((next: AdminView) => {
+    const path = `/admin/${next}`
+    if (window.location.pathname !== path) window.history.pushState(null, "", path)
+    setView(next)
+  }, [])
+
+  useEffect(() => {
+    if (status !== "admin") return
+    if (window.location.pathname.replace(/\/+$/, "") === "/admin") {
+      window.history.replaceState(null, "", "/admin/tours")
+    }
+    let active = true
+    fetchNewEnquiryCount()
+      .then((count) => {
+        if (active) setNewCount(count)
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [status])
 
   useEffect(() => {
     const existing = document.querySelector('meta[name="robots"]')
@@ -73,9 +126,17 @@ export default function AdminApp() {
   }
 
   return (
+    <ToastProvider>
     <div className="min-h-screen bg-[#f5fbf6] text-[#183024]">
       <header className="flex min-h-[76px] items-center justify-between gap-4 border-b border-[#d3e5d7] bg-white px-5 sm:px-8">
-        <a className="font-display text-base text-[#183024]" href="/admin">
+        <a
+          className="font-display text-base text-[#183024]"
+          href="/admin/tours"
+          onClick={(event) => {
+            event.preventDefault()
+            navigate("tours")
+          }}
+        >
           Gia Lai Eco Tourist
         </a>
         <div className="flex items-center gap-4 text-sm">
@@ -93,27 +154,39 @@ export default function AdminApp() {
         <aside className="border-b border-[#d3e5d7] bg-white p-4 md:border-b-0 md:border-r md:p-6">
           <nav aria-label="Điều hướng quản trị">
             <ul className="grid gap-1 sm:grid-cols-2 md:grid-cols-1">
-              {navigationItems.map((item, index) => (
-                <li key={item}>
-                  <span
-                    aria-current={index === 0 ? "page" : undefined}
-                    className={`block border-l-2 px-3 py-3 text-sm font-semibold ${index === 0 ? "border-[#1f7a3a] bg-[#f0f9f3] text-[#15602b]" : "border-transparent text-[#566259]"}`}
-                  >
-                    {item}
-                  </span>
-                </li>
-              ))}
+              {navigationItems.map((item) => {
+                const current = item.view === view
+                return (
+                  <li key={item.view}>
+                    <a
+                      aria-current={current ? "page" : undefined}
+                      href={`/admin/${item.view}`}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        navigate(item.view)
+                      }}
+                      className={`flex items-center justify-between gap-2 border-l-2 px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1f7a3a] ${current ? "border-[#1f7a3a] bg-[#f0f9f3] text-[#15602b]" : "border-transparent text-[#566259] hover:bg-[#f7fbf8]"}`}
+                    >
+                      {item.label}
+                      {item.view === "enquiries" && newCount ? (
+                        <span
+                          aria-label={`${newCount} yêu cầu mới`}
+                          className="min-w-6 rounded-full bg-[#1d4ed8] px-2 py-0.5 text-center text-xs font-bold text-white"
+                        >
+                          {newCount}
+                        </span>
+                      ) : null}
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
         </aside>
-        <main className="p-5 sm:p-8 lg:p-12">
-          <div className="mx-auto max-w-4xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1f7a3a]">Trang quản trị</p>
-            <h1 className="mt-3 font-display text-2xl sm:text-3xl">Đang xây dựng</h1>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-[#5b675f]">
-              Khu vực quản lý nội dung và yêu cầu khách hàng sẽ sớm có mặt.
-            </p>
-          </div>
+        <main className="min-w-0 p-5 sm:p-8 lg:p-10">
+          {view === "tours" ? <ToursScreen /> : null}
+          {view === "enquiries" ? <EnquiriesScreen onNewCount={setNewCount} /> : null}
+          {view === "regions" || view === "settings" ? <Placeholder /> : null}
         </main>
       </div>
       {signOutError ? (
@@ -122,5 +195,6 @@ export default function AdminApp() {
         </p>
       ) : null}
     </div>
+    </ToastProvider>
   )
 }
