@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import AdminLogin from "@/admin/AdminLogin"
+import ConfirmDialog from "@/admin/components/ConfirmDialog"
 import ToastProvider from "@/admin/components/Toast"
 import { fetchNewEnquiryCount } from "@/admin/data/enquiries"
 import EnquiriesScreen from "@/admin/screens/EnquiriesScreen"
+import RegionsScreen from "@/admin/screens/RegionsScreen"
+import TourEditorScreen from "@/admin/screens/TourEditorScreen"
 import ToursScreen from "@/admin/screens/ToursScreen"
 import { useAdminSession } from "@/admin/useAdminSession"
 
@@ -18,6 +21,12 @@ const navigationItems: { view: AdminView; label: string }[] = [
 function viewFromPath(pathname: string): AdminView {
   const segment = pathname.replace(/\/+$/, "").split("/")[2]
   return navigationItems.find((item) => item.view === segment)?.view ?? "tours"
+}
+
+/** `/admin/tours/new` or `/admin/tours/<id>` opens the tour editor. */
+function tourIdFromPath(pathname: string): string | null {
+  const parts = pathname.replace(/\/+$/, "").split("/")
+  return parts[2] === "tours" && parts[3] ? decodeURIComponent(parts[3]) : null
 }
 
 function Placeholder() {
@@ -46,19 +55,55 @@ function LoadingScreen() {
 export default function AdminApp() {
   const { status, user, signIn, signOut } = useAdminSession()
   const [signOutError, setSignOutError] = useState("")
-  const [view, setView] = useState<AdminView>(() => viewFromPath(window.location.pathname))
+  const [pathname, setPathname] = useState(() => window.location.pathname)
+  const view = viewFromPath(pathname)
+  const tourId = tourIdFromPath(pathname)
+  const dirtyRef = useRef(false)
+  const currentPathRef = useRef(window.location.pathname)
+  const [pendingPath, setPendingPath] = useState<string | null>(null)
   const [newCount, setNewCount] = useState<number | null>(null)
 
+  const goTo = useCallback((path: string, replace = false) => {
+    if (window.location.pathname !== path) {
+      if (replace) window.history.replaceState(null, "", path)
+      else window.history.pushState(null, "", path)
+    }
+    currentPathRef.current = path
+    setPathname(path)
+  }, [])
+
+  // Navigation that asks first when the open editor has unsaved changes.
+  const navigatePath = useCallback(
+    (path: string, options?: { replace?: boolean; force?: boolean }) => {
+      if (dirtyRef.current && !options?.force) {
+        setPendingPath(path)
+        return
+      }
+      dirtyRef.current = false
+      goTo(path, options?.replace)
+    },
+    [goTo],
+  )
+
   useEffect(() => {
-    const onPop = () => setView(viewFromPath(window.location.pathname))
+    const onPop = () => {
+      const target = window.location.pathname
+      if (dirtyRef.current) {
+        // Undo the browser navigation and ask first.
+        window.history.pushState(null, "", currentPathRef.current)
+        setPendingPath(target)
+        return
+      }
+      currentPathRef.current = target
+      setPathname(target)
+    }
     window.addEventListener("popstate", onPop)
     return () => window.removeEventListener("popstate", onPop)
   }, [])
 
-  const navigate = useCallback((next: AdminView) => {
-    const path = `/admin/${next}`
-    if (window.location.pathname !== path) window.history.pushState(null, "", path)
-    setView(next)
+  const navigate = useCallback((next: AdminView) => navigatePath(`/admin/${next}`), [navigatePath])
+  const setEditorDirty = useCallback((dirty: boolean) => {
+    dirtyRef.current = dirty
   }, [])
 
   useEffect(() => {
@@ -184,11 +229,29 @@ export default function AdminApp() {
           </nav>
         </aside>
         <main className="min-w-0 p-5 sm:p-8 lg:p-10">
-          {view === "tours" ? <ToursScreen /> : null}
+          {view === "tours" && tourId ? (
+            <TourEditorScreen key={tourId} tourId={tourId} onNavigate={navigatePath} onDirtyChange={setEditorDirty} />
+          ) : null}
+          {view === "tours" && !tourId ? <ToursScreen onNavigate={navigatePath} /> : null}
           {view === "enquiries" ? <EnquiriesScreen onNewCount={setNewCount} /> : null}
-          {view === "regions" || view === "settings" ? <Placeholder /> : null}
+          {view === "regions" ? <RegionsScreen /> : null}
+          {view === "settings" ? <Placeholder /> : null}
         </main>
       </div>
+      <ConfirmDialog
+        open={pendingPath !== null}
+        danger
+        title="Rời khỏi trang mà chưa lưu?"
+        message="Bạn có thay đổi chưa được lưu. Nếu rời đi, các thay đổi này sẽ bị mất."
+        confirmLabel="Rời đi"
+        cancelLabel="Ở lại"
+        onCancel={() => setPendingPath(null)}
+        onConfirm={() => {
+          const target = pendingPath
+          setPendingPath(null)
+          if (target) navigatePath(target, { force: true })
+        }}
+      />
       {signOutError ? (
         <p className="fixed bottom-5 right-5 border-l-2 border-[#c2410c] bg-white px-4 py-3 text-sm text-[#7c2d12] shadow-card" role="alert">
           {signOutError}

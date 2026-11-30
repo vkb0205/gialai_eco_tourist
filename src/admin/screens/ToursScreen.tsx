@@ -30,6 +30,22 @@ function Thumb({ tour, className }: { tour: TourListItem; className: string }) {
   )
 }
 
+function EditLink({ tour, onNavigate }: { tour: TourListItem; onNavigate: (path: string) => void }) {
+  const href = `/admin/tours/${tour.id}`
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        event.preventDefault()
+        onNavigate(href)
+      }}
+      className={`hover:text-[#15602b] hover:underline ${focusRing}`}
+    >
+      {tour.title}
+    </a>
+  )
+}
+
 type MenuProps = {
   tour: TourListItem
   onChange: (tour: TourListItem, status: TourStatus) => void
@@ -97,7 +113,7 @@ function RowMenu({ tour, onChange, onArchive }: MenuProps) {
   )
 }
 
-export default function ToursScreen() {
+export default function ToursScreen({ onNavigate }: { onNavigate: (path: string) => void }) {
   const toast = useToast()
   const [tours, setTours] = useState<TourListItem[]>([])
   const [regions, setRegions] = useState<RegionOption[]>([])
@@ -195,10 +211,8 @@ export default function ToursScreen() {
         </div>
         <button
           type="button"
-          disabled
-          title="Sắp có"
-          aria-label="Tạo tour (Sắp có)"
-          className="min-h-11 shrink-0 cursor-not-allowed rounded-[2px] bg-[#1f7a3a] px-5 text-sm font-bold text-white opacity-50"
+          onClick={() => onNavigate("/admin/tours/new")}
+          className={`min-h-11 shrink-0 rounded-[2px] bg-[#1f7a3a] px-5 text-sm font-bold text-white hover:bg-[#15602b] ${focusRing}`}
         >
           + Tạo tour
         </button>
@@ -282,7 +296,7 @@ export default function ToursScreen() {
                   <div className="hidden grid-cols-[72px_minmax(0,1fr)_120px_90px_130px_130px_100px_48px] items-center gap-4 px-4 py-3 text-sm md:grid">
                     <Thumb tour={tour} className="h-11 w-[72px]" />
                     <div className="min-w-0">
-                      <p className="truncate font-semibold">{tour.title}</p>
+                      <p className="truncate font-semibold"><EditLink tour={tour} onNavigate={onNavigate} /></p>
                       <p className="truncate text-xs text-[#5b675f]">{tour.slug} · {CATEGORY_LABEL[tour.categoryCode] ?? tour.categoryCode}</p>
                     </div>
                     <span>{tour.regionName}</span>
@@ -296,7 +310,7 @@ export default function ToursScreen() {
                     <Thumb tour={tour} className="size-24 shrink-0" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-1">
-                        <p className="font-semibold leading-snug">{tour.title}</p>
+                        <p className="font-semibold leading-snug"><EditLink tour={tour} onNavigate={onNavigate} /></p>
                         <RowMenu tour={tour} onChange={(row, next) => void changeStatus(row, next)} onArchive={setArchiving} />
                       </div>
                       <p className="mt-0.5 text-sm text-[#5b675f]">
