@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản xem thử website GiaLai Eco Tourist</title>
+<meta name="claude:search" content="Bản xem thử bấm được của website du lịch GiaLai Eco Tourist, xem ở cỡ điện thoại hoặc máy tính. Mỗi thay đổi có một số đỏ trên trang và một ghi chú ngắn, có thể ẩn số để xem website bình thường. A clickable website prototype with numbered change notes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121713);--ink:light-dark(#16211b,#eef3ef);--body:light-dark(#47524b,#b9c4bc);--line:light-dark(#dfe5e0,#2c362f);--stage:light-dark(#e9ece9,#0a0d0b);--red:#c4161c;--pick:light-dark(#fdf0f0,#2b1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line)}
+h1{font-size:16px;font-weight:600;line-height:1.25;margin:0 auto 0 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px}
+.seg button{min-height:42px;padding:0 12px;border-radius:7px;font-size:14px;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:500}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;white-space:nowrap;cursor:pointer}
+.sw input{appearance:none;width:40px;height:24px;margin:0;border-radius:12px;background:light-dark(#9aa59d,#4b574f);position:relative;cursor:pointer}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw input:checked{background:var(--red)}.sw input:checked::after{left:19px}
+#open{min-height:44px;padding:0 14px;border-radius:8px;background:var(--red);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+#tip{margin:0;padding:7px 12px;font-size:14px;line-height:1.4;background:light-dark(#fff6d6,#33290d);border-bottom:1px solid var(--line)}
+main{flex:1;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);min-height:0}
+#stage{background:var(--stage);overflow:auto hidden;position:relative}
+#stage iframe{display:block;border:0;background:#fff;transform-origin:0 0;margin:0 auto}
+aside{position:fixed;inset:auto 0 0;z-index:5;max-height:78%;overflow:auto;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -6px 30px #0004;padding:14px 12px 20px}
+aside .top{display:flex;align-items:start;justify-content:space-between;gap:8px;padding-left:4px}
+h2{font-size:20px;line-height:1.25;margin:0}
+h3{font-size:14px;font-weight:600;margin:18px 4px 4px;color:var(--body)}
+aside p{margin:4px 4px 0;font-size:14px;color:var(--body)}
+.x{width:44px;height:44px;font-size:24px;line-height:1;flex:none;border-radius:8px;margin:-8px -4px 0 0}
+ol{list-style:none;margin:0;padding:0}
+li button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:10px 4px;border-top:1px solid var(--line);border-radius:0}
+li:first-child button{border-top:0}
+li b,#card b{font-weight:600;display:block}li small,#card span{font-size:14px;line-height:1.45;color:var(--body);display:block}
+.no{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;font-style:normal}
+.spots{display:flex;flex-wrap:wrap;gap:8px;padding:2px 4px 10px 44px}.spots button{display:block;width:auto;min-height:44px;padding:0 14px;border:1px solid var(--line)!important;border-radius:22px;font-size:14px}
+li [aria-current=true]{background:var(--pick)}.spots [aria-current=true]{border-color:var(--red)!important}
+#card{position:fixed;left:10px;right:10px;bottom:10px;z-index:4;background:var(--bg);border-radius:14px;box-shadow:0 4px 26px #0005;padding:14px 8px 10px 14px}
+#card .row{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:12px}
+#card .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-right:6px;font-size:14px}
+#card .nav button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-weight:500}
+@media(max-width:1619px){body:not(.list) aside{display:none}body.list #card{display:none}}
+@media(min-width:900px) and (max-width:1619px){aside{inset:57px auto 0 0;width:360px;max-height:none;border-radius:0;box-shadow:6px 0 30px #0003;padding:18px 14px 30px}#card{left:18px;right:auto;bottom:18px;width:400px}header{padding:6px 18px;gap:18px}}
+@media(max-width:560px){h1 span,.sw span{display:none}.seg button{padding:0 9px;font-size:13px}header{gap:7px;padding:6px 10px}#open{padding:0 10px;font-size:13px}h1{font-size:14px}}
+@media(max-width:350px){h1{display:none}}
+@media(min-width:1620px){main{grid-template-columns:320px minmax(0,1fr)}aside{position:static;max-height:none;border-radius:0;box-shadow:none;border-right:1px solid var(--line);padding:18px 14px 30px}#open,aside .x,#card{display:none!important}header{padding:6px 18px;gap:18px}}
+</style></head><body>
+<header>
+<h1>Bản xem thử<span> website mới</span></h1>
+<label class="sw"><input type="checkbox" id="marks" checked aria-label="Hiện số trên trang"><span>Hiện số trên trang</span></label>
+<div class="seg" role="group" aria-label="Cỡ màn hình"><button id="phone" aria-pressed="true">Điện thoại</button><button id="desk" aria-pressed="false">Máy tính</button></div>
+<button id="open" aria-expanded="false" aria-controls="list"></button>
+</header>
+<p id="tip" role="status" hidden></p>
+<main>
+<aside id="list" aria-label="Danh sách thay đổi"><div class="top"><h2 id="count"></h2><button class="x" id="shut" aria-label="Đóng danh sách">×</button></div>
+<p>Chạm vào một mục để xem trên trang. Tắt số đỏ ở thanh trên nếu chỉ muốn xem website.</p><div id="items"></div></aside>
+<div id="stage"><iframe src="site.html" title="Website mới, bản xem thử"></iframe></div>
+</main>
+<section id="card" aria-live="polite"><div class="row"><i class="no" id="cn">i</i><div><b id="ct">Chạm vào số đỏ trên trang</b><span id="cx">Mỗi số là một thay đổi. Tắt số ở thanh trên nếu chỉ muốn xem website.</span></div><button class="x" id="cshut" aria-label="Đóng ghi chú">×</button></div>
+<div class="nav"><button id="prev" hidden>Trước</button><span id="cp"></span><button id="next">Xem lần lượt</button></div></section>
+<script src="changes.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),f=document.querySelector('iframe'),stage=$('stage'),wide=matchMedia('(min-width:1620px)');
+let desk=innerWidth>=900,zoom=1,cur='';
+const tell=m=>f.contentWindow.postMessage(m,'*');
+$('count').textContent=`${CHANGES.length} thay đổi mới`;$('open').textContent=`${CHANGES.length} thay đổi`;
+const at=k=>STOPS.findIndex(s=>s.key===k);
+const items=l=>'<ol>'+l.map(c=>`<li><button data-k="${c.spots?c.n+'-0':c.n}"><i class="no">${c.n}</i><span><b>${c.title}</b><small>${c.note}</small></span></button>${c.spots?`<div class="spots">${c.spots.map((s,i)=>`<button data-k="${c.n}-${i}">${s.name}</button>`).join('')}</div>`:''}</li>`).join('')+'</ol>';
+$('items').innerHTML=items(CHANGES)+`<p style="margin-top:18px">${ROUND}. Danh sách chỉ có các thay đổi mới nhất, website bên cạnh vẫn đủ mọi thay đổi trước. Đây là bản xem thử, form trong trang không gửi đi đâu cả.</p>`;
+const list=v=>{document.body.classList.toggle('list',v);$('open').ariaExpanded=v};
+const show=k=>{cur=k;const i=at(k),s=STOPS[i];
+ $('cn').textContent=s.n;$('ct').textContent=s.title+(s.name?`: ${s.name.toLowerCase()}`:'');$('cx').textContent=s.note;$('cp').textContent=`${i+1} / ${STOPS.length}`;
+ $('prev').hidden=i===0;$('next').hidden=i===STOPS.length-1;$('next').textContent='Tiếp';$('card').hidden=false;
+ for(const b of document.querySelectorAll('[data-k]'))b.ariaCurrent=b.dataset.k===k;
+ if(wide.matches)document.querySelector(`[data-k="${k}"]`).scrollIntoView({block:'nearest'})};
+const go=k=>{list(false);if(!$('marks').checked){$('marks').checked=true;tell({demo:'marks',on:true})}show(k);tell({demo:'go',key:k})};
+const step=d=>go(STOPS[Math.max(0,Math.min(STOPS.length-1,at(cur)+d))].key);
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;let W=desk?Math.max(1280,w):Math.min(390,w),z=zoom=desk?Math.max(w/W,.5):1;
+ f.style.width=W+'px';f.style.height=h/z+'px';f.style.transform=`scale(${z})`;f.style.margin=desk?'0':'0 auto';f.style.marginRight=desk?-(W-W*z)+'px':'auto';$('desk').ariaPressed=desk;$('phone').ariaPressed=!desk};
+const sizer=new ResizeObserver(fit);sizer.observe(stage);
+$('desk').onclick=()=>{desk=true;fit()};$('phone').onclick=()=>{desk=false;fit()};
+$('open').onclick=()=>list(!document.body.classList.contains('list'));$('shut').onclick=()=>list(false);
+$('marks').onchange=e=>{tell({demo:'marks',on:e.target.checked});if(!e.target.checked)$('card').hidden=true};
+$('items').onclick=e=>{const b=e.target.closest('[data-k]');if(b)go(b.dataset.k)};
+$('cshut').onclick=()=>{$('card').hidden=true};$('prev').onclick=()=>step(-1);$('next').onclick=()=>cur?step(1):go(STOPS[0].key);
+addEventListener('keydown',e=>{if(e.key==='Escape')list(false)});
+addEventListener('message',e=>{if(e.source!==f.contentWindow||!e.data)return;const m=e.data;
+ if(m.demo==='ready')tell({demo:'marks',on:$('marks').checked});
+ if(m.demo==='pick'&&at(m.key)>=0){list(false);show(m.key)}
+ if(m.demo==='at'){const l=m.left*zoom,w=stage.clientWidth;stage.scrollLeft=Math.min(m.right*zoom,l+w-60)-w+40>0?l-40:0}
+ if(m.demo==='page'){const t=NOTES[m.path];$('tip').hidden=!t;$('tip').textContent=t||''}});
+}
+</script></body></html>

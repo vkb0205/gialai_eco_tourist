@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Multi</title><style>body{margin:0;background:#c9cdca;display:flex;gap:8px}div{overflow:hidden;position:relative;background:#fff;flex:none}iframe{border:0;position:absolute;left:0;transform-origin:0 0}</style></head><body><p id="m">Sheet</p><script>
+(function(){var q=new URLSearchParams(location.hash.slice(1)),w=+q.get('w'),h=990,z=+q.get('z')||1,t=+q.get('t')||0,L=+q.get('l')||h;
+var b=q.get('s')=='live'?'https://gialaiecotourist.com/?lang='+(q.get('lang')||'vi')+'#':'https://vkb0205.github.io/gialai_eco_tourist/?lang='+(q.get('lang')||'vi')+'&v='+(q.get('v')||6)+'#';
+setTimeout(function(){document.getElementById('m').remove();q.get('ps').split(',').forEach(function(p){var d=document.createElement('div');d.style.width=w*z+'px';d.style.height=h+'px';var f=document.createElement('iframe');f.width=w;f.height=Math.round((t+h)/z);f.style.transform='scale('+z+')';f.style.top=-t+'px';f.src=b+p.replace(/~/g,'&');d.appendChild(f);document.body.appendChild(d)})},2500);addEventListener('hashchange',function(){location.reload()})})()
+</script></body></html>

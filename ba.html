@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Before and after</title><style>body{margin:0;background:#fff;display:flex}div{overflow:hidden;position:relative;background:#fff;flex:none}iframe{border:0;position:absolute;left:0;transform-origin:0 0}</style></head><body><p id="m">Preview sheet</p><script>
+(function(){
+var q=new URLSearchParams(location.hash.slice(1)),w=+q.get('w'),h=+q.get('h'),n=+q.get('n'),z=+q.get('z')||1,lang='vi',p=q.get('p').replace(/~/g,'&');
+localStorage.setItem('lang',lang);
+var urls=['https://vkb0205.github.io/gialai_eco_tourist/?lang=vi#',location.origin+location.pathname+location.search.replace('ba.html','new.html')+'#'];
+setTimeout(function(){document.getElementById('m').remove();urls.forEach(function(u){for(var i=0;i<n;i++){var d=document.createElement('div');d.style.width=w*z+'px';d.style.height=h+'px';var f=document.createElement('iframe');f.width=w+15;f.height=Math.round(h*n/z);f.style.transform='scale('+z+')';f.style.top=-h*i+'px';f.src=u+p;d.appendChild(f);document.body.appendChild(d)}})},2500);
+window.addEventListener('hashchange',function(){location.reload()})
+})()
+</script></body></html>
