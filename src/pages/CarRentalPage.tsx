@@ -48,7 +48,7 @@ function RentalHeader({ keyword, onKeywordChange }: { keyword: string; onKeyword
       <p className="t-body mt-4">{t("vehicle.pageDescription")}</p>
       <dl className="m-0 mt-6 flex flex-wrap gap-x-10 gap-y-3">
         {[["4–45", "vehicle.seatCountLabel"], ["8", "vehicle.regionCountLabel"], ["24/7", "vehicle.supportLabel"]].map(([value, key]) => (
-          <div key={key} className="flex items-baseline gap-2">
+          <div key={key} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
             <dd className="t-h3 order-first">{value}</dd>
             <dt className="t-small">{t(key as "vehicle.seatCountLabel" | "vehicle.regionCountLabel" | "vehicle.supportLabel")}</dt>
           </div>

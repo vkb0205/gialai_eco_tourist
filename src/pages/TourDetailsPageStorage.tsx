@@ -26,7 +26,7 @@ function mobileTitle(title: string) {
     // Keep each place name whole when the title wraps ("Kon Tum", "Măng Đen").
     .split(/\s*[–—]\s*/)
     .map((place) => place.replace(/ /g, "\u00a0"))
-    .join(" · ")
+    .join("\u00a0· ")
 }
 
 function ReadMore({ text }: { text: string }) {
