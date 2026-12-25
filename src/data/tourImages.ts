@@ -40,7 +40,7 @@ export const imageCredits = {
     href: "https://commons.wikimedia.org/wiki/File:Coffee_tree_in_Buon_Me_Thuot_city.jpg",
   },
   bienHo: {
-    label: "Gia Lai Eco Tourist · Biển Hồ Pleiku",
+    label: "Công ty TNHH TM Du Lịch Sinh Thái GiaLai · Biển Hồ Pleiku",
     href: "#/explore",
   },
   k50: {

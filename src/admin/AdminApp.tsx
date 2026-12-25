@@ -182,7 +182,7 @@ export default function AdminApp() {
             navigate("tours")
           }}
         >
-          Gia Lai Eco Tourist
+          Công ty TNHH TM Du Lịch Sinh Thái GiaLai
         </a>
         <div className="flex items-center gap-4 text-sm">
           <span className="hidden text-[#5b675f] sm:inline">{user?.email}</span>

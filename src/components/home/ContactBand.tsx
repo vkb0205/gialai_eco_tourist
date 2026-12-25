@@ -1,5 +1,6 @@
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
+import { contacts } from "@/data/contacts"
 import { useT } from "@/i18n"
 
 export default function ContactBand() {
@@ -29,12 +30,15 @@ export default function ContactBand() {
           >
             {t("home.contact.zalo")}
           </a>
-          <a
-            href="tel:02693760898"
-            className="btn-blue min-h-14 min-w-[260px] justify-center"
-          >
-            {t("home.contact.call")}
-          </a>
+          {contacts.map((contact) => (
+            <a
+              key={contact.tel}
+              href={contact.tel}
+              className="btn-blue min-h-14 min-w-[260px] justify-center"
+            >
+              {t("common.callContact", { name: contact.name, phone: contact.phone })}
+            </a>
+          ))}
           <a
             href="#/services?service=general"
             onClick={(event) => {

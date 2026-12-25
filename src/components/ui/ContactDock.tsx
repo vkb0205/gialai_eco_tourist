@@ -1,6 +1,7 @@
 ﻿import { ChatCircleDots, EnvelopeSimple, Phone } from "@phosphor-icons/react"
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
+import { contacts, primaryContact } from "@/data/contacts"
 import { useT } from "@/i18n"
 
 export default function ContactDock({
@@ -31,7 +32,8 @@ export default function ContactDock({
           Zalo
         </a>
         <a
-          href="tel:02693760898"
+          href={primaryContact.tel}
+          aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })}
           className={`flex flex-1 items-center justify-center gap-1.5 font-bold text-ink transition-colors hover:bg-sunflower/90 ${variant === "tour" ? "h-12 rounded-button text-[14px]" : "h-14 rounded-card text-[15px]"}`}
         >
           <Phone size={20} aria-hidden="true" />
@@ -50,8 +52,12 @@ export default function ContactDock({
         </a>
       </div>
       {variant === "tour" && (
-        <p className="m-0 mt-1 text-center text-[11px] font-medium leading-[17px] text-subtle">
-          0269 376 0898
+        <p className="m-0 mt-1 flex flex-wrap justify-center gap-x-3 text-[11px] font-medium leading-[17px] text-subtle">
+          {contacts.map((contact) => (
+            <a key={contact.tel} href={contact.tel} className="whitespace-nowrap">
+              {contact.name} {contact.phone}
+            </a>
+          ))}
         </p>
       )}
     </aside>

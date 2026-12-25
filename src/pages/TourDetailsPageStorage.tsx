@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react"
 import { ArrowLeft, ChatCircleDots, Phone } from "@phosphor-icons/react"
+import { contacts, primaryContact } from "@/data/contacts"
 import { regionName } from "@/data/regions"
 import {
   loadPublishedTourDetails,
@@ -168,13 +169,16 @@ function ContactActions({ slug }: { slug: string }) {
           <ChatCircleDots size={19} aria-hidden="true" />
           {t("tour.detail.zaloSchedule")}
         </a>
+        {contacts.map((contact) => (
         <a
-          href="tel:02693760898"
+          key={contact.tel}
+          href={contact.tel}
           className="flex min-h-12 items-center justify-center gap-2 rounded-button bg-sunflower px-4 text-sm font-bold text-ink hover:brightness-95"
         >
           <Phone size={19} aria-hidden="true" />
-          {t("services.call")}
+          {t("common.callContact", { name: contact.name, phone: contact.phone })}
         </a>
+        ))}
         <a
           href={`#/services?${enquiryQuery}`}
           onClick={(event) => {
@@ -227,7 +231,7 @@ function DesktopContactDock() {
       <a href="https://zalo.me/02693760898" target="_blank" rel="noreferrer noopener" className="flex min-h-11 min-w-16 items-center justify-center rounded-button bg-forest px-4 text-sm font-bold text-paper shadow-card hover:bg-forest-hover">
         Zalo
       </a>
-      <a href="tel:02693760898" className="flex min-h-11 min-w-16 items-center justify-center rounded-button bg-sunflower px-4 text-sm font-bold text-ink shadow-card hover:brightness-95">
+      <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="flex min-h-11 min-w-16 items-center justify-center rounded-button bg-sunflower px-4 text-sm font-bold text-ink shadow-card hover:brightness-95">
         {t("common.call")}
       </a>
     </aside>

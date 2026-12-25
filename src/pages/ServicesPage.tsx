@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import ServiceForm, { FORM_ID } from "@/components/services/ServiceForm"
 import type { FormService } from "@/components/services/ServiceForm"
 import { loadPublishedTourDetails } from "@/data/toursRepository"
+import { contacts } from "@/data/contacts"
 import { useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
@@ -228,7 +229,7 @@ export default function ServicesPage({ query = "" }: { query?: string }) {
           </section>
 
           <aside aria-label={t("services.quickHelpAria")} className="grid gap-6">
-            <section className="rounded-form bg-sky p-6 md:p-8 xl:h-[440px]">
+            <section className="rounded-form bg-sky p-6 md:p-8 xl:min-h-[440px]">
               <h2 className="m-0 text-[24px] font-semibold leading-8 xl:text-[28px] xl:leading-9">
                 {t("services.urgentTitle")}
               </h2>
@@ -242,12 +243,15 @@ export default function ServicesPage({ query = "" }: { query?: string }) {
                 >
                   {t("services.zalo")}
                 </a>
+                {contacts.map((contact) => (
                 <a
-                  href="tel:02693760898"
+                  key={contact.tel}
+                  href={contact.tel}
                   className="flex min-h-14 items-center justify-center gap-2 rounded-button bg-sunflower font-bold text-ink transition-colors hover:bg-sunflower/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                  {t("services.call")}
+                  {t("common.callContact", { name: contact.name, phone: contact.phone })}
                 </a>
+                ))}
               </div>
             </section>
 

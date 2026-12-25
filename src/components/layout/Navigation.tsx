@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react"
 import { CaretDown, List, Phone, X } from "@phosphor-icons/react"
-import logo from "@/imports/logo_color.webp"
+import logo from "@/imports/logo.png"
 import { navigateTo, useHashRoute } from "@/lib/useHashRoute"
 import type { RoutePath } from "@/lib/useHashRoute"
 import { FORM_ID } from "@/components/services/ServiceForm"
+import { contacts, primaryContact } from "@/data/contacts"
 import { setLang, useLang, useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
@@ -117,6 +118,7 @@ function LanguageSwitch({ tourDetail }: { tourDetail: boolean }) {
 
 export default function Navigation() {
   const route = useHashRoute()
+  const lang = useLang()
   const t = useT()
   const [open, setOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<DropdownId | null>(null)
@@ -205,7 +207,7 @@ export default function Navigation() {
             aria-expanded={expanded}
             aria-controls={`${id}-desktop-panel`}
             onClick={() => setOpenDropdown(expanded ? null : id)}
-            className="flex size-8 shrink-0 items-center justify-center rounded-button hover:bg-leaf focus-visible:outline-2 focus-visible:outline-forest"
+            className="flex h-8 w-6 shrink-0 items-center justify-center rounded-button hover:bg-leaf focus-visible:outline-2 focus-visible:outline-forest"
           >
             <CaretDown size={13} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
           </button>
@@ -253,12 +255,12 @@ export default function Navigation() {
   return (
     <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
       <div className="page-container flex h-[72px] items-center justify-between gap-2 xl:h-[88px] xl:gap-2 2xl:gap-4">
-        <a href="#/" onClick={(event) => { event.preventDefault(); closeNavigation(); navigateTo("/", "", { scrollTo: "home" }) }} className="flex min-h-11 min-w-0 shrink items-center gap-2 xl:gap-2">
-          <img src={logo} alt="" width={72} height={72} className={`shrink-0 object-contain xl:h-[56px] xl:w-[56px] 2xl:h-[64px] 2xl:w-[64px] ${tourDetail ? "h-11 w-11" : "h-[52px] w-[52px]"}`} />
-          <span className="min-w-0"><span className={`block whitespace-nowrap font-bold ${tourDetail ? "text-[13px] leading-5 xl:text-sm 2xl:text-lg 2xl:leading-[27px]" : "text-[15px] leading-5 2xl:text-lg 2xl:leading-[27px]"}`}>Gia Lai Eco Tourist</span><span className="mt-1 hidden text-[10px] font-bold tracking-wider text-subtle 2xl:block">{t("nav.brandTagline")}</span></span>
+        <a href="#/" onClick={(event) => { event.preventDefault(); closeNavigation(); navigateTo("/", "", { scrollTo: "home" }) }} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 2xl:gap-3">
+          <img src={logo} alt="" width={396} height={336} className="aspect-[396/284] h-[56px] w-auto shrink-0 object-cover object-top sm:h-[62px] xl:h-[74px] 2xl:h-[80px]" />
+          <span className="min-w-0"><span className={`block font-bold text-balance ${lang === "vi" ? "text-[11px] leading-[15px] sm:text-[15px] sm:leading-5 xl:text-xs xl:leading-4 2xl:text-[13px] 2xl:leading-[18px]" : "text-[13px] leading-[17px] sm:text-base sm:leading-5 xl:text-sm xl:leading-[18px] 2xl:text-base 2xl:leading-5"}`}>{t("brand.name")}</span><span className="mt-1 hidden text-[10px] font-bold tracking-wider text-subtle 2xl:block">{t("nav.brandTagline")}</span></span>
         </a>
 
-        <nav aria-label={t("nav.primaryAria")} className="hidden min-w-0 items-center justify-center gap-0.5 xl:flex 2xl:gap-1">
+        <nav aria-label={t("nav.primaryAria")} className="hidden shrink-0 items-center justify-center gap-0.5 xl:flex 2xl:gap-1">
           {link(navLinks[0], "nav-link flex min-h-11 items-center px-1 text-[11px] font-semibold whitespace-nowrap hover:text-forest 2xl:text-xs")}
           {desktopDropdown("domestic")}
           {desktopDropdown("international")}
@@ -271,7 +273,7 @@ export default function Navigation() {
 
         <div className="flex shrink-0 items-center gap-2 2xl:gap-2">
           <LanguageSwitch tourDetail={tourDetail} />
-          <a href="tel:02693760898" aria-label={t("nav.call")} title={t("nav.call")} className="hidden size-11 items-center justify-center rounded-button bg-forest text-white 2xl:flex"><Phone size={18} aria-hidden="true" /></a>
+          <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} title={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="hidden size-11 items-center justify-center rounded-button bg-forest text-white 2xl:flex"><Phone size={18} aria-hidden="true" /></a>
           <button ref={toggle} type="button" aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className={`flex shrink-0 items-center justify-center rounded-button hover:bg-leaf xl:hidden ${tourDetail ? "h-12 w-12" : "h-11 w-11"}`}>{open ? <X size={24} /> : <List size={24} />}</button>
         </div>
       </div>
@@ -286,7 +288,7 @@ export default function Navigation() {
           {link(navLinks[5], "flex min-h-11 items-center border-b border-line text-base font-semibold text-ink hover:text-forest")}
           {mobileSection("services")}
           {link(navLinks[7], "flex min-h-11 items-center text-base font-semibold text-ink hover:text-forest")}
-          <a href="tel:02693760898" className="btn-primary mt-2">{t("nav.call")}</a>
+          {contacts.map((contact) => <a key={contact.tel} href={contact.tel} className="btn-primary mt-2">{t("common.callContact", { name: contact.name, phone: contact.phone })}</a>)}
         </nav>
       )}
     </header>
