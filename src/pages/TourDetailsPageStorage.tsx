@@ -22,8 +22,11 @@ function mobileTitle(title: string) {
   return title
     .replace(/\s*\(\s*\d+\s*ngày[^)]*\)\s*$/i, "")
     .replace(/\s+\d+\s*ngày(?:\s*\d+\s*đêm)?\s*$/i, "")
-    .replace(/[–—]/g, "·")
     .trim()
+    // Keep each place name whole when the title wraps ("Kon Tum", "Măng Đen").
+    .split(/\s*[–—]\s*/)
+    .map((place) => place.replace(/ /g, "\u00a0"))
+    .join(" · ")
 }
 
 function ReadMore({ text }: { text: string }) {
@@ -151,7 +154,7 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
           <span aria-hidden="true">/</span>
           <span aria-current="page">{region}</span>
         </nav>
-        <h1 className="t-h1 mt-1 max-w-[22ch]">
+        <h1 className="t-h1 mt-1">
           <span className="hidden md:inline">{tour.title}</span>
           <span className="md:hidden">{title}</span>
         </h1>

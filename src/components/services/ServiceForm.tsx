@@ -242,6 +242,11 @@ function GeneralForm({ tourSlug, tourTitle }: { tourSlug: string; tourTitle: str
 
 export type FormService = ServiceSubmissionKey
 
+/** The page gets much shorter once the form is gone, so bring the thank-you into view. */
+function revealConfirmation(node: HTMLDivElement | null) {
+  node?.scrollIntoView({ block: "center" })
+}
+
 export default function ServiceForm({
   serviceKey,
   tourSlug = "",
@@ -310,7 +315,7 @@ export default function ServiceForm({
 
   if (submitted) {
     return (
-      <div role="status" className="flex min-h-[320px] flex-1 flex-col items-start justify-center">
+      <div ref={revealConfirmation} role="status" className="flex min-h-[320px] flex-1 flex-col items-start justify-center">
         <CheckCircle size={40} className="text-forest" aria-hidden="true" />
         <h3 className="t-h2 mt-5">{t("form.successTitle")}</h3>
         <p className="t-body mt-3 max-w-md">

@@ -105,7 +105,7 @@ function RegionFilter({ selected, counts, onToggle }: { selected: string[]; coun
   return (
     <section>
       <h2 className="text-[14px] font-medium leading-[22px] text-ink">{t("vehicle.chooseRoute")}</h2>
-      <div className="scrollbar-hide -mx-5 mt-1 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:px-0" role="group" aria-label={t("vehicle.regionFilter")}>
+      <div className="scrollbar-hide relative -mx-5 mt-1 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:px-0" role="group" aria-label={t("vehicle.regionFilter")}>
         {regions.map((region) => {
           const active = selected.includes(region.slug)
           const count = counts[region.slug] ?? 0

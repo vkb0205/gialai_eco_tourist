@@ -58,7 +58,6 @@ export default function MediaImage({
         className={`media-error-frame ${className}`}
       >
         <span>{t("tour.card.imageUnavailable")}</span>
-        <code>{slug}</code>
       </div>
     )
   }

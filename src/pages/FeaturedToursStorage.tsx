@@ -106,7 +106,7 @@ export default function FeaturedTours() {
       {state === "ready" && (
         <>
           {/* Phones swipe through the row; the cut-off card shows there is more. */}
-          <ul className="scrollbar-hide -mx-5 mt-7 flex list-none snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 py-1 md:mx-0 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-12 md:overflow-visible md:p-0 lg:mt-10 lg:grid-cols-3">
+          <ul className="scrollbar-hide relative -mx-5 mt-7 flex list-none snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 py-1 md:mx-0 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-12 md:overflow-visible md:p-0 lg:mt-10 lg:grid-cols-3">
             {tours.map((tour) => (
               <li key={tour.id} className="w-[78%] shrink-0 snap-start md:w-auto">
                 <TourCard tour={tour} />

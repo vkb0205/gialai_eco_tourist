@@ -29,7 +29,7 @@ export default function RegionStrip({
         {t("explore.regionStrip.title")}
       </h2>
       <div
-        className="scrollbar-hide -mx-5 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:px-0"
+        className="scrollbar-hide relative -mx-5 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:px-0"
         role="group"
         aria-label={t("explore.regionStrip.aria")}
       >

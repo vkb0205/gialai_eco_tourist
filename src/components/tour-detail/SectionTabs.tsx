@@ -36,7 +36,7 @@ export default function SectionTabs({
   }, [tabs, mobileTabs])
 
   const renderTabs = (items: SectionTab[]) => (
-    <ul className={"scrollbar-hide m-0 flex list-none gap-6 overflow-x-auto p-0 lg:gap-8"}>
+    <ul className={"scrollbar-hide relative m-0 flex list-none gap-6 overflow-x-auto p-0 lg:gap-8"}>
       {items.map((tab) => (
         <li key={tab.id} className="shrink-0">
           <a
