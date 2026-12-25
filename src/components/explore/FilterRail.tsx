@@ -31,22 +31,20 @@ export default function FilterRail({
   return (
     <aside
       aria-label={t("explore.filters.drawerTitle")}
-      className="hidden self-start lg:sticky lg:top-[88px] lg:block lg:max-h-[calc(100vh-104px)] lg:overflow-y-auto xl:top-[104px] xl:max-h-[calc(100vh-120px)]"
+      className="hidden self-start lg:sticky lg:top-[96px] lg:block lg:max-h-[calc(100dvh-120px)] lg:overflow-y-auto lg:pl-1 lg:pr-3 xl:top-[120px] xl:max-h-[calc(100dvh-144px)]"
     >
-      <div className="rounded-card border border-line bg-paper p-5 shadow-card">
-        <ExploreFilters
-          state={state}
-          facetCounts={facetCounts}
-          regionCounts={regionCounts}
-          idPrefix="rail"
-          onToggleFacet={onToggle}
-          onToggleRegion={onToggleRegion}
-          onSelectAllRegions={onSelectAllRegions}
-          onSortChange={onSortChange}
-          onClearAll={onClearAll}
-          showRegions={false}
-        />
-      </div>
+      <ExploreFilters
+        state={state}
+        facetCounts={facetCounts}
+        regionCounts={regionCounts}
+        idPrefix="rail"
+        onToggleFacet={onToggle}
+        onToggleRegion={onToggleRegion}
+        onSelectAllRegions={onSelectAllRegions}
+        onSortChange={onSortChange}
+        onClearAll={onClearAll}
+        showRegions={false}
+      />
     </aside>
   )
 }

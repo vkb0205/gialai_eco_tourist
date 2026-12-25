@@ -22,19 +22,14 @@ export default function EmptyResults({
 }) {
   const t = useT()
   return (
-    <div className="flex flex-col items-start rounded-panel bg-sky px-6 py-12 text-left lg:items-center lg:px-12 lg:text-center">
-      <span
-        aria-hidden="true"
-        className="flex size-16 items-center justify-center rounded-full bg-paper text-ink"
-      >
-        <Binoculars size={28} />
-      </span>
+    <div className="flex flex-col items-start rounded-panel bg-mist px-6 py-12 lg:px-12">
+      <Binoculars size={28} aria-hidden="true" className="text-forest" />
 
-      <h2 className="m-0 mt-6 text-[28px] font-bold leading-[1.25] text-ink">
+      <h2 className="t-h2 mt-5">
         {t("explore.results.noResultsTitle")}
       </h2>
 
-      <p className="m-0 mt-3 max-w-[34rem] text-base leading-7 text-body">
+      <p className="t-body mt-3 max-w-[34rem]">
         {suggestion
           ? t("explore.results.noResultsNarrow")
           : t("explore.results.noResultsEmpty")}
@@ -45,10 +40,10 @@ export default function EmptyResults({
           <button
             type="button"
             onClick={() => onRelax(suggestion)}
-            className="btn-primary !min-h-12 !px-6 !text-[15px]"
+            className="btn-primary"
           >
             {t("explore.results.removeSuggestion", { suggestion: suggestion.label })}
-            <span className="font-medium tabular-nums">
+            <span className="font-normal tabular-nums">
               {t("explore.results.suggestionCount", { count: suggestion.resultingCount })}
             </span>
           </button>
@@ -57,7 +52,7 @@ export default function EmptyResults({
         <button
           type="button"
           onClick={onClearAll}
-          className="btn-outline !min-h-12 !gap-2 !bg-paper !px-6 !text-[15px] hover:!bg-leaf"
+          className="btn-outline"
         >
           <ArrowCounterClockwise size={16} aria-hidden="true" />
           {t("common.clearAllFilters")}

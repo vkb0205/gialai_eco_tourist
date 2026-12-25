@@ -19,7 +19,7 @@ function PageLoading() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[70vh] items-center justify-center px-6 pt-[78px] text-sm text-[#566259]"
+      className="flex min-h-[70vh] items-center justify-center px-6 pt-[78px] text-[15px] text-subtle"
     >
       {t("app.loadingPage")}
     </div>
@@ -68,10 +68,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#183024]">
+    <div className="min-h-screen bg-paper text-ink">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#1f7a3a] focus:px-5 focus:py-3 focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.12em] focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-button focus:bg-forest focus:px-5 focus:py-3 focus:text-[15px] focus:font-semibold focus:text-paper"
       >
         {t("app.skipToContent")}
       </a>

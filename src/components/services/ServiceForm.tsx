@@ -10,29 +10,23 @@ import { useT } from "@/i18n"
 
 export const FORM_ID = "yeu-cau"
 
-const inputClass =
-  "min-h-14 w-full rounded-control border border-field-line bg-paper px-4 text-base text-ink outline-none transition-colors placeholder:text-subtle hover:border-forest focus:border-forest focus:ring-2 focus:ring-forest/30"
-const softInputClass = inputClass
-  .replace("bg-paper", "bg-air")
-  .replace("rounded-control", "rounded-field")
-const textareaClass = `${inputClass} min-h-[104px] resize-y py-3`
+const inputClass = "field"
+const textareaClass = `${inputClass} min-h-[112px] resize-y`
 
 function Field({
   id,
   label,
   required,
   children,
-  controlGap = "gap-1.5",
 }: {
   id: string
   label: string
   required?: boolean
   children: ReactNode
-  controlGap?: string
 }) {
   return (
-      <div className={`grid ${controlGap}`}>
-      <label htmlFor={id} className="text-[15px] font-semibold leading-[22px] text-ink">
+    <div className="grid content-start gap-2">
+      <label htmlFor={id} className="text-[14px] font-medium leading-[22px] text-ink">
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}
       </label>
@@ -51,19 +45,19 @@ function OptionGroup({
   items: Array<string | { value: string; label: string }>
 }) {
   return (
-    <fieldset className="m-0 mb-1 border-0 p-0">
-      <legend className="mb-1.5 p-0 text-[15px] font-semibold leading-[22px] text-ink">
+    <fieldset className="m-0 border-0 p-0">
+      <legend className="mb-2 p-0 text-[14px] font-medium leading-[22px] text-ink">
         {legend}
         <span aria-hidden="true"> *</span>
       </legend>
-      <div className={`grid gap-4 ${items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+      <div className={`grid gap-2 ${items.length === 3 ? "sm:grid-cols-3" : "grid-cols-2"}`}>
         {items.map((item) => {
           const value = typeof item === "string" ? item : item.value
           const label = typeof item === "string" ? item : item.label
           return (
             <label
               key={value}
-              className="flex min-h-14 cursor-pointer items-center justify-center rounded-option border border-field-line bg-paper px-4 text-base font-semibold text-ink transition-colors hover:border-forest has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+              className="chip min-h-13 cursor-pointer justify-center has-[:checked]:border-forest has-[:checked]:bg-leaf has-[:checked]:text-forest has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
             >
               <input required name={name} value={value} type="radio" className="sr-only" />
               {label}
@@ -78,18 +72,18 @@ function OptionGroup({
 function ContactFields({ prefix }: { prefix: string }) {
   const t = useT()
   return (
-    <div className="grid gap-x-4 gap-y-6 border-t border-line pt-6 md:grid-cols-2 md:gap-y-10 lg:mb-3">
+    <div className="grid gap-x-4 gap-y-6 border-t border-line pt-8 md:grid-cols-2">
       <Field id={`${prefix}-name`} label={t("form.fullName")} required>
         <input id={`${prefix}-name`} name="full_name" required autoComplete="name" className={inputClass} placeholder={t("form.fullNamePlaceholder")} />
       </Field>
       <Field id={`${prefix}-phone`} label={t("form.phone")} required>
         <input id={`${prefix}-phone`} name="phone" required type="tel" autoComplete="tel" className={inputClass} placeholder="09xx xxx xxx" />
       </Field>
-      <Field id={`${prefix}-email`} label="Email" controlGap="gap-3.5">
-        <input id={`${prefix}-email`} name="email" type="email" autoComplete="email" className={softInputClass} placeholder="email@cuaban.com" />
+      <Field id={`${prefix}-email`} label="Email">
+        <input id={`${prefix}-email`} name="email" type="email" autoComplete="email" className={inputClass} placeholder="email@cuaban.com" />
       </Field>
-      <Field id={`${prefix}-contact-time`} label={t("form.contactTime")} controlGap="gap-3.5">
-        <input id={`${prefix}-contact-time`} name="contact_time" className={softInputClass} placeholder={t("form.contactTimePlaceholder")} />
+      <Field id={`${prefix}-contact-time`} label={t("form.contactTime")}>
+        <input id={`${prefix}-contact-time`} name="contact_time" className={inputClass} placeholder={t("form.contactTimePlaceholder")} />
       </Field>
     </div>
   )
@@ -104,7 +98,7 @@ function ConsentField() {
         name="privacy_consent"
         value="true"
         type="checkbox"
-        className="h-6 w-6 shrink-0 accent-forest"
+        className="mt-0.5 size-5 shrink-0 accent-forest"
       />
       <span className="md:max-w-[720px]">
         {t("form.consent")}
@@ -116,14 +110,14 @@ function ConsentField() {
 function SubmitRow({ children }: { children: ReactNode }) {
   const t = useT()
   return (
-    <div className="mt-auto flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
       <button
         type="submit"
-        className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-button bg-forest px-8 text-base font-bold text-paper transition-colors hover:bg-forest-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-auto sm:min-w-[300px]"
+        className="btn-primary w-full shrink-0 sm:w-auto sm:min-w-[220px]"
       >
         {children}
       </button>
-      <p className="m-0 text-[14px] leading-[21px] text-subtle">{t("form.privacyNote")}</p>
+      <p className="t-small">{t("form.privacyNote")}</p>
     </div>
   )
 }
@@ -166,7 +160,7 @@ function CarForm() {
           { value: "Xe 35-45 chỗ", label: t("form.vehicleSeats35to45") },
         ]}
       />
-      <div className="grid gap-x-4 gap-y-7 md:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-6 md:grid-cols-2">
         <Field id="car-from" label={t("form.pickupPoint")} required><input id="car-from" name="from" required className={inputClass} placeholder={t("form.pickupAirport")} /></Field>
         <Field id="car-to" label={t("form.destination")} required><input id="car-to" name="to" required className={inputClass} placeholder={t("form.destinationMangDen")} /></Field>
         <Field id="car-date" label={t("form.departureDate")} required><input id="car-date" name="date" required type="date" className={inputClass} /></Field>
@@ -184,7 +178,7 @@ function VisaForm() {
   const t = useT()
   return (
     <>
-      <div className="grid gap-x-4 gap-y-7 md:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-6 md:grid-cols-2">
         <Field id="visa-country" label={t("form.country")} required><input id="visa-country" name="country" required className={inputClass} placeholder={t("form.countryPlaceholder")} /></Field>
         <Field id="visa-date" label={t("form.expectedTravelDate")}><input id="visa-date" name="date" type="date" className={inputClass} /></Field>
         <Field id="visa-purpose" label={t("form.tripPurpose")} required><select id="visa-purpose" name="purpose" required className={inputClass} defaultValue=""><option value="" disabled>{t("form.choosePurpose")}</option><option value="Du lịch">{t("form.purposeLeisure")}</option><option value="Công tác">{t("form.purposeBusiness")}</option><option value="Thăm thân">{t("form.purposeVisit")}</option><option value="Du học">{t("form.purposeStudy")}</option></select></Field>
@@ -192,7 +186,7 @@ function VisaForm() {
       </div>
       <Field id="visa-note" label={t("form.currentVisaStatus")}><textarea id="visa-note" name="note" className={textareaClass} placeholder={t("form.visaStatusPlaceholder")} /></Field>
       <ContactFields prefix="visa" />
-      <div className="rounded-field bg-sky p-4 text-base leading-6 text-ink">
+      <div className="rounded-field bg-mist p-4 text-[15px] leading-6 text-body">
         {t("form.visaFeesNote")}
       </div>
       <ConsentField />
@@ -206,7 +200,7 @@ function FlightForm() {
   return (
     <>
       <OptionGroup legend={t("form.tripType")} name="trip" items={[{ value: "Một chiều", label: t("form.oneWay") }, { value: "Khứ hồi", label: t("form.roundTrip") }]} />
-      <div className="grid gap-x-4 gap-y-7 md:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-6 md:grid-cols-2">
         <Field id="flight-from" label={t("form.from")} required><input id="flight-from" name="from" required className={inputClass} placeholder={t("form.fromHcmc")} /></Field>
         <Field id="flight-to" label={t("form.to")} required><input id="flight-to" name="to" required className={inputClass} placeholder="Pleiku" /></Field>
         <Field id="flight-date" label={t("form.departureDate")} required><input id="flight-date" name="date" required type="date" className={inputClass} /></Field>
@@ -317,17 +311,15 @@ export default function ServiceForm({
   if (submitted) {
     return (
       <div role="status" className="flex min-h-[320px] flex-1 flex-col items-start justify-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-forest text-paper">
-          <CheckCircle weight="fill" className="h-7 w-7" aria-hidden="true" />
-        </div>
-        <h3 className="m-0 mt-6 text-3xl font-semibold tracking-[-0.02em] text-forest">{t("form.successTitle")}</h3>
-        <p className="m-0 mt-4 max-w-md text-[17px] leading-7 text-body">
+        <CheckCircle size={40} className="text-forest" aria-hidden="true" />
+        <h3 className="t-h2 mt-5">{t("form.successTitle")}</h3>
+        <p className="t-body mt-3 max-w-md">
           {t("form.successDescription")}
         </p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-7 min-h-12 rounded-button bg-leaf px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="btn-outline mt-7"
         >
           {t("form.newRequest")}
         </button>
@@ -341,14 +333,14 @@ export default function ServiceForm({
       onInvalidCapture={(event) => setLocalizedValidationMessage(event, t)}
       onInputCapture={clearLocalizedValidationMessage}
       aria-busy={submitting}
-      className="flex min-h-[500px] flex-col gap-7 lg:h-full"
+      className="flex flex-col gap-7"
     >
       <div aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {submitError ? (
-        <p role="alert" className="m-0 rounded-field bg-blush px-4 py-3 text-base leading-6 text-clay">
+        <p role="alert" className="m-0 rounded-field border border-error px-4 py-3 text-[15px] leading-6 text-error">
           {submitError}
         </p>
       ) : null}

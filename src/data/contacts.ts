@@ -8,3 +8,6 @@ export const contacts: [Contact, ...Contact[]] = [
 
 /** Used where there is only room for a single call button. */
 export const primaryContact = contacts[0]
+
+/** The agency's Zalo account, used by every "message us" button. */
+export const zaloUrl = "https://zalo.me/02693760898"

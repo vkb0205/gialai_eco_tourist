@@ -3,39 +3,25 @@
 @theme {
   --font-sans: 'Be Vietnam Pro', Arial, sans-serif;
   --font-heading: 'Be Vietnam Pro', Arial, sans-serif;
-  --color-forest: #1f7a3a;
-  --color-forest-hover: #15602b;
-  --color-sunflower: #f8c933;
-  --color-lake: #1971c2;
-  --color-coral: #f36f61;
-  --color-ink: #183024;
-  --color-body: #3e4a42;
-  --color-subtle: #5b675f;
-  --color-leaf: #e3f4e8;
-  --color-sky: #eaf4ff;
-  --color-sunlight: #fff4d6;
-  --color-blush: #ffeae6;
+  /* One accent, taken from the logo, on white with one neutral tint. */
+  --color-forest: #146b38;
+  --color-forest-hover: #0f5129;
+  --color-ink: #16211b;
+  --color-body: #47524b;
+  --color-subtle: #5f6a63;
   --color-paper: #ffffff;
-  --color-air: #f5fbf6;
-  --color-hero: #f0f9f3;
-  --color-line: #e2eee5;
-  --color-field-line: #c9d8cc;
-  --color-clay: #c2410c;
-  --color-night: #122419;
-  --color-footer-text: #dce5dd;
-  --color-footer-muted: #afc0b3;
-  --radius-button: 24px;
-  --radius-card: 16px;
-  --radius-panel: 20px;
-  --radius-form: 24px;
-  --radius-service-picker: 28px;
-  --radius-control: 12px;
-  --radius-accent: 2px;
-  --radius-option: 12px;
-  --radius-photo: 12px;
+  --color-mist: #f5f7f5;
+  --color-leaf: #e8f1eb;
+  --color-line: #e2e7e3;
+  --color-field-line: #87928a;
+  --color-error: #b3261e;
+  --color-night: #16211b;
+  --radius-button: 8px;
   --radius-field: 8px;
+  --radius-photo: 12px;
+  --radius-panel: 12px;
   --shadow-card: 0 4px 24px rgb(24 48 36 / 6%);
-  --shadow-search: 0 12px 40px rgb(24 48 36 / 10%);
+  --shadow-overlay: 0 16px 40px rgb(22 33 27 / 10%);
 }
 
 @theme inline {
@@ -111,8 +97,8 @@ body {
 }
 
 ::selection {
-  background: #d56742;
-  color: white;
+  background: #cfe3d6;
+  color: #16211b;
 }
 
 .font-display {
@@ -122,56 +108,10 @@ body {
   line-height: 1.15;
 }
 
-.form-label {
-  display: block;
-  margin-bottom: 0.55rem;
-  color: #566259;
-  font-family: 'Be Vietnam Pro', Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.form-input {
-  width: 100%;
-  min-height: var(--input-height);
-  border: 0;
-  border-bottom: 1px solid #d3e5d7;
-  border-radius: 0;
-  background: transparent;
-  padding: 0.75rem 0.1rem;
-  color: #183024;
-  font-family: 'Be Vietnam Pro', Arial, sans-serif;
-  font-size: 16px;
-  outline: none;
-  transition: border-color 180ms ease;
-}
-
-.form-input::placeholder {
-  color: #68726a;
-}
-
-.form-input:focus {
-  border-color: #15602b;
-  box-shadow: 0 1px 0 0 #15602b;
-}
-
 form[aria-busy='true'] button[type='submit'] {
   cursor: wait;
   opacity: 0.65;
   pointer-events: none;
-}
-
-.form-input option {
-  background: #fff;
-  color: #183024;
-}
-
-/* Editorial hairline that separates the results toolbar from the grid. */
-.hairline {
-  border-color: #d3e5d7;
 }
 
 /* Hide the native disclosure triangle on <details>/<summary> accordions. */
@@ -180,30 +120,6 @@ details > summary {
 }
 details > summary::-webkit-details-marker {
   display: none;
-}
-
-/* Subtle lift for the filter rail's grouped cards. */
-.rail-section {
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(217, 212, 201, 0.85);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
-}
-
-.footer-heading {
-  margin-bottom: 1.15rem;
-  color: #15602b;
-  font-family: 'Be Vietnam Pro', Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-/* Film-grain texture for photographic heroes — fixed, decorative only. */
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
 }
 
 @keyframes fade-in {
@@ -257,81 +173,90 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
-/* Hero scene motion: slow and ambient, switched off by motion-safe. */
-@keyframes hero-drift {
-  from { transform: translateX(-40px); }
-  to { transform: translateX(60px); }
-}
-@keyframes hero-spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes hero-shimmer {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.85; }
-}
-@keyframes hero-bird {
-  from { transform: translate(-60px, 10px); }
-  to { transform: translate(90px, -14px); }
-}
-
-/* Shared type system. Display: Bricolage Grotesque (headings, numbers). Text: Be Vietnam Pro. Both ship a Vietnamese subset. */
-.t-eyebrow, .t-h1, .t-h2, .t-h3, .t-lead, .t-body, .t-small, .t-caption, .t-btn, .t-stat {
-  font-family: "Be Vietnam Pro", system-ui, Arial, sans-serif;
-  margin: 0;
-}
-.t-h1, .t-h2, .t-h3, .t-stat {
-  font-family: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, Arial, sans-serif;
-  text-wrap: balance;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-.t-eyebrow { margin-bottom: 12px; font-size: 12px; font-weight: 700; line-height: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-clay); }
-.t-h1 { font-size: 48px; font-weight: 700; line-height: 56px; letter-spacing: -0.02em; }
-.t-h2 { font-size: 32px; font-weight: 700; line-height: 42px; letter-spacing: -0.015em; }
-.t-h3 { font-size: 24px; font-weight: 700; line-height: 32px; letter-spacing: -0.01em; }
-.t-lead { max-width: 62ch; font-size: 16px; font-weight: 400; line-height: 26px; text-wrap: pretty; }
-.t-body { max-width: 68ch; font-size: 16px; font-weight: 400; line-height: 26px; text-wrap: pretty; }
-.t-small { font-size: 14px; font-weight: 400; line-height: 22px; }
-.t-caption { font-size: 12px; font-weight: 500; line-height: 18px; }
-.t-btn { font-size: 15px; font-weight: 700; line-height: 22px; }
-.t-stat { font-size: 24px; font-weight: 700; line-height: 30px; }
-
-/* Shared v2 primitives; legacy theme aliases above remain available. */
-.page-container { width: min(calc(100% - 32px), 1280px); margin-inline: auto; }
-.btn-primary, .btn-outline, .btn-blue {
-  display: inline-flex; min-height: var(--button-height); align-items: center; justify-content: center;
-  gap: 8px; border-radius: var(--radius-button); padding: 12px 24px;
-  font-size: 15px; font-weight: 700; line-height: 22px; text-decoration: none;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-.btn-primary { background: var(--color-forest); color: var(--color-paper); }
-.btn-primary:hover { background: var(--color-forest-hover); }
-.btn-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
-.btn-outline:hover { background: var(--color-leaf); }
-.btn-blue { background: var(--color-lake); color: var(--color-paper); }
-.btn-blue:hover { background: var(--color-ink); }
-.home-hero-actions .btn-primary, .home-hero-actions .btn-outline { min-height: 56px; border-radius: 28px; font-size: 16px; line-height: 24px; }
-.home-search-submit { min-height: 56px; border-radius: 28px; font-size: 16px; line-height: 24px; }
-.btn-primary.min-h-14 { min-height: 56px; }
-.btn-primary.text-base { font-size: 16px; line-height: 24px; }
-.btn-primary.min-h-14, .btn-outline.min-h-14, .btn-blue.min-h-14 { border-radius: 28px; }
-.btn-outline.min-h-14, .btn-blue.min-h-14 { min-height: 56px; }
-.home-tour-card { border-radius: 20px; }
-@media (min-width: 768px) { .home-tour-card { border-radius: 16px; } }
-.home-heading { font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -.5px; text-wrap: balance; }
-.home-eyebrow { margin-bottom: 12px; font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .8px; text-transform: uppercase; color: var(--color-clay); }
-.footer-v2-heading { margin-bottom: 16px; color: var(--color-sunflower); font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
-.footer-v2-link { display: flex; align-items: center; min-height: 32px; font-size: 15px; line-height: 32px; }
-.footer-v2-link:hover { color: var(--color-sunflower); }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: var(--color-ink); outline-offset: 4px; }
-footer :where(a, button):focus-visible { outline-color: var(--color-sunflower); }
-@media (min-width: 768px) { .page-container { width: min(calc(100% - 64px), 1280px); } .home-heading { font-size: 32px; font-weight: 700; line-height: 42px; } }
-@media (min-width: 1280px) { .page-container { width: min(calc(100% - 160px), 1280px); } .nav-link[aria-current=page] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 12px; } }
-@media (max-width: 767px) { .t-h1 { font-size: 32px; line-height: 44px; } .t-h2 { font-size: 28px; line-height: 36px; } .t-h3 { font-size: 20px; line-height: 28px; } }
 
-/* Desktop dimensions from the Tours v2 frame (1440 px). */
-.explore-tour-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+/* In the components layer, so a utility class on an element always wins. */
+@layer components {
+  /* Type scale. One family, three weights (400, 500, 600). Line heights leave
+     room for stacked Vietnamese accents. */
+  .t-h1, .t-h2, .t-h3, .t-lead, .t-body, .t-small { margin: 0; }
+  .t-h1, .t-h2, .t-h3 { color: var(--color-ink); font-weight: 600; text-wrap: balance; }
+  .t-h1 { font-size: 32px; line-height: 42px; letter-spacing: -0.025em; }
+  .t-h2 { font-size: 26px; line-height: 36px; letter-spacing: -0.02em; }
+  .t-h3 { font-size: 18px; line-height: 26px; letter-spacing: -0.01em; }
+  .t-lead { max-width: 62ch; color: var(--color-body); font-size: 17px; line-height: 28px; text-wrap: pretty; }
+  .t-body { max-width: 68ch; color: var(--color-body); font-size: 16px; line-height: 26px; text-wrap: pretty; }
+  .t-small { color: var(--color-subtle); font-size: 14px; line-height: 22px; }
+
+  /* Layout and controls shared by every public page. */
+  .page-container { width: min(calc(100% - 40px), 1200px); margin-inline: auto; }
+  .section { padding-block: 72px; }
+  /* Clears the fixed header. */
+  .page-top { padding-top: 96px; }
+
+  .btn-primary, .btn-outline {
+    display: inline-flex; min-height: 52px; align-items: center; justify-content: center;
+    gap: 8px; border: 1px solid transparent; border-radius: var(--radius-button); padding: 10px 24px;
+    font-size: 15px; font-weight: 600; line-height: 22px; text-align: center; text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  .btn-primary { background: var(--color-forest); color: var(--color-paper); }
+  .btn-primary:hover { background: var(--color-forest-hover); }
+  .btn-outline { border-color: rgb(22 33 27 / 25%); background: var(--color-paper); color: var(--color-ink); }
+  .btn-outline:hover { border-color: var(--color-ink); }
+  .btn-primary:active, .btn-outline:active { transform: translateY(1px); }
+  .btn-compact { min-height: 48px; padding-inline: 16px; }
+
+  .text-link {
+    display: inline-flex; min-height: 44px; align-items: center; gap: 6px;
+    color: var(--color-forest); font-size: 15px; font-weight: 600; line-height: 22px;
+  }
+  .text-link:hover { color: var(--color-forest-hover); text-decoration: underline; text-underline-offset: 4px; }
+
+  .chip {
+    display: inline-flex; min-height: 44px; flex-shrink: 0; align-items: center; gap: 8px;
+    border: 1px solid var(--color-line); border-radius: var(--radius-button); background: var(--color-paper);
+    padding: 8px 16px; color: var(--color-ink); font-size: 15px; font-weight: 500; line-height: 22px; white-space: nowrap;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+  .chip:hover { border-color: var(--color-ink); }
+  .chip:disabled { cursor: not-allowed; border-color: var(--color-line); background: var(--color-mist); color: var(--color-subtle); }
+  .chip[aria-pressed='true'], .chip-on { border-color: var(--color-forest); background: var(--color-leaf); color: var(--color-forest); }
+
+  .field {
+    width: 100%; min-height: 52px; border: 1px solid var(--color-field-line); border-radius: var(--radius-field);
+    background: var(--color-paper); padding: 12px 16px; color: var(--color-ink); font-size: 16px; line-height: 26px;
+    outline: none; transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .field::placeholder { color: var(--color-subtle); }
+  .field:hover { border-color: var(--color-ink); }
+  .field:focus { border-color: var(--color-forest); box-shadow: 0 0 0 3px rgb(20 107 56 / 18%); }
+
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; color: var(--color-subtle); font-size: 14px; line-height: 22px; }
+  .crumbs a { display: inline-flex; min-height: 44px; align-items: center; }
+  .crumbs a:hover { color: var(--color-forest); }
+  .crumbs [aria-current] { color: var(--color-ink); }
+
+  .photo { overflow: hidden; border-radius: var(--radius-photo); background: var(--color-mist); }
+  .photo > img, .photo > .media-error-frame { width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: no-preference) {
+    .photo > img { transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .group:hover > .photo > img { transform: scale(1.03); }
+  }
+
+
+  @media (min-width: 768px) {
+    .page-container { width: min(calc(100% - 64px), 1200px); }
+    .t-lead { font-size: 18px; line-height: 30px; }
+  }
+  @media (min-width: 1024px) {
+    .page-container { width: min(calc(100% - 80px), 1200px); }
+    .section { padding-block: 120px; }
+    .page-top { padding-top: 120px; }
+    .t-h1 { font-size: 52px; line-height: 62px; }
+    .t-h2 { font-size: 36px; line-height: 46px; }
+    .t-h3 { font-size: 20px; line-height: 28px; }
+  }
 }
 
 .media-error-frame {
@@ -343,10 +268,9 @@ footer :where(a, button):focus-visible { outline-color: var(--color-sunflower); 
   justify-content: center;
   gap: 0.4rem;
   overflow: hidden;
-  border: 1px dashed #a66a3f;
-  background: #fff7e7;
+  background: var(--color-mist);
   padding: 1rem;
-  color: #704b32;
+  color: var(--color-subtle);
   text-align: center;
 }
 
@@ -355,13 +279,3 @@ footer :where(a, button):focus-visible { outline-color: var(--color-sunflower); 
   font-size: 0.7rem;
 }
 
-@media (min-width: 1280px) {
-  .explore-title { font-size: 48px; line-height: 56px; }
-  .explore-intro { max-width: 640px; font-size: 16px; line-height: 26px; }
-  .tour-card-title.t-h3 { font-size: 20px; line-height: 30px; }
-  .custom-tour-title.t-h2 { font-size: 28px; line-height: 36px; }
-  .custom-tour-description { font-size: 16px; font-weight: 600; line-height: 24px; }
-  .custom-tour-banner { height: 160px; min-height: 160px; margin-top: -8px; margin-bottom: 0; padding: 0 40px; }
-  .custom-tour-content { align-self: flex-start; margin-top: 40px; }
-  .custom-tour-banner > a { width: 240px; }
-}

@@ -1,13 +1,14 @@
 import { useState } from "react"
 import type { FormEvent } from "react"
-import { ArrowRight, CaretDown } from "@phosphor-icons/react"
+import { CaretDown, MagnifyingGlass } from "@phosphor-icons/react"
 import MediaImage from "@/lib/MediaImage"
+import { zaloUrl } from "@/data/contacts"
 import { mediaUrl } from "@/data/siteMedia"
-
-const heroImage = mediaUrl("home/hero.webp") ?? ""
 import { navigateTo } from "@/lib/useHashRoute"
 import { useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
+
+const heroImage = mediaUrl("home/hero.webp") ?? ""
 
 const regionOptions: { value: string; label: MessageKey }[] = [
   { value: "tay-nguyen", label: "home.region.tayNguyen" },
@@ -46,15 +47,13 @@ function SearchSelect({
 }) {
   const t = useT()
   return (
-    <label className="relative block min-h-11 flex-1 px-1 lg:px-8">
-      <span className="block t-caption font-bold uppercase tracking-wider text-subtle">
-        {label}
-      </span>
+    <label className="relative block flex-1 border-b border-line pb-1 lg:border-b-0 lg:border-l lg:pb-0 lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
+      <span className="t-small block">{label}</span>
       <select
         name={name}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1 min-h-11 w-full appearance-none bg-transparent pr-6 text-base font-bold text-ink"
+        className="min-h-11 w-full cursor-pointer appearance-none rounded-field bg-transparent pr-8 text-base font-semibold text-ink"
       >
         <option value="">{anyLabel}</option>
         {options.map((option) => (
@@ -66,7 +65,7 @@ function SearchSelect({
       <CaretDown
         size={16}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-4 right-1 text-ink lg:right-8"
+        className="pointer-events-none absolute bottom-4 right-1 text-ink lg:bottom-3.5 lg:right-6"
       />
     </label>
   )
@@ -88,67 +87,56 @@ export default function HomeHero() {
   }
 
   return (
-    <section id="home" className="relative bg-hero pt-[72px] xl:pt-[88px]">
-      <div className="absolute inset-y-0 right-0 hidden w-[55%] lg:block">
+    <section id="home" className="pt-[72px] xl:pt-[88px]">
+      {/* Phones: photo, then copy on white. From lg up the copy sits on the
+          dark water at the left of the photo, over a scrim that keeps it
+          readable. */}
+      <div className="relative lg:flex lg:min-h-[min(600px,calc(100dvh-220px))] lg:items-end">
         <MediaImage
-          src={heroImage} slug="home-hero"
+          src={heroImage}
+          slug="home-hero"
           alt={t("home.hero.altBienHo")}
           width={1600}
           height={900}
+          loading="eager"
+          fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="aspect-[5/4] w-full object-cover object-[46%_50%] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-[50%_62%]"
         />
-        <p className="absolute bottom-40 right-20 rounded-photo bg-paper px-4 py-2 t-caption text-ink">
-          {t("home.hero.location")}
-        </p>
-      </div>
-
-      <div className="page-container relative py-12 lg:pb-44 lg:pt-24">
-        <div className="hero-copy max-w-[760px]">
-          <p className="t-eyebrow !text-clay">{t("home.hero.eyebrow")}</p>
-          <h1 className="t-h1 text-ink">
-            {t("home.hero.heading")}
-          </h1>
-          <p className="t-lead mt-5 max-w-[560px] text-body">
-            {t("home.hero.description")}
-          </p>
-          <div className="home-hero-actions mt-8 flex flex-wrap gap-3">
-            <a
-              href="#/explore"
-              onClick={(event) => {
-                event.preventDefault()
-                navigateTo("/explore")
-              }}
-              className="btn-primary"
-            >
-              {t("home.hero.exploreCta")} <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            <a
-              href="https://zalo.me/02693760898"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="btn-outline bg-paper/80"
-            >
-              {t("home.hero.zaloCta")}
-            </a>
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-ink/75 via-ink/35 via-45% to-transparent to-70% lg:block" />
+        <div className="page-container relative pt-6 lg:pb-14 lg:pt-14">
+          <div className="max-w-[36rem]">
+            <h1 className="t-h1 lg:text-paper">{t("home.hero.heading")}</h1>
+            <p className="t-body mt-3 lg:mt-5 lg:text-paper">{t("home.hero.description")}</p>
+            <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
+              <a
+                href="#/explore"
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigateTo("/explore")
+                }}
+                className="btn-primary max-sm:flex-1 max-sm:px-3"
+              >
+                {t("home.hero.exploreCta")}
+              </a>
+              <a
+                href={zaloUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="btn-outline max-sm:flex-1 max-sm:px-3"
+              >
+                {t("home.hero.zaloCta")}
+              </a>
+            </div>
           </div>
         </div>
+      </div>
 
-        <figure className="m-0 mt-8 lg:hidden">
-          <MediaImage
-            src={heroImage} slug="home-hero"
-            alt={t("home.hero.altBienHo")}
-            width={1600}
-            height={900}
-            decoding="async"
-            className="aspect-[2/1] w-full rounded-photo object-cover"
-          />
-        </figure>
-
+      <div className="page-container">
         <form
           onSubmit={submit}
           aria-label={t("home.hero.searchAria")}
-          className="mt-6 flex flex-col gap-4 rounded-panel bg-paper p-5 shadow-search lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:translate-y-1/2 lg:flex-row lg:items-center lg:gap-0 lg:p-6"
+          className="mt-10 flex flex-col gap-4 border-line lg:mt-0 lg:flex-row lg:items-center lg:gap-6 lg:border-b lg:py-6"
         >
           <SearchSelect
             label={t("home.hero.destination")}
@@ -158,7 +146,6 @@ export default function HomeHero() {
             anyLabel={t("home.hero.allRegions")}
             options={regionOptions}
           />
-          <span aria-hidden="true" className="hidden h-14 w-px bg-line lg:block" />
           <SearchSelect
             label={t("home.hero.theme")}
             name="theme"
@@ -167,7 +154,6 @@ export default function HomeHero() {
             anyLabel={t("home.hero.allThemes")}
             options={themeOptions}
           />
-          <span aria-hidden="true" className="hidden h-14 w-px bg-line lg:block" />
           <SearchSelect
             label={t("home.hero.duration")}
             name="duration"
@@ -176,7 +162,8 @@ export default function HomeHero() {
             anyLabel={t("home.hero.allDurations")}
             options={durationOptions}
           />
-          <button type="submit" className="home-search-submit btn-primary lg:ml-8 lg:w-64">
+          <button type="submit" className="btn-outline mt-2 lg:mt-0 lg:min-w-52">
+            <MagnifyingGlass size={18} aria-hidden="true" />
             {t("home.hero.searchAria")}
           </button>
         </form>

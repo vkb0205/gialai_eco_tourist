@@ -1,4 +1,3 @@
-import "@/components/home/home.css"
 import HomeHero from "@/pages/HomeHeroStorage"
 import TrustStrip from "@/components/home/TrustStrip"
 import FeaturedTours from "@/pages/FeaturedToursStorage"

@@ -16,12 +16,7 @@ const EXTRA_FACET_KEYS: FacetKey[] = [
   "special",
 ]
 
-const REGION_TONES: Record<string, string> = {
-  "tay-nguyen": "bg-leaf",
-  "mien-bac": "bg-sky",
-  "mien-trung": "bg-blush",
-  "mien-nam": "bg-sunlight",
-}
+const groupTitle = "mb-1 block text-[15px] font-semibold leading-[22px] text-ink"
 
 function FacetOptions({
   groupKey,
@@ -43,7 +38,7 @@ function FacetOptions({
   const isSingle = group.mode === "single"
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col">
       {group.options.map((option) => {
         const count = counts[groupKey]?.[option.value] ?? 0
         const checked = selected.includes(option.value)
@@ -55,9 +50,9 @@ function FacetOptions({
             key={option.value}
             htmlFor={inputId}
             title={option.label}
-            className={`flex h-11 min-h-11 w-full cursor-pointer items-center gap-3 rounded-field px-3 text-sm transition-colors hover:bg-leaf/60 ${
-              checked ? "bg-leaf/70 font-bold text-forest" : "text-body"
-            } ${disabled ? "cursor-not-allowed text-subtle" : ""}`}
+            className={`flex min-h-11 w-full items-center gap-3 text-[15px] leading-[22px] lg:min-h-9 ${
+              checked ? "font-medium text-forest" : "text-body"
+            } ${disabled ? "cursor-not-allowed text-subtle" : "cursor-pointer hover:text-ink"}`}
           >
             <input
               id={inputId}
@@ -67,10 +62,10 @@ function FacetOptions({
               checked={checked}
               disabled={disabled}
               onChange={() => onToggle(groupKey, option.value)}
-              className="size-4 shrink-0 accent-forest disabled:cursor-not-allowed"
+              className="size-[18px] shrink-0 accent-forest disabled:cursor-not-allowed"
             />
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
-            <span className="shrink-0 text-xs font-medium tabular-nums text-subtle">
+            <span className="shrink-0 text-[13px] tabular-nums text-subtle">
               {count}
             </span>
           </label>
@@ -111,12 +106,12 @@ export default function ExploreFilters({
   ]
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col divide-y divide-line [&>section]:py-5 [&>section:first-child]:pt-0">
       {showRegions && (
         <section aria-labelledby={`${idPrefix}-regions-label`}>
           <h3
             id={`${idPrefix}-regions-label`}
-            className="mb-2 text-xs font-bold uppercase tracking-[0.8px] text-subtle"
+            className={groupTitle}
           >
             {t("explore.filters.region")}
           </h3>
@@ -125,11 +120,7 @@ export default function ExploreFilters({
               type="button"
               onClick={onSelectAllRegions}
               aria-pressed={allRegionsSelected}
-              className={`inline-flex h-11 min-h-11 items-center justify-center rounded-full px-3 text-xs font-bold transition-colors ${
-                allRegionsSelected
-                  ? "bg-forest text-paper"
-                  : "border border-ink/20 bg-paper text-ink hover:bg-leaf"
-              }`}
+              className="chip"
             >
               {t("explore.filters.all")}
             </button>
@@ -142,14 +133,10 @@ export default function ExploreFilters({
                   type="button"
                   onClick={() => onToggleRegion(region.slug)}
                   aria-pressed={selected}
-                  className={`inline-flex h-11 min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors ${
-                    selected
-                      ? "border-forest bg-forest text-paper"
-                      : `border-ink/15 ${REGION_TONES[region.slug] ?? "bg-leaf"} text-ink hover:border-forest/60`
-                  }`}
+                  className="chip"
                 >
                   {region.name}
-                  <span className="text-[11px] tabular-nums opacity-70">
+                  <span className="text-sm font-normal tabular-nums">
                     {count}
                   </span>
                 </button>
@@ -163,7 +150,7 @@ export default function ExploreFilters({
         <section key={key} aria-labelledby={`${idPrefix}-${key}-label`}>
           <h3
             id={`${idPrefix}-${key}-label`}
-            className="mb-2 text-xs font-bold uppercase tracking-[0.8px] text-subtle"
+            className={groupTitle}
           >
             {t(label)}
           </h3>
@@ -181,7 +168,7 @@ export default function ExploreFilters({
         <label
           id={`${idPrefix}-sort-label`}
           htmlFor={`${idPrefix}-sort`}
-          className="mb-2 block text-xs font-bold uppercase tracking-[0.8px] text-subtle"
+          className={groupTitle}
         >
           {t("explore.filters.sort")}
         </label>
@@ -190,7 +177,7 @@ export default function ExploreFilters({
             id={`${idPrefix}-sort`}
             value={state.sort}
             onChange={(event) => onSortChange(event.target.value as SortMode)}
-            className="h-11 min-h-11 w-full appearance-none rounded-field border border-ink/15 bg-paper px-3 pr-9 text-sm font-bold text-ink hover:bg-leaf/40"
+            className="field min-h-11 cursor-pointer appearance-none py-2 pl-3 pr-9 text-[15px] max-lg:text-base"
           >
             {SORT_MODES.map((mode) => (
               <option key={mode} value={mode}>
@@ -209,11 +196,11 @@ export default function ExploreFilters({
       <section aria-labelledby={`${idPrefix}-extra-label`}>
         <h3
           id={`${idPrefix}-extra-label`}
-          className="mb-2 text-xs font-bold uppercase tracking-[0.8px] text-subtle"
+          className={groupTitle}
         >
           {t("explore.filters.other")}
         </h3>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col">
           {EXTRA_FACET_KEYS.map((key) => {
             const group = facetGroups.find((candidate) => candidate.key === key)
             if (!group) return null
@@ -225,10 +212,10 @@ export default function ExploreFilters({
                 className="group/extra"
                 open={selected.length > 0}
               >
-                <summary className="flex h-11 min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-field px-3 text-sm font-semibold text-ink transition-colors hover:bg-air">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-[15px] text-ink hover:text-forest">
                   <span className="truncate">{group.label}</span>
                   {selected.length > 0 && (
-                    <span className="ml-auto text-xs tabular-nums text-forest">
+                    <span className="ml-auto text-[13px] font-semibold tabular-nums text-forest">
                       {selected.length}
                     </span>
                   )}
@@ -238,7 +225,7 @@ export default function ExploreFilters({
                     className="shrink-0 transition-transform group-open/extra:rotate-180"
                   />
                 </summary>
-                <div className="pb-2 pl-2 pt-1">
+                <div className="pb-3">
                   <FacetOptions
                     groupKey={key}
                     state={state}
@@ -253,11 +240,11 @@ export default function ExploreFilters({
         </div>
       </section>
 
-      <div className="border-t border-line pt-3">
+      <div className="pt-2">
         <button
           type="button"
           onClick={onClearAll}
-          className="min-h-10 text-sm font-bold text-forest underline underline-offset-4 hover:text-forest-hover"
+          className="text-link"
         >
           {t("explore.filters.clear")}
         </button>

@@ -43,7 +43,7 @@ export default function TourGallery({
       type="button"
       onClick={(event) => launch(index, event.currentTarget)}
       aria-label={t("tour.gallery.openImage", { index: index + 1, alt: image.alt })}
-      className={`group relative block min-w-0 overflow-hidden bg-leaf focus-visible:z-10 ${className}`}
+      className={`group relative block min-w-0 overflow-hidden bg-mist focus-visible:z-10 ${className}`}
     >
       <MediaImage
         src={image.src}
@@ -51,11 +51,8 @@ export default function TourGallery({
         alt={image.alt}
         loading={index === 0 ? "eager" : "lazy"}
         fetchPriority={index === 0 ? "high" : undefined}
-        className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
+        className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
       />
-      <span className="absolute inset-x-3 bottom-3 hidden max-w-[calc(100%-24px)] truncate rounded-button bg-paper/95 px-3 py-2 text-left text-[12px] font-medium leading-[18px] text-ink shadow-card md:block">
-        {image.alt}
-      </span>
     </button>
   )
 
@@ -64,15 +61,15 @@ export default function TourGallery({
 
   return (
     <div>
-      <div className="grid grid-cols-3 gap-3 md:h-[480px] md:grid-cols-[minmax(0,1.556fr)_minmax(0,0.5fr)_minmax(0,0.5fr)] md:grid-rows-2 md:gap-4">
-        <div className="relative col-span-3 aspect-[358/224] min-h-0 overflow-hidden rounded-card md:col-span-1 md:row-span-2 md:aspect-auto md:rounded-panel">
+      <div className={`grid grid-cols-3 gap-2 md:gap-3 ${count > 1 ? "md:h-[480px] md:grid-cols-[minmax(0,1.6fr)_minmax(0,0.5fr)_minmax(0,0.5fr)] md:grid-rows-2" : ""}`}>
+        <div className={`relative col-span-3 aspect-[3/2] min-h-0 overflow-hidden rounded-photo ${count > 1 ? "md:col-span-1 md:row-span-2 md:aspect-auto" : "md:aspect-[21/9]"}`}>
           {openButton(current, active, "size-full")}
           {count > 1 && (
             <>
-              <button type="button" onClick={() => step(-1)} aria-label={t("tour.gallery.previous")} className="absolute left-3 top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink shadow-card">
+              <button type="button" onClick={() => step(-1)} aria-label={t("tour.gallery.previous")} className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink hover:bg-leaf">
                 <CaretLeft size={20} aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => step(1)} aria-label={t("tour.gallery.next")} className="absolute right-3 top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink shadow-card">
+              <button type="button" onClick={() => step(1)} aria-label={t("tour.gallery.next")} className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-button bg-paper text-ink hover:bg-leaf">
                 <CaretRight size={20} aria-hidden="true" />
               </button>
             </>
@@ -80,15 +77,15 @@ export default function TourGallery({
         </div>
         {otherImages.slice(0, 3).map(({ image, index }, tileIndex) => {
           const placement = tileIndex === 0
-            ? "md:col-start-2 md:col-span-2 md:row-start-1"
+            ? `md:col-start-2 md:col-span-2 md:row-start-1 ${count === 2 ? "md:row-span-2" : ""}`
             : tileIndex === 1
-              ? "md:col-start-2 md:row-start-2"
+              ? `md:col-start-2 md:row-start-2 ${count === 3 ? "md:col-span-2" : ""}`
               : "md:col-start-3 md:row-start-2"
-          return openButton(image, index, `aspect-[112/80] rounded-photo md:aspect-auto md:rounded-panel ${placement}`)
+          return openButton(image, index, `aspect-[4/3] rounded-photo md:aspect-auto ${placement}`)
         })}
       </div>
       {destinations.length > 0 && (
-        <p className="m-0 mt-3 text-[11px] font-medium leading-[17px] text-subtle md:hidden">
+        <p className="t-small mt-3 md:hidden">
           {destinations.join(" · ")}
         </p>
       )}

@@ -35,8 +35,8 @@ export default function SectionTabs({
     }
   }, [tabs, mobileTabs])
 
-  const renderTabs = (items: SectionTab[], mobile = false) => (
-    <ul className={`scrollbar-hide m-0 flex w-max list-none items-center gap-1 overflow-x-auto rounded-button bg-paper p-2 shadow-card xl:p-1.5 ${mobile ? "max-w-full" : ""}`}>
+  const renderTabs = (items: SectionTab[]) => (
+    <ul className={"scrollbar-hide m-0 flex list-none gap-6 overflow-x-auto p-0 lg:gap-8"}>
       {items.map((tab) => (
         <li key={tab.id} className="shrink-0">
           <a
@@ -47,9 +47,9 @@ export default function SectionTabs({
               setCurrent(tab.id)
             }}
             aria-current={current === tab.id ? "true" : undefined}
-            className={`flex min-h-12 items-center justify-center rounded-button px-4 text-[13px] font-semibold leading-5 xl:min-h-11 md:px-5 md:text-[15px] ${
-              current === tab.id ? "bg-forest text-paper" : "text-body hover:bg-leaf"
-            } ${mobile ? "min-w-[108px]" : ""}`}
+            className={`-mb-px flex min-h-13 items-center border-b-2 text-[15px] leading-[22px] ${
+              current === tab.id ? "border-forest font-semibold text-ink" : "border-transparent text-body hover:text-ink"
+            }`}
           >
             {tab.label}
           </a>
@@ -61,9 +61,9 @@ export default function SectionTabs({
   return (
     <nav
       aria-label={t("tour.detail.sectionTabsAria")}
-      className="sticky top-[72px] z-30 -mx-4 w-[calc(100%+32px)] bg-paper px-4 py-0 backdrop-blur-sm xl:top-[88px] xl:mx-0 xl:w-auto xl:bg-transparent xl:px-0"
+      className="sticky top-[72px] z-30 border-b border-line bg-paper max-md:-mx-5 max-md:px-5 xl:top-[88px]"
     >
-      <div className="xl:hidden">{renderTabs(mobileTabs, true)}</div>
+      <div className="xl:hidden">{renderTabs(mobileTabs)}</div>
       <div className="hidden xl:block">{renderTabs(tabs)}</div>
     </nav>
   )

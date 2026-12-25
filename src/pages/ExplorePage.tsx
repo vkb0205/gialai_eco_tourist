@@ -208,8 +208,7 @@ export default function ExplorePage({ query }: { query: string }) {
     : selectedGroupTitle
 
   return (
-    <div className="bg-air pb-24 lg:pb-16">
-      {/* 1. Page Header */}
+    <div className="pb-24">
       <ExploreHeader
         keyword={state.keyword}
         onKeywordChange={onKeywordChange}
@@ -217,16 +216,14 @@ export default function ExplorePage({ query }: { query: string }) {
         selectionTitle={selectionTitle}
       />
 
-      <div className="page-container pt-6 lg:pt-10">
-        <div className="mb-6">
-          <RegionStrip
-            selected={state.regions}
-            counts={result.regionCounts}
-            onToggle={onToggleRegion}
-            onSelectAll={onSelectAllRegions}
-          />
-        </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
+      <div className="page-container">
+        <RegionStrip
+          selected={state.regions}
+          counts={result.regionCounts}
+          onToggle={onToggleRegion}
+          onSelectAll={onSelectAllRegions}
+        />
+        <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-12">
           <FilterRail
             state={state}
             facetCounts={result.facetCounts}
@@ -243,18 +240,18 @@ export default function ExplorePage({ query }: { query: string }) {
               {t("explore.header.resultsHeading")}
             </h2>
 
-          {/* 3. Result count line and active filter chips */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-[18px]">
+          {/* Result count line and active filter chips */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
             <p
               aria-live="polite"
               aria-atomic="true"
-              className="m-0 text-[15px] font-normal leading-[22px] text-body"
+              className="m-0 text-[15px] leading-[22px] text-body"
             >
               {rich("explore.results.showingOf", {
-                shown: (<strong className="font-bold text-ink">
+                shown: (<strong className="font-semibold text-ink">
                 {ready && !loading ? visibleTours.length : 0}
               </strong>),
-                total: (<strong className="font-bold text-ink">
+                total: (<strong className="font-semibold text-ink">
                 {ready && !loading ? result.total : 0}
               </strong>),
               })}
@@ -266,12 +263,12 @@ export default function ExplorePage({ query }: { query: string }) {
               onClick={() => setDrawerOpen(true)}
               aria-expanded={drawerOpen}
               aria-haspopup="dialog"
-              className="inline-flex min-h-11 items-center gap-2 rounded-button border border-ink/20 bg-paper px-4 text-sm font-bold text-ink hover:bg-leaf lg:hidden"
+              className="chip lg:hidden"
             >
               <FunnelSimple size={16} aria-hidden="true" />
               {t("explore.filters.title")}
               {activeCount > 0 && (
-                <span className="flex size-6 items-center justify-center rounded-full bg-forest text-xs font-bold tabular-nums text-paper">
+                <span className="flex size-6 items-center justify-center rounded bg-forest text-[13px] font-semibold tabular-nums text-paper">
                   {activeCount}
                 </span>
               )}
@@ -279,7 +276,7 @@ export default function ExplorePage({ query }: { query: string }) {
           </div>
 
           {chips.length > 0 && (
-              <div className="mb-[18px] flex flex-wrap items-center gap-2">
+              <div className="mb-6 flex flex-wrap items-center gap-2">
                 <span className="sr-only">{t("explore.filters.applied")}</span>
                 {chips.map((chip) => (
                   <button
@@ -288,7 +285,7 @@ export default function ExplorePage({ query }: { query: string }) {
                     }-${chip.value}`}
                     type="button"
                     onClick={() => onRemoveChip(chip)}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-forest pl-3.5 pr-2.5 text-xs font-bold text-paper transition-colors hover:bg-forest-hover"
+                    className="chip chip-on"
                   >
                     <span>{chip.label}</span>
                     <X size={13} aria-hidden="true" />
@@ -299,19 +296,18 @@ export default function ExplorePage({ query }: { query: string }) {
                 <button
                   type="button"
                   onClick={onClearAll}
-                  className="ml-2 text-xs font-bold text-forest underline underline-offset-4 hover:text-forest-hover"
+                  className="text-link ml-2"
                 >
                   {t("explore.filters.clear")}
                 </button>
               </div>
             )}
 
-          {/* Card columns expand while keeping each tour card at least 300px wide. */}
           <div id="explore-results" ref={resultsRef}>
             {!ready || loading ? (
               <ul
                 aria-hidden="true"
-                className="explore-tour-grid list-none gap-x-6 gap-y-8 p-0"
+                className="m-0 grid list-none gap-x-6 gap-y-12 p-0 sm:grid-cols-2 xl:grid-cols-3"
               >
                 {Array.from({ length: SKELETON_COUNT }, (_, index) => (
                   <li key={index}>
@@ -322,7 +318,7 @@ export default function ExplorePage({ query }: { query: string }) {
             ) : loadError ? (
               <div
                 role="alert"
-                className="rounded-panel bg-blush px-6 py-12 text-center text-base text-ink"
+                className="rounded-panel bg-mist px-6 py-12 text-center text-base text-ink"
               >
                 {loadError}
               </div>
@@ -334,7 +330,7 @@ export default function ExplorePage({ query }: { query: string }) {
               />
             ) : (
               <>
-                <ul className="explore-tour-grid list-none gap-x-6 gap-y-8 p-0">
+                <ul className="m-0 grid list-none gap-x-6 gap-y-12 p-0 sm:grid-cols-2 xl:grid-cols-3">
                   {visibleTours.map((tour, index) => (
                     <li
                       key={tour.id}
@@ -342,7 +338,7 @@ export default function ExplorePage({ query }: { query: string }) {
                       tabIndex={-1}
                       className="focus:outline-none"
                     >
-                      <TourCard tour={tour} index={pageStart + index} />
+                      <TourCard tour={tour} />
                     </li>
                   ))}
                 </ul>
@@ -353,7 +349,7 @@ export default function ExplorePage({ query }: { query: string }) {
                     onPageChange={onPageChange}
                   />
                 )}
-                <div className="mt-16">
+                <div className="mt-16 lg:mt-20">
                   <CustomTourBanner />
                 </div>
               </>

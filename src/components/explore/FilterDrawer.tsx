@@ -106,7 +106,7 @@ export default function FilterDrawer({
   return (
     <div className="fixed inset-0 z-[60] lg:hidden">
       <div
-        className="absolute inset-0 bg-night/60 motion-safe:animate-[fade-in_180ms_ease-out]"
+        className="absolute inset-0 bg-ink/50 motion-safe:animate-[fade-in_180ms_ease-out]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -116,24 +116,23 @@ export default function FilterDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="filter-drawer-title"
-        className="absolute inset-x-0 bottom-0 flex max-h-[min(90dvh,48rem)] w-full flex-col rounded-t-card bg-paper shadow-search motion-safe:animate-[rise-in_220ms_ease-out]"
+        className="absolute inset-x-0 bottom-0 flex max-h-[min(90dvh,48rem)] w-full flex-col rounded-t-panel bg-paper shadow-overlay motion-safe:animate-[rise-in_220ms_ease-out]"
       >
-        <div className="flex items-center justify-between gap-4 bg-hero px-6 py-4">
+        <div className="flex items-center justify-between gap-4 border-b border-line py-3 pl-5 pr-3">
           <div>
             <h2
               id="filter-drawer-title"
-              className="m-0 text-xl font-bold text-ink"
+              className="t-h3"
             >
               {t("explore.filters.drawerTitle")}
             </h2>
-            <p className="m-0 mt-1 text-[15px] text-body">{t("explore.filters.drawerChoose")}</p>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label={t("explore.filters.drawerClose")}
-            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-colors hover:bg-leaf"
+            className="flex size-11 shrink-0 items-center justify-center rounded-button text-ink transition-colors hover:bg-leaf"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -153,11 +152,11 @@ export default function FilterDrawer({
           />
         </div>
 
-        <div className="border-t border-line bg-hero px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
+        <div className="border-t border-line px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-12 w-full rounded-button bg-forest px-5 text-[15px] font-bold text-paper transition-colors hover:bg-forest-hover"
+            className="btn-primary w-full"
           >
             {t("explore.filters.drawerShow", { count: resultCount })}
           </button>

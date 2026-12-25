@@ -1,7 +1,6 @@
 import type { TourItineraryDay, TourItineraryItem } from "@/data/toursRepository"
 import { useT } from "@/i18n"
 
-const TONES = ["bg-sunlight", "bg-sky", "bg-blush", "bg-leaf"]
 const DAY_PART_KEYS: Record<string, "tour.itinerary.morning" | "tour.itinerary.noon" | "tour.itinerary.afternoon" | "tour.itinerary.evening"> = {
   Sáng: "tour.itinerary.morning",
   Trưa: "tour.itinerary.noon",
@@ -25,77 +24,79 @@ function rowLabel(item: TourItineraryItem, t: ReturnType<typeof useT>): string {
   return ""
 }
 
-function Day({ day, index }: { day: TourItineraryDay; index: number }) {
+/**
+ * Imported itineraries often repeat the start of the description as the title
+ * ("Đoàn dùng bữa tối…"). Show the title only when it says something new.
+ */
+function isRepeatedTitle(item: TourItineraryItem): boolean {
+  const title = item.title.replace(/(…|\.\.\.)\s*$/, "").trim()
+  return title !== "" && item.description.trim().startsWith(title)
+}
+
+function Day({ day }: { day: TourItineraryDay }) {
   const t = useT()
   const rows = day.items.filter((item) => item.title || item.description)
 
   return (
-    <li className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-[56px_minmax(0,1fr)] md:gap-6">
-      <div className={`hidden size-14 flex-col items-center justify-center rounded-button text-xs font-bold leading-4 text-ink md:flex ${TONES[index % TONES.length]}`}>
-        {t("tour.itinerary.day", { day: "" }).trim()}
-        <span className="text-base">{day.dayNumber}</span>
-      </div>
-      <article className="min-h-[416px] min-w-0 rounded-card bg-paper p-4 shadow-card md:min-h-[248px] md:p-6">
-        <header className="flex min-h-10 items-center gap-4 md:min-h-0">
-          <span className={`flex size-10 shrink-0 items-center justify-center rounded-button text-lg font-bold text-ink md:hidden ${TONES[index % TONES.length]}`}>
-            {day.dayNumber}
-          </span>
-          <div className="min-w-0">
-            <p className="m-0 text-xs font-bold uppercase leading-[18px] tracking-[0.4px] text-forest md:hidden">
-              {t("tour.itinerary.day", { day: day.dayNumber })}
-            </p>
-            <h3 className="m-0 font-display text-[18px] font-bold leading-[26px] text-ink md:text-[22px] md:leading-[33px]">
-              {day.title}
-            </h3>
-          </div>
-        </header>
+    <li className="grid gap-x-8 gap-y-1 py-8 first:pt-0 last:pb-0 md:grid-cols-[72px_minmax(0,1fr)] md:py-10">
+      <p className="m-0 text-[15px] font-semibold leading-7 text-forest">
+        {t("tour.itinerary.day", { day: day.dayNumber })}
+      </p>
+      <div className="min-w-0">
+        <h3 className="t-h3">{day.title}</h3>
 
         {rows.length > 0 ? (
-          <dl className="m-0 mt-6 grid gap-5 md:mt-4 md:gap-[18px]">
+          <dl className="m-0 mt-5 grid gap-4">
             {rows.map((item) => {
               const label = rowLabel(item, t)
               const isSummary = item.title === day.title && !item.description
               if (isSummary) return null
               return (
-                <div key={`${item.order}-${item.title}`} className="grid grid-cols-[56px_minmax(0,1fr)] gap-3 md:grid-cols-[68px_minmax(0,1fr)] md:gap-4">
-                  <dt className="text-[13px] font-bold leading-[20px] text-forest md:text-sm md:leading-[21px]">
-                    {label}
-                  </dt>
-                  <dd className="m-0 whitespace-pre-line text-sm leading-[22px] text-body md:text-[15px]">
-                    {item.title && item.title !== label && (
+                <div key={`${item.order}-${item.title}`} className="grid grid-cols-[56px_minmax(0,1fr)] gap-4">
+                  <dt className="text-[14px] font-medium leading-[26px] text-subtle">{label}</dt>
+                  <dd className="t-body m-0 whitespace-pre-line">
+                    {item.title && item.title !== label && !isRepeatedTitle(item) && (
                       <strong className="font-semibold text-ink">{item.title}{item.description ? " " : ""}</strong>
                     )}
                     {item.description}
-                    {item.destination && (
-                      <span className="mt-1 block text-xs text-subtle">{item.destination}</span>
-                    )}
+                    {item.destination && <span className="t-small mt-1 block">{item.destination}</span>}
                   </dd>
                 </div>
               )
             })}
           </dl>
         ) : day.body ? (
-          <p className="m-0 mt-5 whitespace-pre-line text-sm leading-[22px] text-body md:text-[15px]">
-            {day.body}
-          </p>
+          <p className="t-body mt-5 whitespace-pre-line">{day.body}</p>
         ) : null}
 
         {(day.meals.length > 0 || day.overnightLocation) && (
-          <p className="m-0 mt-5 border-t border-line pt-3 text-[13px] leading-5 text-subtle">
-            {day.meals.length > 0 && <><strong className="text-ink">{t("tour.itinerary.meals")}</strong> {day.meals.join(" · ")}</>}
-            {day.meals.length > 0 && day.overnightLocation && "  ·  "}
-            {day.overnightLocation && <><strong className="text-ink">{t("tour.itinerary.overnight")}</strong> {day.overnightLocation}{day.accommodationNotes ? ` — ${day.accommodationNotes}` : ""}</>}
-          </p>
+          <dl className="m-0 mt-6 grid gap-1 text-[15px] leading-6 text-body">
+            {day.meals.length > 0 && (
+              <div>
+                <dt className="inline font-medium text-ink">{t("tour.itinerary.meals")}</dt>{" "}
+                <dd className="m-0 inline">{day.meals.join(" · ")}</dd>
+              </div>
+            )}
+            {day.overnightLocation && (
+              <div>
+                <dt className="inline font-medium text-ink">{t("tour.itinerary.overnight")}</dt>{" "}
+                <dd className="m-0 inline">
+                  {day.overnightLocation}
+                  {day.accommodationNotes ? `. ${day.accommodationNotes}` : ""}
+                </dd>
+              </div>
+            )}
+          </dl>
         )}
-      </article>
+      </div>
     </li>
   )
 }
 
 export default function Itinerary({ days }: { days: TourItineraryDay[] }) {
   return (
-    <ol className="m-0 grid list-none gap-5 p-0 md:gap-8">
-      {days.map((day, index) => <Day key={day.dayNumber} day={day} index={index} />)}
+    <ol className="m-0 list-none divide-y divide-line p-0">
+      {days.map((day) => <Day key={day.dayNumber} day={day} />)}
     </ol>
   )
 }

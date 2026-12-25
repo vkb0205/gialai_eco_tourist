@@ -57,17 +57,13 @@ export default function Pagination({
   const items = buildPageItems(currentPage, pageCount)
 
   const pageButton = (active: boolean) =>
-    `inline-flex h-12 min-w-12 items-center justify-center rounded-button border px-3 text-[15px] font-bold tabular-nums transition-colors ${
-      active
-        ? "border-forest bg-forest text-paper"
-        : "border-ink/20 bg-paper text-ink hover:bg-leaf"
-    }`
+    `chip min-w-11 justify-center !px-3 tabular-nums ${active ? "chip-on" : ""}`
 
   const arrowButton =
-    "inline-flex size-12 items-center justify-center rounded-button border border-ink/20 bg-paper text-ink transition-colors hover:bg-leaf disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-subtle"
+    "chip w-11 justify-center !px-0"
 
   return (
-    <div className="mt-10 flex justify-center">
+    <div className="mt-14 flex justify-center">
       <nav aria-label={t("common.pagination")} className="flex items-center gap-2">
         <button
           type="button"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import { ArrowRight } from "@phosphor-icons/react"
 import { loadPublishedTours } from "@/data/toursRepository"
+import TourCardSkeleton from "@/components/explore/TourCardSkeleton"
 import TourCard from "@/pages/TourCardStorage"
 import type { Tour } from "@/data/tours"
 import { navigateTo } from "@/lib/useHashRoute"
@@ -66,69 +66,54 @@ export default function FeaturedTours() {
     }
   }, [lang])
 
-  return (
-    <section
-      id="experiences"
-      aria-labelledby="featured-title"
-      className="page-container py-16 lg:py-24"
+  const viewAll = (className: string) => (
+    <a
+      href="#/explore"
+      onClick={(event) => {
+        event.preventDefault()
+        navigateTo("/explore")
+      }}
+      className={className}
     >
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <p className="t-eyebrow !text-clay">{t("home.featured.eyebrow")}</p>
-          <h2 id="featured-title" className="t-h2 text-ink">
-            {t("home.featured.heading")}
-          </h2>
-        </div>
-        <a
-          href="#/explore"
-          onClick={(event) => {
-            event.preventDefault()
-            navigateTo("/explore")
-          }}
-          className="t-btn hidden min-h-11 items-center gap-2 font-bold text-forest hover:text-forest-hover md:flex"
-        >
-          {total > 0 ? t("home.featured.viewAll", { count: total }) : t("home.featured.viewAllEmpty")}
-        </a>
+      {total > 0 ? t("home.featured.viewAll", { count: total }) : t("home.featured.viewAllEmpty")}
+    </a>
+  )
+
+  return (
+    <section id="experiences" aria-labelledby="featured-title" className="section page-container">
+      <div className="flex items-end justify-between gap-6">
+        <h2 id="featured-title" className="t-h2">
+          {t("home.featured.heading")}
+        </h2>
+        {viewAll("text-link hidden shrink-0 md:inline-flex")}
       </div>
 
       {state === "loading" && (
-        <p role="status" className="py-16 text-center text-body">
-          {t("home.featured.loading")}
-        </p>
+        <div role="status" className="mt-7 lg:mt-10">
+          <span className="sr-only">{t("home.featured.loading")}</span>
+          <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }, (_, index) => (
+              <TourCardSkeleton key={index} />
+            ))}
+          </div>
+        </div>
       )}
       {state === "error" && (
-        <p role="alert" className="py-16 text-center text-body">
+        <p role="alert" className="t-body mt-7 lg:mt-10">
           {t("home.featured.error")}
         </p>
       )}
       {state === "ready" && (
         <>
-          <div className="mt-10 grid gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
-            {tours.map((tour, index) => {
-              // Mobile 390 displays Măng Đen (0), K50 (3), Cà phê (5)
-              const isMobileShown = index === 0 || index === 3 || index === 5
-              return (
-                <TourCard
-                  key={tour.id}
-                  tour={tour}
-                  index={index}
-                  className={`home-tour-card ${!isMobileShown ? "max-md:hidden" : ""}`}
-                />
-              )
-            })}
-          </div>
-          <div className="mt-6 md:hidden">
-            <a
-              href="#/explore"
-              onClick={(event) => {
-                event.preventDefault()
-                navigateTo("/explore")
-              }}
-              className="btn-outline flex w-full items-center justify-center rounded-full text-center"
-            >
-              {t("home.featured.viewSix")}
-            </a>
-          </div>
+          {/* Phones swipe through the row; the cut-off card shows there is more. */}
+          <ul className="scrollbar-hide -mx-5 mt-7 flex list-none snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 py-1 md:mx-0 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-12 md:overflow-visible md:p-0 lg:mt-10 lg:grid-cols-3">
+            {tours.map((tour) => (
+              <li key={tour.id} className="w-[78%] shrink-0 snap-start md:w-auto">
+                <TourCard tour={tour} />
+              </li>
+            ))}
+          </ul>
+          {viewAll("btn-outline mt-8 flex md:hidden")}
         </>
       )}
     </section>
