@@ -253,6 +253,6 @@
     if (m.demo === "note") { const n = notes.find((x) => x.id === m.id); if (n) write(n) }
   })
   list(); status(); fit()
-  frame.src = "site.html?r=" + R.round + "-" + (R.siteSha256 || "").slice(0, 8)
+  frame.src = "site.html?r=" + R.round + "-" + (R.siteSha256 || "").slice(0, 8) + "&lang=vi"
   sync()
 })()
