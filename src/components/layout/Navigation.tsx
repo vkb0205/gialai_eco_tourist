@@ -266,7 +266,7 @@ export default function Navigation() {
         <a href="#/" aria-label={t("brand.name")} onClick={goHome} className="row-span-2 self-center rounded-button sm:row-span-1 xl:row-span-2">
           <img src={logo} alt="" width={396} height={336} className="aspect-[396/300] h-[64px] w-auto object-cover sm:h-[66px] xl:h-[84px]" />
         </a>
-        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`self-end whitespace-nowrap font-semibold max-[349px]:whitespace-normal sm:self-center xl:translate-y-0.5 ${lang === "vi" ? "text-[clamp(10px,calc((100vw-126px)/22),14px)] leading-[14px] sm:text-[15px] sm:leading-5 xl:text-[17px]" : "text-[14px] leading-[18px] sm:text-base sm:leading-5 xl:text-[17px]"}`}>
+        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`self-end whitespace-nowrap font-semibold max-[353px]:whitespace-normal sm:self-center xl:translate-y-0.5 ${lang === "vi" ? "text-[clamp(10px,calc((100vw-126px)/22.8),14px)] leading-[14px] tracking-[-0.02em] sm:tracking-normal sm:text-[15px] sm:leading-5 xl:text-[17px]" : "text-[14px] leading-[18px] sm:text-base sm:leading-5 xl:text-[17px]"}`}>
           {t("brand.name")}
         </a>
 
