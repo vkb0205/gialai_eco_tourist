@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { CaretDown, List, Phone, X } from "@phosphor-icons/react"
 import logo from "@/imports/logo.png"
 import { navigateTo, useHashRoute } from "@/lib/useHashRoute"
@@ -11,7 +11,7 @@ import type { MessageKey } from "@/i18n"
 
 /** Top-level item in the computer menu. Home is the logo there. */
 const navItem =
-  "flex min-h-11 items-center whitespace-nowrap text-[13px] font-medium leading-5 text-ink hover:text-forest aria-[current=page]:text-forest min-[1440px]:text-[14px]"
+  "flex min-h-10 items-center whitespace-nowrap text-[15px] font-medium leading-5 text-ink hover:text-forest aria-[current=page]:text-forest"
 /** Row in the phone menu. */
 const menuRow = "flex min-h-13 items-center border-b border-line text-base font-medium text-ink hover:text-forest"
 
@@ -208,7 +208,7 @@ export default function Navigation() {
             aria-expanded={expanded}
             aria-controls={`${id}-desktop-panel`}
             onClick={() => setOpenDropdown(expanded ? null : id)}
-            className="flex h-11 w-5 shrink-0 items-center justify-center rounded-button text-subtle hover:text-forest"
+            className="flex h-10 w-5 shrink-0 items-center justify-center rounded-button text-subtle hover:text-forest"
           >
             <CaretDown size={12} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
           </button>
@@ -253,17 +253,24 @@ export default function Navigation() {
     )
   }
 
+  const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    closeNavigation()
+    navigateTo("/", "", { scrollTo: "home" })
+  }
+
   return (
     <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
-      <div className="mx-auto flex h-[72px] w-[min(calc(100%-32px),1360px)] items-center justify-between gap-2 md:w-[min(calc(100%-64px),1360px)] xl:h-[88px] xl:gap-6">
-        <a href="#/" onClick={(event) => { event.preventDefault(); closeNavigation(); navigateTo("/", "", { scrollTo: "home" }) }} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 xl:gap-3">
-          <img src={logo} alt="" width={396} height={336} className="aspect-[396/300] h-[64px] w-auto shrink-0 object-cover sm:h-[66px] xl:h-[84px]" />
-          <span className={`min-w-0 max-w-[11.5rem] text-balance font-semibold sm:max-w-none xl:max-w-[11.5rem] ${lang === "vi" ? "text-[12px] leading-4 sm:text-[15px] sm:leading-5 xl:text-[13px] xl:leading-[18px]" : "text-[14px] leading-[18px] sm:text-base sm:leading-5 xl:text-[14px] xl:leading-[18px]"}`}>
-            {t("brand.name")}
-          </span>
+      {/* The company name keeps one line: above the buttons on phones, above the menu on computers. */}
+      <div className="mx-auto grid h-[72px] w-[min(calc(100%-32px),1360px)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_42px] gap-x-2 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-rows-[72px] sm:gap-x-3 md:w-[min(calc(100%-64px),1360px)] xl:h-[88px] xl:grid-rows-[46px_42px] xl:gap-x-5">
+        <a href="#/" aria-label={t("brand.name")} onClick={goHome} className="row-span-2 self-center rounded-button sm:row-span-1 xl:row-span-2">
+          <img src={logo} alt="" width={396} height={336} className="aspect-[396/300] h-[64px] w-auto object-cover sm:h-[66px] xl:h-[84px]" />
+        </a>
+        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`self-end whitespace-nowrap font-semibold max-[349px]:whitespace-normal sm:self-center xl:translate-y-0.5 ${lang === "vi" ? "text-[clamp(10px,calc((100vw-126px)/22),14px)] leading-[14px] sm:text-[15px] sm:leading-5 xl:text-[17px]" : "text-[14px] leading-[18px] sm:text-base sm:leading-5 xl:text-[17px]"}`}>
+          {t("brand.name")}
         </a>
 
-        <nav aria-label={t("nav.primaryAria")} className="hidden shrink-0 items-center gap-3.5 xl:flex min-[1440px]:gap-5">
+        <nav aria-label={t("nav.primaryAria")} className="col-span-2 col-start-2 row-start-2 hidden items-center gap-5 xl:flex min-[1440px]:gap-7">
           {desktopDropdown("domestic")}
           {desktopDropdown("international")}
           {link(navLinks[3], navItem)}
@@ -273,9 +280,9 @@ export default function Navigation() {
           {link(navLinks[7], navItem)}
         </nav>
 
-        <div className="flex shrink-0 items-center xl:gap-2">
+        <div className="col-start-2 row-start-2 flex items-center justify-self-end sm:col-start-3 sm:row-start-1 xl:gap-2">
           <LanguageSwitch />
-          <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} title={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="hidden size-11 items-center justify-center rounded-button bg-forest text-paper hover:bg-forest-hover 2xl:flex"><Phone size={18} aria-hidden="true" /></a>
+          <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} title={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="hidden size-10 items-center justify-center rounded-button bg-forest text-paper hover:bg-forest-hover xl:flex"><Phone size={18} aria-hidden="true" /></a>
           <button ref={toggle} type="button" aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-button hover:bg-leaf xl:hidden">{open ? <X size={24} /> : <List size={24} />}</button>
         </div>
       </div>
