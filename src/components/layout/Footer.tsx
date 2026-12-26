@@ -3,7 +3,7 @@ import { followNavLink, hrefFor } from "./Navigation"
 import type { NavLink } from "./Navigation"
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
-import { contacts, zaloUrl } from "@/data/contacts"
+import { contacts, primaryContact, zaloUrl } from "@/data/contacts"
 import { useT } from "@/i18n"
 
 const explore: NavLink[] = [
@@ -77,7 +77,7 @@ export default function Footer() {
                 {contact.name}: {contact.phone}
               </a>
             ))}
-            <a href={zaloUrl} className={item}>Zalo: Gia Lai Eco Tourist</a>
+            <a href={zaloUrl} className={item}>Zalo: {primaryContact.name}</a>
             <address className="mt-1.5 text-[15px] not-italic leading-6 text-body">{t("footer.address")}</address>
           </div>
         </div>
