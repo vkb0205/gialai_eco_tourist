@@ -26,6 +26,7 @@ p{margin:0}
 main{flex:1;min-height:0;display:flex}
 #stage{flex:1;background:var(--stage);overflow:auto hidden;position:relative}
 #stage iframe{display:block;border:0;background:#fff;transform-origin:0 0;margin:0 auto}
+#load{position:absolute;inset:40% 0 auto;text-align:center;color:var(--body)}
 body.pick #stage{box-shadow:inset 0 0 0 4px var(--green)}
 #side{position:fixed;inset:auto 0 0;z-index:6;max-height:80dvh;overflow:auto;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -6px 30px #0004;padding:14px 12px 20px}
 #side .head{display:flex;align-items:start;justify-content:space-between;gap:8px;padding-left:4px}
@@ -75,7 +76,7 @@ dialog{margin:auto;width:520px;border-radius:14px}#write{margin:auto 24px 84px a
 <div id="news" role="status" hidden><span></span><button hidden></button></div>
 <p id="tip" role="status" hidden></p>
 <main>
-<div id="stage"><iframe title="Website mới, bản xem thử"></iframe></div>
+<div id="stage"><p id="load" role="status">Đang tải bản xem thử…</p><iframe title="Website mới, bản xem thử" style="visibility:hidden"></iframe></div>
 <aside id="side" aria-label="Những chỗ đã đổi"><div class="head"><h2>Những chỗ đã đổi</h2><button class="x" id="shut" aria-label="Đóng danh sách">×</button></div>
 <p>Chạm vào một mục để xem trên trang.</p><div id="items"></div>
 <label class="sw"><input type="checkbox" id="marks" checked>Hiện số trên trang</label></aside>
@@ -95,5 +96,5 @@ dialog{margin:auto;width:520px;border-radius:14px}#write{margin:auto 24px 84px a
 
 <dialog id="sure" aria-labelledby="uh"><h2 id="uh">Duyệt bản này?</h2><p>Duyệt nghĩa là mọi chỗ trong bản này đều ổn và có thể đưa lên website thật.</p><p id="uerr" role="alert" hidden style="color:var(--red);margin-top:12px"></p>
 <div class="acts"><button class="btn go" id="ugo">Duyệt hết</button><button class="btn" id="uno">Xem lại</button></div></dialog>
-<script src="app.js?v=a01edb95"></script>
+<script src="app.js?v=4ca887f7"></script>
 </body></html>

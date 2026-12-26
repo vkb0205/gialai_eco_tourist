@@ -252,6 +252,7 @@
     if (m.demo === "spot" && can) write(blank({ spot: m.spot, page: m.spot.page, place: spotName(m.spot) }))
     if (m.demo === "note") { const n = notes.find((x) => x.id === m.id); if (n) write(n) }
   })
+  frame.onload = () => { frame.style.visibility = ""; $("load").hidden = true }
   list(); status(); fit()
   frame.src = "site.html?r=" + R.round + "-" + (R.siteSha256 || "").slice(0, 8) + "&lang=vi"
   sync()
