@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* The client demo holds a built copy of the site; reading it would add its styles here. */
+@source not '../xem-thu';
 
 @theme {
   --font-sans: 'Be Vietnam Pro', Arial, sans-serif;
