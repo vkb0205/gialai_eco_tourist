@@ -1,3 +1,4 @@
+import { zaloUrl } from "@/data/contacts"
 import { useT } from "@/i18n"
 export default function CustomTourBanner() {
   const t = useT()
@@ -19,7 +20,7 @@ export default function CustomTourBanner() {
       </div>
 
       <a
-        href="https://zalo.me/02693760898"
+        href={zaloUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex min-h-14 w-[240px] shrink-0 items-center justify-center rounded-[28px] bg-sunflower px-0 text-[15px] font-bold text-ink shadow-xs transition-colors hover:bg-forest hover:text-paper"

@@ -64,7 +64,6 @@ const vi = {
   "footer.story": "Câu chuyện",
   "footer.responsibleTravel": "Du lịch có trách nhiệm",
   "footer.license": "Giấy phép KDLHQT số",
-  "footer.zalo": "Zalo: Gia Lai Eco Tourist",
   "footer.address": "82 Hùng Vương – Phường Pleiku – Gia Lai",
   "home.hero.altBienHo": "Biển Hồ nhìn từ trên cao, mặt nước xanh thẫm ôm lấy dải đất phủ thông",
   "home.hero.location": "Biển Hồ, Pleiku",

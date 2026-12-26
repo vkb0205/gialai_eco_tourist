@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import ServiceForm, { FORM_ID } from "@/components/services/ServiceForm"
 import type { FormService } from "@/components/services/ServiceForm"
 import { loadPublishedTourDetails } from "@/data/toursRepository"
-import { contacts } from "@/data/contacts"
+import { contacts, zaloUrl } from "@/data/contacts"
 import { useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
@@ -238,7 +238,7 @@ export default function ServicesPage({ query = "" }: { query?: string }) {
               </p>
               <div className="mt-9 grid gap-3">
                 <a
-                  href="https://zalo.me/02693760898"
+                  href={zaloUrl}
                   className="btn-primary min-h-14 text-base"
                 >
                   {t("services.zalo")}

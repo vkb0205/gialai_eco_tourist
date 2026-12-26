@@ -6,6 +6,7 @@ import { mediaUrl } from "@/data/siteMedia"
 
 const heroImage = mediaUrl("home/hero.webp") ?? ""
 import { navigateTo } from "@/lib/useHashRoute"
+import { zaloUrl } from "@/data/contacts"
 import { useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
@@ -124,7 +125,7 @@ export default function HomeHero() {
               {t("home.hero.exploreCta")} <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a
-              href="https://zalo.me/02693760898"
+              href={zaloUrl}
               target="_blank"
               rel="noreferrer noopener"
               className="btn-outline bg-paper/80"

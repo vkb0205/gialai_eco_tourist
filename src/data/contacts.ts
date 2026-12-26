@@ -8,3 +8,6 @@ export const contacts: [Contact, ...Contact[]] = [
 
 /** Used where there is only room for a single call button. */
 export const primaryContact = contacts[0]
+
+/** Every Zalo button opens a chat with the primary contact. */
+export const zaloUrl = "https://zalo.me/0976144977"

@@ -1,6 +1,6 @@
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
-import { contacts } from "@/data/contacts"
+import { contacts, zaloUrl } from "@/data/contacts"
 import { useT } from "@/i18n"
 
 export default function ContactBand() {
@@ -23,7 +23,7 @@ export default function ContactBand() {
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
-            href="https://zalo.me/02693760898"
+            href={zaloUrl}
             target="_blank"
             rel="noreferrer noopener"
             className="btn-primary min-h-14 min-w-[220px] justify-center"

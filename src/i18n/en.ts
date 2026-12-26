@@ -64,7 +64,6 @@ const en = {
   "footer.story": "Our story",
   "footer.responsibleTravel": "Responsible travel",
   "footer.license": "International tour operator license no.",
-  "footer.zalo": "Zalo: Gia Lai Eco Tourist",
   "footer.address": "82 Hùng Vương Street, Pleiku Ward, Gia Lai",
   "home.hero.altBienHo": "Aerial view of Biển Hồ, its deep green water curving around a pine-covered peninsula",
   "home.hero.location": "Biển Hồ, Pleiku",

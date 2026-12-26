@@ -1,7 +1,7 @@
 ﻿import { ChatCircleDots, EnvelopeSimple, Phone } from "@phosphor-icons/react"
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
-import { contacts, primaryContact } from "@/data/contacts"
+import { contacts, primaryContact, zaloUrl } from "@/data/contacts"
 import { useT } from "@/i18n"
 
 export default function ContactDock({
@@ -23,7 +23,7 @@ export default function ContactDock({
     >
       <div className="mx-auto flex max-w-sm items-center gap-2">
         <a
-          href="https://zalo.me/02693760898"
+          href={zaloUrl}
           target="_blank"
           rel="noreferrer noopener"
           className={`flex flex-1 items-center justify-center gap-1.5 font-bold transition-colors ${variant === "tour" ? "h-12 rounded-button text-[14px]" : "h-14 rounded-card text-[15px]"} ${variant === "tour" ? "bg-forest text-paper hover:bg-forest-hover" : "bg-leaf text-forest hover:bg-forest/10"}`}
