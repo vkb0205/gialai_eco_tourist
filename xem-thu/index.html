@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Bản xem thử website GiaLai Eco Tourist</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16211b;--body:#47524b;--line:#dfe5e0;--stage:#e9ece9;--red:#c4161c;--green:#17603c;--soft:#eef4f0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1{font-size:16px;font-weight:600;line-height:1.25;margin:0 auto 0 0}h1 small{display:block;font-size:13px;font-weight:400;color:var(--body)}
+h2{font-size:20px;line-height:1.3;margin:0}
+p{margin:0}
+#top{display:flex;align-items:center;gap:12px;padding:6px 12px;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px}
+.seg button{min-height:42px;padding:0 12px;border-radius:7px;font-size:14px;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:500}
+.btn{min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--line);font-weight:500;white-space:nowrap}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+#news{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;line-height:1.45;background:var(--soft);border-bottom:1px solid var(--line)}
+#news span{flex:1}#news button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--green);color:#fff;font-weight:600;white-space:nowrap}
+#tip{padding:7px 12px;font-size:14px;line-height:1.4;background:#fff6d6;border-bottom:1px solid var(--line)}
+main{flex:1;min-height:0;display:flex}
+#stage{flex:1;background:var(--stage);overflow:auto hidden;position:relative}
+#stage iframe{display:block;border:0;background:#fff;transform-origin:0 0;margin:0 auto}
+body.pick #stage{box-shadow:inset 0 0 0 4px var(--green)}
+#side{position:fixed;inset:auto 0 0;z-index:6;max-height:80dvh;overflow:auto;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -6px 30px #0004;padding:14px 12px 20px}
+#side .head{display:flex;align-items:start;justify-content:space-between;gap:8px;padding-left:4px}
+#side>p{margin:4px 4px 0;font-size:14px;color:var(--body)}
+#side h3{font-size:15px;font-weight:600;margin:20px 4px 2px}
+.x{width:44px;height:44px;font-size:24px;line-height:1;flex:none;border-radius:8px;margin:-8px -4px 0 0}
+ol{list-style:none;margin:0;padding:0}
+#side li>button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:10px 4px;border-top:1px solid var(--line)}
+#side li:first-child>button{border-top:0}
+#side b,#card b{font-weight:600;display:block}#side small,#card .note{font-size:14px;line-height:1.45;color:var(--body);display:block}
+.no{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;font-style:normal}.no.old{background:#5d6a62}
+.spots{display:flex;flex-wrap:wrap;gap:8px;padding:2px 4px 10px 44px}.spots button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;font-size:14px}
+#side [aria-current=true]{background:#fdf0f0}
+.wait{padding:10px 4px;border-top:1px solid var(--line)}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 4px 0;font-size:14px;cursor:pointer}
+.sw input{appearance:none;width:40px;height:24px;margin:0;border-radius:12px;background:#9aa59d;position:relative;cursor:pointer;flex:none}
+.sw input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw input:checked{background:var(--red)}.sw input:checked::after{left:19px}
+#card{position:relative;background:var(--bg);border-top:1px solid var(--line);padding:12px 8px 6px 14px}
+#card .row{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:12px}
+#card .nav{display:flex;align-items:center;gap:8px;margin-top:6px;padding-right:6px}
+#card .nav button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:500}#card .say{margin-right:auto;color:var(--green)}
+#bar{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+#bar .btn{padding:0 6px;font-size:15px}
+#pickbar{display:flex;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--green);color:#fff}
+#pickbar p{flex:1;font-weight:600;line-height:1.35}#pickbar button{min-height:44px;padding:0 12px;border:1px solid #ffffff80;border-radius:8px;font-size:14px;font-weight:500}
+dialog{border:0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));margin:auto 0 0;width:100%;max-width:none;max-height:86dvh;overflow:auto;border-radius:14px 14px 0 0;color:var(--ink);background:var(--bg);box-shadow:0 -6px 30px #0005}
+dialog::backdrop{background:#0b140f80}#write::backdrop{background:#0b140f26}
+dialog p{color:var(--body)}dialog h2+p{margin-top:4px}
+textarea{display:block;width:100%;min-height:112px;margin:12px 0;padding:12px;border:1px solid #8b978f;border-radius:10px;font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+textarea::placeholder{color:#66716a}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts .go{flex:1}
+.mine li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-top:1px solid var(--line)}
+.mine small{color:var(--body);font-size:14px;grid-column:1/-1}.mine .t{white-space:pre-wrap;overflow-wrap:anywhere}
+.mine button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;align-self:start}
+#err{color:var(--red);font-weight:500;margin-top:12px}
+.ok{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+@media(min-width:900px){
+#side{position:static;order:-1;width:340px;flex:none;max-height:none;border-radius:0;box-shadow:none;border-right:1px solid var(--line);padding:18px 14px 30px}#side .x,#see{display:none!important}
+#bar,#pickbar{padding:10px 18px;justify-content:end;display:flex}#bar .btn{padding:0 20px}#pickbar p{text-align:right}
+#card{display:none!important}#top{padding:6px 18px}
+dialog{margin:auto;width:520px;border-radius:14px}#write{margin:auto 24px 84px auto;width:420px;box-shadow:0 8px 40px #0006}}
+@media(max-width:899px){body:not(.list) #side{display:none}}
+</style></head><body>
+<header id="top"><h1>Bản xem thử website<small id="round"></small></h1>
+<div class="seg" role="group" aria-label="Cỡ màn hình"><button id="phone" aria-pressed="true">Điện thoại</button><button id="desk" aria-pressed="false">Máy tính</button></div></header>
+<div id="news" role="status" hidden><span></span><button hidden></button></div>
+<p id="tip" role="status" hidden></p>
+<main>
+<div id="stage"><iframe title="Website mới, bản xem thử"></iframe></div>
+<aside id="side" aria-label="Những chỗ đã đổi"><div class="head"><h2>Những chỗ đã đổi</h2><button class="x" id="shut" aria-label="Đóng danh sách">×</button></div>
+<p>Chạm vào một mục để xem trên trang.</p><div id="items"></div>
+<label class="sw"><input type="checkbox" id="marks" checked>Hiện số trên trang</label></aside>
+</main>
+<section id="card" aria-live="polite" hidden><div class="row"><i class="no" id="cn"></i><div><b id="ct"></b><span class="note" id="cx"></span></div><button class="x" id="cshut" aria-label="Đóng ghi chú">×</button></div>
+<div class="nav"><button class="say" id="csay">Góp ý chỗ này</button><button id="prev">Trước</button><button id="next">Tiếp</button></div></section>
+<nav id="bar" aria-label="Góp ý"><button class="btn" id="see" aria-expanded="false">Chỗ đã đổi</button><button class="btn go" id="start">Viết góp ý</button><button class="btn" id="review">Gửi</button></nav>
+<div id="pickbar" hidden><p role="status">Chạm vào chỗ muốn góp ý</p><button id="whole">Góp ý chung</button><button id="quit">Thôi</button></div>
+
+<dialog id="write" aria-labelledby="wh"><form method="dialog"><h2 id="wh"></h2><p id="wp"></p>
+<textarea id="wt" maxlength="2000" aria-labelledby="wh" placeholder="Muốn sửa sao cứ viết thoải mái"></textarea>
+<div class="acts"><button class="btn go" id="wsave" value="save">Lưu góp ý</button><button class="btn" id="wdel" type="button">Xóa</button><button class="btn" type="button" id="wno">Thôi</button></div></form></dialog>
+
+<dialog id="send" aria-labelledby="sh"><h2 id="sh"></h2><p id="sp"></p><ol class="mine" id="mine"></ol><p id="err" role="alert" hidden></p>
+<div class="acts"><button class="btn go" id="sgo">Gửi góp ý</button><button class="btn" id="smore">Viết thêm</button><button class="btn" id="sno">Đóng</button></div>
+<div class="ok" id="okbox"><p id="okp"></p><div class="acts"><button class="btn" id="okgo">Duyệt hết</button></div></div></dialog>
+
+<dialog id="sure" aria-labelledby="uh"><h2 id="uh">Duyệt bản này?</h2><p>Duyệt nghĩa là mọi chỗ trong bản này đều ổn và có thể đưa lên website thật.</p><p id="uerr" role="alert" hidden style="color:var(--red);margin-top:12px"></p>
+<div class="acts"><button class="btn go" id="ugo">Duyệt hết</button><button class="btn" id="uno">Xem lại</button></div></dialog>
+<script src="app.js"></script>
+</body></html>

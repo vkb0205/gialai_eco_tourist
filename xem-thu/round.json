@@ -1,0 +1,139 @@
+{
+  "round": 1,
+  "date": "26/12/2026",
+  "commit": "276e0cddb1bf24904616464aa4d3e24546262257",
+  "siteSha256": "32e8f94595696a5d6085a81a97affe45acec1164fd373c50f3cb231b43a74596",
+  "changes": [
+    {
+      "n": 1,
+      "r": 1,
+      "title": "Logo to hơn, có lại dòng chữ đỏ",
+      "page": "*",
+      "at": [
+        "header a[aria-label] img"
+      ],
+      "note": "Logo ở đầu trang và cuối trang đều đã phóng to, có dòng chữ đỏ bên dưới."
+    },
+    {
+      "n": 2,
+      "r": 1,
+      "title": "Tên công ty nằm trên một dòng",
+      "page": "*",
+      "at": [
+        "header a[aria-hidden]"
+      ],
+      "corner": "right",
+      "note": "Tên mới viết hoa, gọn trên một dòng ở đầu trang, cả máy tính lẫn điện thoại. Bấm EN để xem tên tiếng Anh."
+    },
+    {
+      "n": 3,
+      "r": 1,
+      "title": "Liên hệ mới: Hoàng Anh và Phương Nga",
+      "page": "*",
+      "at": [
+        "footer a[href=\"tel:0976144977\"]"
+      ],
+      "note": "Tên và số điện thoại của hai người nằm ở cuối mọi trang. Bấm vào số là gọi được."
+    },
+    {
+      "n": 4,
+      "r": 1,
+      "title": "Chữ trên menu to hơn",
+      "page": "*",
+      "at": [
+        "header nav",
+        "header button[aria-expanded]"
+      ],
+      "corner": "bottom",
+      "note": "Trên máy tính, menu có hàng riêng dưới tên công ty, bấm logo để về trang chủ. Trên điện thoại, menu nằm trong nút ba gạch."
+    },
+    {
+      "n": 5,
+      "r": 1,
+      "title": "Đã bỏ email",
+      "page": "*",
+      "at": [
+        "footer address"
+      ],
+      "note": "Phần liên hệ chỉ còn điện thoại, Zalo và địa chỉ."
+    },
+    {
+      "n": 6,
+      "r": 1,
+      "title": "Nút Zalo mở số của Hoàng Anh",
+      "page": "/",
+      "at": [
+        "#home a[href*=\"zalo.me\"]"
+      ],
+      "corner": "right",
+      "note": "Mọi nút Zalo trên website đều mở số 0976 144 977."
+    },
+    {
+      "n": 7,
+      "r": 1,
+      "title": "Phần liên hệ ở trang chủ chỉ còn hai nút",
+      "page": "/",
+      "at": [
+        "#contact .btn-primary"
+      ],
+      "note": "Chỉ còn Nhắn Zalo và Gửi yêu cầu tư vấn."
+    },
+    {
+      "n": 8,
+      "r": 1,
+      "title": "Giao diện mới, gọn và thoáng hơn",
+      "note": "Ảnh lớn hơn, ít màu hơn, nhiều khoảng trắng hơn. Màu xanh lấy từ logo. Xem ở từng trang:",
+      "spots": [
+        {
+          "name": "Trang chủ",
+          "page": "/",
+          "at": [
+            "#home h1"
+          ],
+          "note": "Ảnh lớn ngay đầu trang, ít màu hơn, nhiều khoảng trắng hơn. Màu xanh lấy từ logo."
+        },
+        {
+          "name": "Tìm tour",
+          "page": "/explore",
+          "at": [
+            "main h1"
+          ],
+          "note": "Ảnh, tên tour và giá hiện rõ ngay khi mở trang. Bộ lọc gọn hơn."
+        },
+        {
+          "name": "Chi tiết tour",
+          "page": "/tour",
+          "go": "#/tour?slug=pleiku-kon-tum-mang-den-3n2d-ghep-doan",
+          "at": [
+            "main aside"
+          ],
+          "note": "Giá, nút Zalo và số điện thoại nằm chung một khung. Trên máy tính, khung này luôn ở bên cạnh khi kéo xuống."
+        },
+        {
+          "name": "Dịch vụ",
+          "page": "/services",
+          "at": [
+            "#yeu-cau",
+            "main h1"
+          ],
+          "note": "Chọn dịch vụ rồi điền một form duy nhất. Các ô cần điền vẫn như cũ."
+        },
+        {
+          "name": "Thuê xe",
+          "page": "/car-rental",
+          "at": [
+            "main h1"
+          ],
+          "note": "Cùng kiểu với trang tìm tour cho dễ dùng. Giá xe và một số ảnh đang là mẫu."
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "/car-rental": "Giá xe ở trang này đang là giá mẫu.",
+    "/services": "Đây là bản xem thử, form chưa gửi đi đâu cả.",
+    "/tour": "Trong bản xem thử, chỉ tour “Pleiku – Kon Tum – Măng Đen (3 ngày 2 đêm)” có đủ lịch trình."
+  },
+  "waiting": [],
+  "handled": []
+}
