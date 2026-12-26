@@ -138,10 +138,16 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
     : tour.groupMax
       ? t("tour.detail.groupMax", { count: tour.groupMax })
       : null
+  // Some tours' departure text already opens with "Khởi hành", so the prefix would repeat.
+  const departure = !tour.departureText
+    ? null
+    : /^khởi hành/i.test(tour.departureText)
+      ? tour.departureText
+      : t("tour.detail.departure", { departure: tour.departureText })
   const meta = [
     tour.durationLabel,
     groupMeta,
-    tour.departureText ? t("tour.detail.departure", { departure: tour.departureText }) : null,
+    departure,
   ].filter(Boolean)
 
   return (
