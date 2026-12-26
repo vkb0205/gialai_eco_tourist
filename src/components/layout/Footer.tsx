@@ -31,7 +31,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr] lg:gap-8">
           <div>
             <a href="#/" className="flex items-center gap-4 text-base font-semibold leading-6 text-ink">
-              <img src={logo} alt="" width={396} height={336} className="aspect-[396/284] h-[88px] w-auto shrink-0 object-cover object-top" />
+              <img src={logo} alt="" width={396} height={336} className="h-[112px] w-auto shrink-0" />
               <span className="min-w-0 max-w-[14rem] text-balance">{t("brand.name")}</span>
             </a>
             <p className="m-0 mt-5 max-w-sm text-[15px] leading-6 text-body">{t("footer.description")}</p>
@@ -78,7 +78,6 @@ export default function Footer() {
               </a>
             ))}
             <a href={zaloUrl} className={item}>Zalo: Gia Lai Eco Tourist</a>
-            <a href="mailto:info@gialaiecotourist.com" className={`${item} break-all`}>info@gialaiecotourist.com</a>
             <address className="mt-1.5 text-[15px] not-italic leading-6 text-body">{t("footer.address")}</address>
           </div>
         </div>

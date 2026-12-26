@@ -257,7 +257,7 @@ export default function Navigation() {
     <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
       <div className="mx-auto flex h-[72px] w-[min(calc(100%-32px),1360px)] items-center justify-between gap-2 md:w-[min(calc(100%-64px),1360px)] xl:h-[88px] xl:gap-6">
         <a href="#/" onClick={(event) => { event.preventDefault(); closeNavigation(); navigateTo("/", "", { scrollTo: "home" }) }} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 xl:gap-3">
-          <img src={logo} alt="" width={396} height={336} className="aspect-[396/284] h-[56px] w-auto shrink-0 object-cover object-top sm:h-[62px] xl:h-[74px] min-[1440px]:h-[80px]" />
+          <img src={logo} alt="" width={396} height={336} className="aspect-[396/300] h-[64px] w-auto shrink-0 object-cover sm:h-[66px] xl:h-[84px]" />
           <span className={`min-w-0 max-w-[11.5rem] text-balance font-semibold sm:max-w-none xl:max-w-[11.5rem] ${lang === "vi" ? "text-[12px] leading-4 sm:text-[15px] sm:leading-5 xl:text-[13px] xl:leading-[18px]" : "text-[14px] leading-[18px] sm:text-base sm:leading-5 xl:text-[14px] xl:leading-[18px]"}`}>
             {t("brand.name")}
           </span>
