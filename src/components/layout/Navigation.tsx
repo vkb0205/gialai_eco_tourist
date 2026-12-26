@@ -198,7 +198,7 @@ export default function Navigation() {
         onMouseLeave={() => setOpenDropdown((current) => current === id ? null : current)}
       >
         <div className="flex items-center">
-          {link(item.link, "nav-link flex min-h-11 items-center px-1 text-[11px] leading-4 font-semibold whitespace-nowrap hover:text-forest 2xl:text-xs")}
+          {link(item.link, "nav-link flex min-h-11 items-center px-1 text-xs leading-4 font-semibold whitespace-nowrap hover:text-forest min-[1400px]:text-sm")}
           <button
             ref={(element) => { dropdownTriggers.current[id] = element }}
             type="button"
@@ -254,21 +254,21 @@ export default function Navigation() {
 
   return (
     <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
-      <div className="page-container flex h-[72px] items-center justify-between gap-2 xl:h-[88px] xl:gap-2 2xl:gap-4">
+      <div className="page-container flex h-[72px] items-center justify-between gap-2 xl:h-[88px] xl:w-[min(calc(100%-48px),1400px)]! 2xl:gap-4">
         <a href="#/" onClick={(event) => { event.preventDefault(); closeNavigation(); navigateTo("/", "", { scrollTo: "home" }) }} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 2xl:gap-3">
-          <img src={logo} alt="" width={396} height={336} className="aspect-[396/284] h-[56px] w-auto shrink-0 object-cover object-top sm:h-[62px] xl:h-[74px] 2xl:h-[80px]" />
-          <span className="min-w-0"><span className={`block font-bold text-balance ${lang === "vi" ? "text-[11px] leading-[15px] sm:text-[15px] sm:leading-5 xl:text-xs xl:leading-4 2xl:text-[13px] 2xl:leading-[18px]" : "text-[13px] leading-[17px] sm:text-base sm:leading-5 xl:text-sm xl:leading-[18px] 2xl:text-base 2xl:leading-5"}`}>{t("brand.name")}</span><span className="mt-1 hidden text-[10px] font-bold tracking-wider text-subtle 2xl:block">{t("nav.brandTagline")}</span></span>
+          <img src={logo} alt="" width={396} height={336} className="aspect-[396/300] h-[64px] w-auto shrink-0 object-cover sm:h-[66px] xl:h-[84px]" />
+          <span className="min-w-0"><span className={`block font-bold text-balance ${lang === "vi" ? "text-[11px] leading-[14px] sm:text-sm sm:leading-5 xl:text-xs xl:leading-4 min-[1400px]:text-[13px] min-[1400px]:leading-[18px]" : "text-xs leading-4 sm:text-base sm:leading-5 xl:text-sm xl:leading-[18px]"}`}>{t("brand.name")}</span><span className="mt-1 hidden text-[10px] font-bold tracking-wider text-subtle 2xl:block">{t("nav.brandTagline")}</span></span>
         </a>
 
         <nav aria-label={t("nav.primaryAria")} className="hidden shrink-0 items-center justify-center gap-0.5 xl:flex 2xl:gap-1">
-          {link(navLinks[0], "nav-link flex min-h-11 items-center px-1 text-[11px] font-semibold whitespace-nowrap hover:text-forest 2xl:text-xs")}
+          {link(navLinks[0], "nav-link flex min-h-11 items-center px-1 text-xs font-semibold whitespace-nowrap hover:text-forest min-[1400px]:text-sm")}
           {desktopDropdown("domestic")}
           {desktopDropdown("international")}
-          {link(navLinks[3], "nav-link flex min-h-11 items-center px-1 text-[11px] font-semibold whitespace-nowrap hover:text-forest 2xl:text-xs")}
-          {link(navLinks[4], "nav-link flex min-h-11 items-center px-1 text-[11px] font-semibold whitespace-nowrap hover:text-forest 2xl:text-xs")}
-          {link(navLinks[5], "nav-link flex min-h-11 items-center px-1 text-[11px] font-semibold whitespace-nowrap hover:text-forest 2xl:text-xs")}
+          {link(navLinks[3], "nav-link flex min-h-11 items-center px-1 text-xs font-semibold whitespace-nowrap hover:text-forest min-[1400px]:text-sm")}
+          {link(navLinks[4], "nav-link flex min-h-11 items-center px-1 text-xs font-semibold whitespace-nowrap hover:text-forest min-[1400px]:text-sm")}
+          {link(navLinks[5], "nav-link flex min-h-11 items-center px-1 text-xs font-semibold whitespace-nowrap hover:text-forest min-[1400px]:text-sm")}
           {desktopDropdown("services")}
-          {link(navLinks[7], "nav-link flex min-h-11 items-center px-1 text-[11px] font-semibold whitespace-nowrap hover:text-forest 2xl:text-xs")}
+          {link(navLinks[7], "nav-link flex min-h-11 items-center px-1 text-xs font-semibold whitespace-nowrap hover:text-forest min-[1400px]:text-sm")}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 2xl:gap-2">
