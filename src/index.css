@@ -82,10 +82,15 @@
   outline-offset: 2px;
 }
 
+/* Height of the fixed header: at the top of a page, and once scrolled. */
+:root { --bar: 108px; --bar-min: 72px; }
+@media (min-width: 640px) { :root { --bar: 96px; } }
+@media (min-width: 1280px) { :root { --bar: 176px; --bar-min: 120px; } }
+
 html {
   scroll-behavior: smooth;
   /* Anchor jumps land below the fixed header. */
-  scroll-padding-top: 96px;
+  scroll-padding-top: calc(var(--bar-min) + 24px);
   background: var(--background);
 }
 
@@ -196,7 +201,7 @@ details > summary::-webkit-details-marker {
   .page-container { width: min(calc(100% - 40px), 1200px); margin-inline: auto; }
   .section { padding-block: 72px; }
   /* Clears the fixed header. */
-  .page-top { padding-top: 96px; }
+  .page-top { padding-top: calc(var(--bar) + 24px); }
 
   .btn-primary, .btn-outline {
     display: inline-flex; min-height: 52px; align-items: center; justify-content: center;
@@ -261,7 +266,7 @@ details > summary::-webkit-details-marker {
   @media (min-width: 1024px) {
     .page-container { width: min(calc(100% - 80px), 1200px); }
     .section { padding-block: 120px; }
-    .page-top { padding-top: 120px; }
+    .page-top { padding-top: calc(var(--bar) + 32px); }
     .t-h1 { font-size: 52px; line-height: 62px; }
     .t-h2 { font-size: 36px; line-height: 46px; }
     .t-h3 { font-size: 20px; line-height: 28px; }

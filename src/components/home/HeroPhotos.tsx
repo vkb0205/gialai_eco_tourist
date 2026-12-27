@@ -81,7 +81,7 @@ export default function HeroPhotos() {
   return (
     <div role="group" aria-label={t("home.hero.photosAria")}>
       <div
-        className="relative aspect-[5/4] w-full touch-pan-y overflow-hidden bg-mist sm:aspect-[2/1] lg:aspect-auto lg:h-[clamp(360px,calc(100dvh-376px),620px)]"
+        className="relative aspect-[5/4] w-full touch-pan-y overflow-hidden bg-mist sm:aspect-[2/1] lg:aspect-auto lg:h-[clamp(340px,calc(100dvh-288px-var(--bar)),620px)]"
         onTouchStart={(event) => {
           touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
         }}

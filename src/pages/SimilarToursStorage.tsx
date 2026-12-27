@@ -32,7 +32,7 @@ export default function SimilarTours({ tour, region }: { tour: Tour; region: str
   if (similar.length === 0) return null
 
   return (
-    <section id="tour-tuong-tu" aria-labelledby="tour-tuong-tu-title" className="mt-[72px] scroll-mt-40 border-t border-line pt-12 lg:mt-[120px] lg:pt-16">
+    <section id="tour-tuong-tu" aria-labelledby="tour-tuong-tu-title" className="mt-[72px] scroll-mt-14 border-t border-line pt-12 lg:mt-[120px] lg:pt-16">
       <h2 id="tour-tuong-tu-title" className="t-h2">
         {t("tour.similar.sameRegion", { region })}
       </h2>

@@ -149,7 +149,7 @@ export default function ServicesPage({ query = "" }: { query?: string }) {
           </div>
         </section>
 
-        <aside aria-label={t("services.quickHelpAria")} className="grid gap-10 lg:sticky lg:top-[120px]">
+        <aside aria-label={t("services.quickHelpAria")} className="grid gap-10 lg:sticky lg:top-[calc(var(--bar-min)+32px)]">
           <section>
             <h2 className="t-h3">{t("services.urgentTitle")}</h2>
             <p className="t-body mt-2">{t("services.urgentDescription")}</p>

@@ -31,7 +31,7 @@ export default function FilterRail({
   return (
     <aside
       aria-label={t("explore.filters.drawerTitle")}
-      className="hidden self-start lg:sticky lg:top-[96px] lg:block lg:max-h-[calc(100dvh-120px)] lg:overflow-y-auto lg:pl-1 lg:pr-3 xl:top-[120px] xl:max-h-[calc(100dvh-144px)]"
+      className="hidden self-start lg:sticky lg:top-[96px] lg:block lg:max-h-[calc(100dvh-120px)] lg:overflow-y-auto lg:pl-1 lg:pr-3 xl:top-[calc(var(--bar-min)+32px)] xl:max-h-[calc(100dvh-var(--bar-min)-56px)]"
     >
       <ExploreFilters
         state={state}

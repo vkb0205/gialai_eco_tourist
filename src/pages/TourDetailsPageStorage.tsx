@@ -57,7 +57,7 @@ function ReadMore({ text }: { text: string }) {
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-36 xl:scroll-mt-40">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-14">
       <h2 id={`${id}-title`} className="t-h2">
         {title}
       </h2>
@@ -174,7 +174,7 @@ function TourDetailsContent({ tour }: { tour: TourDetails }) {
       <div className="mt-8 grid gap-12 lg:mt-12 xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-20">
         {/* Phones read the price and contact panel straight after the photos. */}
         <aside aria-label={t("tour.detail.infoAndSupportAria")} className="xl:order-2">
-          <div className="xl:sticky xl:top-[120px]">
+          <div className="xl:sticky xl:top-[calc(var(--bar-min)+32px)]">
             <SummaryCard tour={tour} />
           </div>
         </aside>

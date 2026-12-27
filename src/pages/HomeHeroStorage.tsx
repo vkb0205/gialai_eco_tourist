@@ -84,7 +84,7 @@ export default function HomeHero() {
   }
 
   return (
-    <section id="home" className="pt-[72px] xl:pt-[88px]">
+    <section id="home" className="pt-[var(--bar)]">
       <HeroPhotos />
 
       <div className="page-container pt-4 lg:pt-6">

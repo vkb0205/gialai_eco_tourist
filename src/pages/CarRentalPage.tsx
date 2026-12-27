@@ -197,7 +197,7 @@ export default function CarRentalPage({ query }: { query: string }) {
         <RegionFilter selected={state.regions} counts={result.regionCounts} onToggle={onToggleRegion} />
 
         <div className="mt-6 grid gap-8 lg:mt-10 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-12">
-          <aside aria-label={t("vehicle.filterAria")} className="hidden lg:sticky lg:top-[96px] lg:block lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pl-1 lg:pr-3 xl:top-[120px] xl:max-h-[calc(100dvh-144px)]">
+          <aside aria-label={t("vehicle.filterAria")} className="hidden lg:sticky lg:top-[96px] lg:block lg:max-h-[calc(100dvh-120px)] lg:self-start lg:overflow-y-auto lg:pl-1 lg:pr-3 xl:top-[calc(var(--bar-min)+32px)] xl:max-h-[calc(100dvh-var(--bar-min)-56px)]">
             <div>
               <div className="flex min-h-11 items-center justify-between gap-3">
                 <h2 className="t-h3">{t("vehicle.filter")}</h2>

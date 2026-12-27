@@ -18,7 +18,7 @@ export default function SectionTabs({
     const onScroll = () => {
       const desktop = window.innerWidth >= 1280
       const activeTabs = desktop ? tabs : mobileTabs
-      const threshold = desktop ? 176 : 152
+      const threshold = desktop ? 208 : 160
       let found = activeTabs[0]?.id ?? ""
       for (const tab of activeTabs) {
         const element = document.getElementById(tab.id)
@@ -61,7 +61,7 @@ export default function SectionTabs({
   return (
     <nav
       aria-label={t("tour.detail.sectionTabsAria")}
-      className="sticky top-[72px] z-30 border-b border-line bg-paper max-md:-mx-5 max-md:px-5 xl:top-[88px]"
+      className="sticky top-[var(--bar-min)] z-30 border-b border-line bg-paper max-md:-mx-5 max-md:px-5"
     >
       <div className="xl:hidden">{renderTabs(mobileTabs)}</div>
       <div className="hidden xl:block">{renderTabs(tabs)}</div>

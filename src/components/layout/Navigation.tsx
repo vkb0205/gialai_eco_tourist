@@ -11,11 +11,11 @@ import { setLang, useLang, useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
 /** Top-level item in the computer menu. Home is the logo there.
-    17px is the most that keeps all seven on one line at 1280; there is room for 18px from 1344. */
+    The sizes are the most that keep all seven on one line in Vietnamese at each width. */
 const navItem =
-  "flex min-h-10 items-center whitespace-nowrap text-[17px] font-medium leading-6 text-ink hover:text-forest aria-[current=page]:text-forest min-[1344px]:text-[18px]"
+  "flex min-h-10 items-center whitespace-nowrap text-[20px] font-medium leading-7 text-ink hover:text-forest aria-[current=page]:text-forest min-[1344px]:text-[21px] min-[1440px]:text-[22px] 2xl:text-[24px]"
 /** Row in the phone menu. */
-const menuRow = "flex min-h-13 items-center border-b border-line text-lg font-medium text-ink hover:text-forest"
+const menuRow = "flex min-h-14 items-center border-b border-line text-xl font-medium text-ink hover:text-forest"
 
 export type NavLink = { label: MessageKey | ""; path: RoutePath; query?: string; section?: string }
 
@@ -107,7 +107,7 @@ function LanguageSwitch() {
       lang={code}
       aria-pressed={lang === code}
       onClick={() => setLang(code)}
-      className={`inline-flex size-11 items-center justify-center rounded-button text-[14px] ${lang === code ? "font-semibold text-ink underline decoration-forest decoration-2 underline-offset-8" : "font-medium text-subtle hover:text-forest"}`}
+      className={`inline-flex size-11 items-center justify-center rounded-button text-[14px] xl:text-[16px] ${lang === code ? "font-semibold text-ink underline decoration-forest decoration-2 underline-offset-8" : "font-medium text-subtle hover:text-forest"}`}
     >
       {code.toUpperCase()}
     </button>
@@ -125,6 +125,7 @@ export default function Navigation() {
   const lang = useLang()
   const t = useT()
   const [open, setOpen] = useState(false)
+  const [compact, setCompact] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<DropdownId | null>(null)
   const [mobileExpanded, setMobileExpanded] = useState<DropdownId | null>(null)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -166,6 +167,14 @@ export default function Navigation() {
       document.removeEventListener("pointerdown", outside)
     }
   }, [open, openDropdown])
+
+  // Full height at the top of a page, smaller while reading. The bar is fixed, so nothing below it moves.
+  useEffect(() => {
+    const onScroll = () => setCompact((was) => window.scrollY > (was ? 8 : 64))
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   const closeNavigation = () => {
     setOpen(false)
@@ -212,7 +221,7 @@ export default function Navigation() {
             onClick={() => setOpenDropdown(expanded ? null : id)}
             className="flex h-10 w-5 shrink-0 items-center justify-center rounded-button text-subtle hover:text-forest"
           >
-            <CaretDown size={14} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+            <CaretDown size={16} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
           </button>
         </div>
         {expanded && (
@@ -221,7 +230,7 @@ export default function Navigation() {
             aria-label={t(item.label)}
             className={`absolute top-full z-50 grid ${panelColumns} gap-1 rounded-panel border border-line bg-paper p-3 shadow-overlay ${id === "international" ? "w-[min(42rem,calc(100vw-2rem))]" : id === "services" ? "right-0 w-72" : "left-0 w-80"}`}
           >
-            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[17px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
+            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[18px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
           </div>
         )}
       </div>
@@ -233,8 +242,8 @@ export default function Navigation() {
     const expanded = mobileExpanded === id
     return (
       <section key={id} className="border-b border-line">
-        <div className="flex min-h-13 items-center gap-2">
-          {link(item.link, "flex min-h-13 flex-1 items-center text-lg font-medium text-ink hover:text-forest")}
+        <div className="flex min-h-14 items-center gap-2">
+          {link(item.link, "flex min-h-14 flex-1 items-center text-xl font-medium text-ink hover:text-forest")}
           <button
             type="button"
             aria-label={t("nav.showSubmenu", { label: t(item.label) })}
@@ -243,12 +252,12 @@ export default function Navigation() {
             onClick={() => setMobileExpanded(expanded ? null : id)}
             className="flex size-11 shrink-0 items-center justify-center rounded-button hover:bg-leaf"
           >
-            <CaretDown size={16} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+            <CaretDown size={18} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
           </button>
         </div>
         {expanded && (
           <div id={`${id}-mobile-panel`} className={`grid gap-1 pb-3 ${id === "international" ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
-            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[17px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
+            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[18px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
           </div>
         )}
       </section>
@@ -263,16 +272,16 @@ export default function Navigation() {
 
   return (
     <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
-      {/* The company name keeps one line: above the buttons on phones, above the menu on computers. */}
-      <div className="mx-auto grid h-[72px] w-[min(calc(100%-32px),1360px)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_42px] gap-x-2 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-rows-[72px] sm:gap-x-3 md:w-[min(calc(100%-64px),1360px)] xl:h-[88px] xl:grid-rows-[46px_42px] xl:gap-x-5">
-        <a href="#/" aria-label={t("brand.name")} onClick={goHome} className="row-span-2 self-center rounded-button sm:row-span-1 xl:row-span-2">
-          <img src={logo} alt="" width={396} height={336} className="aspect-[396/300] h-[64px] w-auto object-cover sm:h-[66px] xl:h-[84px]" />
+      {/* The company name keeps one line. Phones: above the logo and buttons. Computers: beside the logo, with the menu on its own full row. */}
+      <div className={`mx-auto grid w-[min(calc(100%-32px),1360px)] gap-x-2 transition-[height,grid-template-rows] duration-200 motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 md:w-[min(calc(100%-64px),1360px)] xl:gap-x-6 2xl:w-[min(calc(100%-64px),1456px)] ${compact ? "h-[var(--bar-min)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_42px] sm:grid-rows-[72px] xl:grid-rows-[64px_56px]" : "h-[var(--bar)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_78px] sm:grid-rows-[96px] xl:grid-rows-[120px_56px]"}`}>
+        <a href="#/" aria-label={t("brand.name")} onClick={goHome} className={`col-start-1 self-center rounded-button sm:row-span-1 sm:row-start-1 ${compact ? "row-span-2 row-start-1" : "row-start-2"}`}>
+          <img src={logo} alt="" width={396} height={336} className={`aspect-[396/300] w-auto object-cover transition-[height] duration-200 motion-reduce:transition-none ${compact ? "h-[64px] sm:h-[66px] xl:h-[58px]" : "h-[74px] sm:h-[88px] xl:h-[112px]"}`} />
         </a>
-        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className="brand-space self-end [--brand-fit:23] sm:[--brand-fit:24] text-[14px] font-semibold leading-5 tracking-[-0.02em] sm:self-center sm:text-[15px] sm:tracking-normal xl:text-[20px]">
+        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`brand-space row-start-1 self-end font-semibold leading-5 tracking-[-0.02em] [--brand-fit:23] sm:col-span-1 sm:col-start-2 sm:self-center sm:tracking-normal sm:[--brand-fit:24] xl:leading-9 ${compact ? "col-start-2 text-[14px] sm:text-[15px] xl:text-[22px]" : "col-span-2 col-start-1 text-[17px] sm:text-[19px] xl:text-[30px]"}`}>
           <BrandLine />
         </a>
 
-        <nav aria-label={t("nav.primaryAria")} className="col-span-2 col-start-2 row-start-2 hidden items-center gap-[18px] xl:flex min-[1344px]:gap-5 min-[1440px]:gap-7">
+        <nav aria-label={t("nav.primaryAria")} className="col-span-3 col-start-1 row-start-2 hidden items-center justify-between border-t border-line xl:flex">
           {desktopDropdown("domestic")}
           {desktopDropdown("international")}
           {link(navLinks[3], navItem)}
@@ -282,15 +291,15 @@ export default function Navigation() {
           {link(navLinks[7], navItem)}
         </nav>
 
-        <div className="col-start-2 row-start-2 flex items-center justify-self-end sm:col-start-3 sm:row-start-1 xl:gap-2">
+        <div className="col-start-2 row-start-2 flex items-center justify-self-end sm:col-start-3 sm:row-start-1 xl:gap-3">
           <LanguageSwitch />
-          <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} title={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="hidden size-10 items-center justify-center rounded-button bg-forest text-paper hover:bg-forest-hover xl:flex"><Phone size={18} aria-hidden="true" /></a>
+          <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} title={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="hidden size-12 items-center justify-center rounded-button bg-forest text-paper hover:bg-forest-hover xl:flex"><Phone size={22} aria-hidden="true" /></a>
           <button ref={toggle} type="button" aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-button hover:bg-leaf xl:hidden">{open ? <X size={24} /> : <List size={24} />}</button>
         </div>
       </div>
 
       {open && (
-        <nav id="mobile-navigation" aria-label={t("nav.mobileAria")} className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-paper xl:hidden">
+        <nav id="mobile-navigation" aria-label={t("nav.mobileAria")} className="max-h-[calc(100dvh-var(--bar))] overflow-y-auto border-t border-line bg-paper xl:hidden">
           <div className="page-container pb-8 pt-2">
             {link(navLinks[0], menuRow)}
             {mobileSection("domestic")}
