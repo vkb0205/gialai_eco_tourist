@@ -1,8 +1,8 @@
 {
-  "round": 2,
+  "round": 3,
   "date": "27/12/2026",
-  "commit": "a505a99bd2a6a9169fdbf6592fc246be77e6b718",
-  "siteSha256": "8a267d1506b53542f48c9c818d872d780c505dd2c4e3966acda881c0bb705b01",
+  "commit": "a6fae3f2d420353a33aff4667cedab3cc8ae1b01",
+  "siteSha256": "d94b069323cf0dab64f4e88c239aef21d624c50d0abe66f06352e32093c10324",
   "changes": [
     {
       "n": 1,
@@ -172,6 +172,18 @@
       ],
       "corner": "bottom",
       "note": "Đã đổi ở menu, cuối trang và bộ lọc tour. Tiếng Anh là Educational tours."
+    },
+    {
+      "n": 13,
+      "r": 3,
+      "title": "Chữ menu to hơn, vẫn trên một dòng",
+      "page": "*",
+      "at": [
+        "header nav a[href*=\"cruise\"]",
+        "header button[aria-expanded]"
+      ],
+      "corner": "under-right",
+      "note": "Chữ to thêm hai cỡ, màn hình rộng thêm ba cỡ, cả menu vẫn nằm gọn trên một dòng. Trên điện thoại, chữ trong nút ba gạch cũng to hơn."
     }
   ],
   "notes": {
@@ -180,6 +192,5 @@
     "/tour": "Trong bản xem thử, chỉ tour “Pleiku – Kon Tum – Măng Đen (3 ngày 2 đêm)” có đủ lịch trình."
   },
   "waiting": [],
-  "handled": [],
-  "live": true
+  "handled": []
 }
