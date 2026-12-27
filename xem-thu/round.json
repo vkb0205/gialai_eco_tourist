@@ -1,193 +1,12 @@
 {
-  "round": 4,
+  "round": 5,
   "date": "27/12/2026",
-  "commit": "ca6467257827bbb543fd4573fd5f8f10646fb464",
-  "siteSha256": "f283dbc35767820a700757abf09551d1ad76db94f1e8a5256aa92c38ee53bb49",
+  "commit": "862d1eed9e8c696c5eef2077e5f7b3bcb5ff837d",
+  "siteSha256": "e0cdc8c1439374fc0b1050611c4bb47401cead6cdd9f85652f6263467008fb42",
   "changes": [
     {
-      "n": 1,
-      "r": 1,
-      "title": "Logo to hơn, có lại dòng chữ đỏ",
-      "page": "*",
-      "at": [
-        "header a[aria-label] img"
-      ],
-      "note": "Logo ở đầu trang và cuối trang đều đã phóng to, có dòng chữ đỏ bên dưới."
-    },
-    {
-      "n": 2,
-      "r": 1,
-      "title": "Tên công ty nằm trên một dòng",
-      "page": "*",
-      "at": [
-        "header a[aria-hidden] .brand-line",
-        "header a[aria-hidden]"
-      ],
-      "corner": "right",
-      "note": "Tên mới viết hoa, gọn trên một dòng ở đầu trang, cả máy tính lẫn điện thoại. Bấm EN để xem tên tiếng Anh."
-    },
-    {
-      "n": 3,
-      "r": 1,
-      "title": "Liên hệ mới: Hoàng Anh và Phương Nga",
-      "page": "*",
-      "at": [
-        "footer a[href=\"tel:0976144977\"]"
-      ],
-      "note": "Tên và số điện thoại của hai người nằm ở cuối mọi trang. Bấm vào số là gọi được."
-    },
-    {
-      "n": 4,
-      "r": 1,
-      "title": "Chữ trên menu to hơn",
-      "page": "*",
-      "at": [
-        "header nav",
-        "header button[aria-expanded]"
-      ],
-      "corner": "bottom",
-      "note": "Trên máy tính, menu có hàng riêng dưới tên công ty, bấm logo để về trang chủ. Trên điện thoại, menu nằm trong nút ba gạch."
-    },
-    {
-      "n": 5,
-      "r": 1,
-      "title": "Đã bỏ email",
-      "page": "*",
-      "at": [
-        "footer address"
-      ],
-      "note": "Phần liên hệ chỉ còn điện thoại, Zalo và địa chỉ."
-    },
-    {
-      "n": 6,
-      "r": 1,
-      "title": "Nút Zalo mở số của Hoàng Anh",
-      "page": "/",
-      "at": [
-        "#home a[href*=\"zalo.me\"]"
-      ],
-      "corner": "right",
-      "note": "Mọi nút Zalo trên website đều mở số 0976 144 977."
-    },
-    {
-      "n": 7,
-      "r": 1,
-      "title": "Phần liên hệ ở trang chủ chỉ còn hai nút",
-      "page": "/",
-      "at": [
-        "#contact .btn-primary"
-      ],
-      "note": "Chỉ còn Nhắn Zalo và Gửi yêu cầu tư vấn."
-    },
-    {
-      "n": 8,
-      "r": 1,
-      "title": "Giao diện mới, gọn và thoáng hơn",
-      "note": "Ảnh lớn hơn, ít màu hơn, nhiều khoảng trắng hơn. Màu xanh lấy từ logo. Xem ở từng trang:",
-      "spots": [
-        {
-          "name": "Trang chủ",
-          "page": "/",
-          "at": [
-            "#home h1"
-          ],
-          "note": "Ảnh lớn ngay đầu trang, ít màu hơn, nhiều khoảng trắng hơn. Màu xanh lấy từ logo."
-        },
-        {
-          "name": "Tìm tour",
-          "page": "/explore",
-          "at": [
-            "main h1"
-          ],
-          "note": "Ảnh, tên tour và giá hiện rõ ngay khi mở trang. Bộ lọc gọn hơn."
-        },
-        {
-          "name": "Chi tiết tour",
-          "page": "/tour",
-          "go": "#/tour?slug=pleiku-kon-tum-mang-den-3n2d-ghep-doan",
-          "at": [
-            "main aside"
-          ],
-          "note": "Giá, nút Zalo và số điện thoại nằm chung một khung. Trên máy tính, khung này luôn ở bên cạnh khi kéo xuống."
-        },
-        {
-          "name": "Dịch vụ",
-          "page": "/services",
-          "at": [
-            "#yeu-cau",
-            "main h1"
-          ],
-          "note": "Chọn dịch vụ rồi điền một form duy nhất. Các ô cần điền vẫn như cũ."
-        },
-        {
-          "name": "Thuê xe",
-          "page": "/car-rental",
-          "at": [
-            "main h1"
-          ],
-          "note": "Cùng kiểu với trang tìm tour cho dễ dùng. Giá xe và một số ảnh đang là mẫu."
-        }
-      ]
-    },
-    {
-      "n": 9,
-      "r": 2,
-      "title": "Tên công ty không còn xuống dòng",
-      "page": "*",
-      "at": [
-        "footer .brand-line"
-      ],
-      "corner": "right",
-      "note": "Tên nằm gọn một dòng ở đầu trang, cuối trang và trong form, cả trên điện thoại nhỏ. Màn hình hẹp thì chữ tự thu nhỏ lại."
-    },
-    {
-      "n": 10,
-      "r": 2,
-      "title": "Ảnh đầu trang chủ sáng hơn",
-      "page": "/",
-      "at": [
-        "#home [role=\"group\"] img"
-      ],
-      "note": "Đã bỏ ảnh Biển Hồ tối màu, thay bằng ảnh sáng. Chữ nằm bên dưới nên ảnh không bị phủ tối.",
-      "corner": "in"
-    },
-    {
-      "n": 11,
-      "r": 2,
-      "title": "Ảnh đầu trang tự đổi",
-      "page": "/",
-      "at": [
-        "#home [role=\"group\"] button:last-child"
-      ],
-      "note": "Bốn ảnh tự đổi, mỗi ảnh 5 giây. Trên điện thoại vuốt để xem ảnh khác, bấm nút này để dừng."
-    },
-    {
-      "n": 12,
-      "r": 2,
-      "title": "Đổi tên thành “Tour giáo dục”",
-      "page": "*",
-      "at": [
-        "header nav a[href*=\"students\"]",
-        "footer a[href*=\"students\"]"
-      ],
-      "corner": "bottom",
-      "note": "Đã đổi ở menu, cuối trang và bộ lọc tour. Tiếng Anh là Educational tours."
-    },
-    {
-      "n": 13,
-      "r": 3,
-      "title": "Chữ menu to hơn, vẫn trên một dòng",
-      "page": "*",
-      "at": [
-        "header nav a[href*=\"cruise\"]",
-        "header button[aria-expanded]"
-      ],
-      "corner": "under-right",
-      "note": "Chữ to thêm hai cỡ, màn hình rộng thêm ba cỡ, cả menu vẫn nằm gọn trên một dòng. Trên điện thoại, chữ trong nút ba gạch cũng to hơn."
-    },
-    {
       "n": 14,
-      "r": 4,
+      "r": 5,
       "title": "Thanh menu cao gấp đôi, logo và chữ to hơn",
       "page": "*",
       "at": [
@@ -196,6 +15,38 @@
       ],
       "corner": "under-right",
       "note": "Thanh trên máy tính cao gấp đôi, logo to hơn, chữ menu to thêm nữa mà vẫn nằm trên một dòng. Khi cuộn xuống, thanh tự gọn lại để dễ xem trang."
+    },
+    {
+      "n": 15,
+      "r": 5,
+      "title": "Thêm tên tiếng Anh và số giấy phép",
+      "page": "*",
+      "at": [
+        "header .brand-details",
+        "header .brand-line"
+      ],
+      "corner": "right",
+      "note": "Dưới tên công ty có thêm GIALAI ECOTOURIST CO., LTD và số giấy phép KDLHQT, mỗi dòng nằm gọn một hàng. Tên tiếng Việt viết là GIA LAI, có dấu cách. Cuối trang cũng vậy."
+    },
+    {
+      "n": 16,
+      "r": 5,
+      "title": "Thêm Zalo của Phương Nga",
+      "page": "*",
+      "at": [
+        "footer a[href=\"https://zalo.me/0913157462\"]"
+      ],
+      "note": "Phần Liên hệ cuối trang có Zalo của cả Hoàng Anh và Phương Nga. Các nút Zalo lớn vẫn mở số của Hoàng Anh."
+    },
+    {
+      "n": 17,
+      "r": 5,
+      "title": "Thêm email ở phần Liên hệ",
+      "page": "*",
+      "at": [
+        "footer a[href^=\"mailto:\"]"
+      ],
+      "note": "Bấm vào là mở thư gửi info@gialaiecotourist.com, có sẵn C/c cho hoanganhpktour@gmail.com."
     }
   ],
   "notes": {
