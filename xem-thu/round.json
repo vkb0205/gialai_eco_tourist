@@ -2,7 +2,7 @@
   "round": 2,
   "date": "27/12/2026",
   "commit": "a505a99bd2a6a9169fdbf6592fc246be77e6b718",
-  "siteSha256": "b26fa9e571a10bf7e96e5467f9e12af34ea05103c47a5b75339c9ea3ccce9773",
+  "siteSha256": "d65d253183256c3a21824aaf0a600d256b36e7d2d0f13eab33c5325e5518cf66",
   "changes": [
     {
       "n": 1,
@@ -149,7 +149,7 @@
         "#home [role=\"group\"] img"
       ],
       "note": "Đã bỏ ảnh Biển Hồ tối màu, thay bằng ảnh sáng. Chữ nằm bên dưới nên ảnh không bị phủ tối.",
-      "corner": "bottom"
+      "corner": "in"
     },
     {
       "n": 11,
