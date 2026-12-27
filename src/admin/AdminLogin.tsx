@@ -28,7 +28,7 @@ export default function AdminLogin({ signIn }: AdminLoginProps) {
     <main className="flex min-h-screen items-center justify-center bg-[#f5fbf6] px-5 py-12 text-[#183024]">
       <section className="w-full max-w-[440px] rounded-[2px] border border-[#d3e5d7] bg-white p-8 shadow-[0_12px_40px_rgb(24_48_36_/_8%)] sm:p-10">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1f7a3a]">
-          CÔNG TY TNHH TM DU LỊCH SINH THÁI GIALAI
+          CÔNG TY TNHH TM DU LỊCH SINH THÁI GIA LAI
         </p>
         <h1 className="font-display text-2xl">Đăng nhập quản trị</h1>
         <p className="mt-3 text-sm leading-6 text-[#5b675f]">

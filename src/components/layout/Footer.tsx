@@ -3,8 +3,8 @@ import { followNavLink, hrefFor } from "./Navigation"
 import type { NavLink } from "./Navigation"
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
-import { contacts, primaryContact, zaloUrl } from "@/data/contacts"
-import BrandLine from "@/components/ui/BrandLine"
+import { contacts, email, emailUrl } from "@/data/contacts"
+import BrandLine, { BrandDetails } from "@/components/ui/BrandLine"
 import { useT } from "@/i18n"
 
 const explore: NavLink[] = [
@@ -29,13 +29,14 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-paper pb-28 pt-14 md:pb-10 lg:pt-20">
       <div className="page-container">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr] lg:gap-8">
-          <div className="brand-space">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1fr_1fr_1.5fr] xl:grid-cols-[1.8fr_1fr_1fr_1.5fr] xl:gap-8">
+          <div className="brand-space sm:col-span-2 md:col-span-3 xl:col-span-1">
             <a href="#/" className="block text-base font-semibold leading-6 text-ink">
               <img src={logo} alt="" width={396} height={336} className="h-[112px] w-auto" />
               <span className="mt-4 block"><BrandLine /></span>
+              <BrandDetails secondClass="mt-0.5 text-[15px] leading-6" licenseClass="text-[14px] leading-[22px]" />
             </a>
-            <p className="m-0 mt-2 max-w-sm text-[15px] leading-6 text-body">{t("footer.description")}</p>
+            <p className="m-0 mt-3 max-w-sm text-[15px] leading-6 text-body">{t("footer.description")}</p>
           </div>
 
           <div>
@@ -64,11 +65,6 @@ export default function Footer() {
                 {link.label && t(link.label)}
               </a>
             ))}
-            <p className="t-small mt-3">
-              {t("footer.license")}
-              <br />
-              64-004/2015/TCDL-GPLHQT
-            </p>
           </div>
 
           <div>
@@ -78,7 +74,14 @@ export default function Footer() {
                 {contact.name}: {contact.phone}
               </a>
             ))}
-            <a href={zaloUrl} className={item}>Zalo: {primaryContact.name}</a>
+            {contacts.map((contact) => (
+              <a key={contact.zalo} href={contact.zalo} className={item}>Zalo: {contact.name}</a>
+            ))}
+            <a href={emailUrl} className="block w-fit whitespace-nowrap py-1.5 text-[15px] leading-6 text-body hover:text-forest">
+              Email: {email.to}
+              <br />
+              {t("footer.cc")}: {email.cc}
+            </a>
             <address className="mt-1.5 text-[15px] not-italic leading-6 text-body">{t("footer.address")}</address>
           </div>
         </div>

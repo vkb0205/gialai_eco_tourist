@@ -1,4 +1,4 @@
-import BrandLine from "@/components/ui/BrandLine"
+import BrandLine, { BrandDetails } from "@/components/ui/BrandLine"
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { CaretDown, List, Phone, X } from "@phosphor-icons/react"
 import logo from "@/imports/logo.png"
@@ -273,12 +273,18 @@ export default function Navigation() {
   return (
     <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
       {/* The company name keeps one line. Phones: above the logo and buttons. Computers: beside the logo, with the menu on its own full row. */}
-      <div className={`mx-auto grid w-[min(calc(100%-32px),1360px)] gap-x-2 transition-[height,grid-template-rows] duration-200 motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 md:w-[min(calc(100%-64px),1360px)] xl:gap-x-6 2xl:w-[min(calc(100%-64px),1456px)] ${compact ? "h-[var(--bar-min)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_42px] sm:grid-rows-[72px] xl:grid-rows-[64px_56px]" : "h-[var(--bar)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_78px] sm:grid-rows-[96px] xl:grid-rows-[120px_56px]"}`}>
+      <div className={`mx-auto grid w-[min(calc(100%-32px),1360px)] gap-x-2 transition-[height,grid-template-rows] duration-200 motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 md:w-[min(calc(100%-64px),1360px)] xl:gap-x-6 2xl:w-[min(calc(100%-64px),1456px)] ${compact ? "h-[var(--bar-min)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_42px] sm:grid-rows-[72px] xl:grid-rows-[64px_56px]" : "h-[var(--bar)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[66px_78px] sm:grid-rows-[96px] xl:grid-rows-[120px_56px]"}`}>
         <a href="#/" aria-label={t("brand.name")} onClick={goHome} className={`col-start-1 self-center rounded-button sm:row-span-1 sm:row-start-1 ${compact ? "row-span-2 row-start-1" : "row-start-2"}`}>
           <img src={logo} alt="" width={396} height={336} className={`aspect-[396/300] w-auto object-cover transition-[height] duration-200 motion-reduce:transition-none ${compact ? "h-[64px] sm:h-[66px] xl:h-[58px]" : "h-[74px] sm:h-[88px] xl:h-[112px]"}`} />
         </a>
-        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`brand-space row-start-1 self-end font-semibold leading-5 tracking-[-0.02em] [--brand-fit:23] sm:col-span-1 sm:col-start-2 sm:self-center sm:tracking-normal sm:[--brand-fit:24] xl:leading-9 ${compact ? "col-start-2 text-[14px] sm:text-[15px] xl:text-[22px]" : "col-span-2 col-start-1 text-[17px] sm:text-[19px] xl:text-[30px]"}`}>
-          <BrandLine />
+        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`brand-space row-start-1 font-semibold leading-5 tracking-[-0.02em] [--brand-fit:23.5] sm:col-span-1 sm:col-start-2 sm:self-center sm:tracking-normal sm:[--brand-fit:24.5] ${compact ? "col-start-2 self-end text-[14px] sm:text-[15px] xl:text-[20px] xl:leading-6" : "col-span-2 col-start-1 self-end text-[17px] sm:text-[19px] sm:leading-6 xl:text-[30px] xl:leading-9"}`}>
+          <span className="block"><BrandLine /></span>
+          <span className={`brand-details w-fit ${compact ? "hidden sm:block" : "block"}`}>
+            <BrandDetails
+              secondClass={compact ? "text-[13px] leading-4 xl:text-[15px] xl:leading-[18px]" : "text-[14px] leading-[18px] sm:text-[15px] sm:leading-5 xl:text-[20px] xl:leading-7"}
+              licenseClass={compact ? "text-[12px] leading-4 xl:text-[13px]" : "text-[13px] leading-[18px] tracking-normal xl:text-[16px] xl:leading-6"}
+            />
+          </span>
         </a>
 
         <nav aria-label={t("nav.primaryAria")} className="col-span-3 col-start-1 row-start-2 hidden items-center justify-between border-t border-line xl:flex">

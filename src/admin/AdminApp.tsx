@@ -182,7 +182,7 @@ export default function AdminApp() {
             navigate("tours")
           }}
         >
-          CÔNG TY TNHH TM DU LỊCH SINH THÁI GIALAI
+          CÔNG TY TNHH TM DU LỊCH SINH THÁI GIA LAI
         </a>
         <div className="flex items-center gap-4 text-sm">
           <span className="hidden text-[#5b675f] sm:inline">{user?.email}</span>

@@ -1,3 +1,4 @@
+import { licenseNumber } from "@/data/contacts"
 import { useT } from "@/i18n"
 
 /**
@@ -14,4 +15,22 @@ export default function BrandLine({ text }: { text?: string }) {
       {part}
     </span>
   ))
+}
+
+/** The lines under the company name: the English name (Vietnamese pages only) and the tour license. One line each. */
+export function BrandDetails({ secondClass, licenseClass }: { secondClass: string; licenseClass: string }) {
+  const t = useT()
+  const second = t("brand.second")
+  return (
+    <>
+      {second && (
+        <span className={`block font-medium ${secondClass}`}>
+          <span className="brand-second">{second}</span>
+        </span>
+      )}
+      <span className={`block font-normal text-body ${licenseClass}`}>
+        <span className="brand-license">{t("brand.license")} {licenseNumber}</span>
+      </span>
+    </>
+  )
 }

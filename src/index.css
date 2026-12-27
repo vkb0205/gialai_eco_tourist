@@ -83,7 +83,7 @@
 }
 
 /* Height of the fixed header: at the top of a page, and once scrolled. */
-:root { --bar: 108px; --bar-min: 72px; }
+:root { --bar: 144px; --bar-min: 72px; }
 @media (min-width: 640px) { :root { --bar: 96px; } }
 @media (min-width: 1280px) { :root { --bar: 176px; --bar-min: 120px; } }
 
@@ -250,6 +250,9 @@ details > summary::-webkit-details-marker {
   .brand-space { container-type: inline-size; min-width: 0; }
   .brand-line { font-size: min(1em, calc(100cqi / var(--brand-fit, 24))); white-space: nowrap; }
   .brand-line:lang(en) { font-size: min(1em, calc(100cqi / 17)); }
+  .brand-second { font-size: min(1em, calc(100cqi / 25)); white-space: nowrap; }
+  .brand-license { font-size: min(1em, calc(100cqi / 26)); white-space: nowrap; }
+  .brand-license:lang(en) { font-size: min(1em, calc(100cqi / 29)); }
 
   .photo { overflow: hidden; border-radius: var(--radius-photo); background: var(--color-mist); }
   .photo > img, .photo > .media-error-frame { width: 100%; height: 100%; object-fit: cover; }

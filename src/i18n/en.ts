@@ -26,6 +26,8 @@ const en = {
   "nav.brandTagline": "TOURS ACROSS VIETNAM",
   "nav.hotlineHours": "Call us daily, 7:30 am–9:00 pm",
   "brand.name": "GIALAI ECOTOURIST CO., LTD",
+  "brand.second": "", // the name above is already the English one
+  "brand.license": "International tour license",
   "common.callContact": "Call {name} · {phone}",
   "common.home": "Home",
   "common.exploreTours": "Explore tours",
@@ -63,7 +65,7 @@ const en = {
   "footer.otherServices": "Other services",
   "footer.story": "Our story",
   "footer.responsibleTravel": "Responsible travel",
-  "footer.license": "International tour operator license no.",
+  "footer.cc": "Cc",
   "footer.address": "82 Hùng Vương Street, Pleiku Ward, Gia Lai",
   "home.hero.location": "Biển Hồ, Pleiku",
   "home.hero.eyebrow": "JOURNEYS ACROSS VIETNAM",
