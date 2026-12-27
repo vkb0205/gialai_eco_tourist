@@ -10,11 +10,12 @@ import { primaryContact } from "@/data/contacts"
 import { setLang, useLang, useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
-/** Top-level item in the computer menu. Home is the logo there. */
+/** Top-level item in the computer menu. Home is the logo there.
+    17px is the most that keeps all seven on one line at 1280; there is room for 18px from 1344. */
 const navItem =
-  "flex min-h-10 items-center whitespace-nowrap text-[15px] font-medium leading-5 text-ink hover:text-forest aria-[current=page]:text-forest"
+  "flex min-h-10 items-center whitespace-nowrap text-[17px] font-medium leading-6 text-ink hover:text-forest aria-[current=page]:text-forest min-[1344px]:text-[18px]"
 /** Row in the phone menu. */
-const menuRow = "flex min-h-13 items-center border-b border-line text-base font-medium text-ink hover:text-forest"
+const menuRow = "flex min-h-13 items-center border-b border-line text-lg font-medium text-ink hover:text-forest"
 
 export type NavLink = { label: MessageKey | ""; path: RoutePath; query?: string; section?: string }
 
@@ -211,7 +212,7 @@ export default function Navigation() {
             onClick={() => setOpenDropdown(expanded ? null : id)}
             className="flex h-10 w-5 shrink-0 items-center justify-center rounded-button text-subtle hover:text-forest"
           >
-            <CaretDown size={12} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+            <CaretDown size={14} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
           </button>
         </div>
         {expanded && (
@@ -220,7 +221,7 @@ export default function Navigation() {
             aria-label={t(item.label)}
             className={`absolute top-full z-50 grid ${panelColumns} gap-1 rounded-panel border border-line bg-paper p-3 shadow-overlay ${id === "international" ? "w-[min(42rem,calc(100vw-2rem))]" : id === "services" ? "right-0 w-72" : "left-0 w-80"}`}
           >
-            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[15px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
+            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[17px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
           </div>
         )}
       </div>
@@ -233,7 +234,7 @@ export default function Navigation() {
     return (
       <section key={id} className="border-b border-line">
         <div className="flex min-h-13 items-center gap-2">
-          {link(item.link, "flex min-h-13 flex-1 items-center text-base font-medium text-ink hover:text-forest")}
+          {link(item.link, "flex min-h-13 flex-1 items-center text-lg font-medium text-ink hover:text-forest")}
           <button
             type="button"
             aria-label={t("nav.showSubmenu", { label: t(item.label) })}
@@ -247,7 +248,7 @@ export default function Navigation() {
         </div>
         {expanded && (
           <div id={`${id}-mobile-panel`} className={`grid gap-1 pb-3 ${id === "international" ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
-            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[15px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
+            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[17px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
           </div>
         )}
       </section>
@@ -267,11 +268,11 @@ export default function Navigation() {
         <a href="#/" aria-label={t("brand.name")} onClick={goHome} className="row-span-2 self-center rounded-button sm:row-span-1 xl:row-span-2">
           <img src={logo} alt="" width={396} height={336} className="aspect-[396/300] h-[64px] w-auto object-cover sm:h-[66px] xl:h-[84px]" />
         </a>
-        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className="brand-space self-end [--brand-fit:23] sm:[--brand-fit:24] text-[14px] font-semibold leading-5 tracking-[-0.02em] sm:self-center sm:text-[15px] sm:tracking-normal xl:translate-y-0.5 xl:text-[17px]">
+        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className="brand-space self-end [--brand-fit:23] sm:[--brand-fit:24] text-[14px] font-semibold leading-5 tracking-[-0.02em] sm:self-center sm:text-[15px] sm:tracking-normal xl:text-[20px]">
           <BrandLine />
         </a>
 
-        <nav aria-label={t("nav.primaryAria")} className="col-span-2 col-start-2 row-start-2 hidden items-center gap-5 xl:flex min-[1440px]:gap-7">
+        <nav aria-label={t("nav.primaryAria")} className="col-span-2 col-start-2 row-start-2 hidden items-center gap-[18px] xl:flex min-[1344px]:gap-5 min-[1440px]:gap-7">
           {desktopDropdown("domestic")}
           {desktopDropdown("international")}
           {link(navLinks[3], navItem)}
