@@ -208,8 +208,9 @@ html.picking,html.picking *{cursor:crosshair!important}html.picking #marks butto
         const name = e.matches(".brand-line"), side = e.matches("footer a"), clear = inHead || name || side // never on top of the letters
         const right = (c.corner === "right" || side) && r.right + (clear ? 38 : 20) < W, above = name && !inHead && !right
         const word = e.matches("header nav a"), under = c.corner === "under-right" || (c.corner === "bottom" && !side) || (c.corner === "right" && !right)
-        x = c.corner === "in" ? r.left + 8 : c.corner === "under-right" ? r.right - 24 : right ? r.right + (clear ? 6 : -12) : above ? r.right - 26 : r.left - (inHead ? 6 : 16)
-        y = c.corner === "in" ? r.bottom - 38 : above ? r.top - 32 : under ? r.bottom - (word ? -4 : inHead && c.at[0].includes("nav") ? 8 : 2) : r.top - 14
+        const mid = name && inHead && !right, logo = inHead && e.matches("img") && !c.corner
+        x = c.corner === "in" ? r.left + 8 : mid ? r.left + r.width / 2 : c.corner === "under-right" ? r.right - 24 : right ? r.right + (clear ? 6 : -12) : above ? r.right - 26 : r.left - (inHead ? 6 : 16)
+        y = c.corner === "in" ? r.bottom - 38 : above ? r.top - 32 : logo ? r.top + 2 : under ? r.bottom - (word ? -4 : inHead && c.at[0].includes("nav") ? 8 : 2) : r.top - 14
       }
       place(b, live, c.key === current, Math.max(2, Math.min(W - 30, x)), Math.max(2, y))
     })
