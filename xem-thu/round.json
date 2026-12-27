@@ -1,8 +1,8 @@
 {
-  "round": 1,
-  "date": "26/12/2026",
-  "commit": "276e0cddb1bf24904616464aa4d3e24546262257",
-  "siteSha256": "eaa6dab4ee2e302d5a6614f6d1e3a4da5b0b404ba47a9a2ed94cf5a62f0eefa9",
+  "round": 2,
+  "date": "27/12/2026",
+  "commit": "a505a99bd2a6a9169fdbf6592fc246be77e6b718",
+  "siteSha256": "b26fa9e571a10bf7e96e5467f9e12af34ea05103c47a5b75339c9ea3ccce9773",
   "changes": [
     {
       "n": 1,
@@ -20,6 +20,7 @@
       "title": "Tên công ty nằm trên một dòng",
       "page": "*",
       "at": [
+        "header a[aria-hidden] .brand-line",
         "header a[aria-hidden]"
       ],
       "corner": "right",
@@ -127,6 +128,49 @@
           "note": "Cùng kiểu với trang tìm tour cho dễ dùng. Giá xe và một số ảnh đang là mẫu."
         }
       ]
+    },
+    {
+      "n": 9,
+      "r": 2,
+      "title": "Tên công ty không còn xuống dòng",
+      "page": "*",
+      "at": [
+        "footer .brand-line"
+      ],
+      "corner": "right",
+      "note": "Tên nằm gọn một dòng ở đầu trang, cuối trang và trong form, cả trên điện thoại nhỏ. Màn hình hẹp thì chữ tự thu nhỏ lại."
+    },
+    {
+      "n": 10,
+      "r": 2,
+      "title": "Ảnh đầu trang chủ sáng hơn",
+      "page": "/",
+      "at": [
+        "#home [role=\"group\"] img"
+      ],
+      "note": "Đã bỏ ảnh Biển Hồ tối màu, thay bằng ảnh sáng. Chữ nằm bên dưới nên ảnh không bị phủ tối."
+    },
+    {
+      "n": 11,
+      "r": 2,
+      "title": "Ảnh đầu trang tự đổi",
+      "page": "/",
+      "at": [
+        "#home [role=\"group\"] button:last-child"
+      ],
+      "note": "Bốn ảnh tự đổi, mỗi ảnh 5 giây. Trên điện thoại vuốt để xem ảnh khác, bấm nút này để dừng."
+    },
+    {
+      "n": 12,
+      "r": 2,
+      "title": "Đổi tên thành “Tour giáo dục”",
+      "page": "*",
+      "at": [
+        "header nav a[href*=\"students\"]",
+        "footer a[href*=\"students\"]"
+      ],
+      "corner": "bottom",
+      "note": "Đã đổi ở menu, cuối trang và bộ lọc tour. Tiếng Anh là Educational tours."
     }
   ],
   "notes": {
