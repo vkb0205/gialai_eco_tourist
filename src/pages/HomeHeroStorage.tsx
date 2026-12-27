@@ -87,7 +87,7 @@ export default function HomeHero() {
     <section id="home" className="pt-[var(--bar)]">
       <HeroPhotos />
 
-      <div className="page-container pt-4 lg:pt-6">
+      <div className="page-container pt-12 lg:pt-20">
         <div className="lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-16">
           <h1 className="t-h1 lg:text-[44px] lg:leading-[54px]">{t("home.hero.heading")}</h1>
           <div>
