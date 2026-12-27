@@ -4,6 +4,7 @@ import type { NavLink } from "./Navigation"
 import { FORM_ID } from "@/components/services/ServiceForm"
 import { navigateTo } from "@/lib/useHashRoute"
 import { contacts, primaryContact, zaloUrl } from "@/data/contacts"
+import BrandLine from "@/components/ui/BrandLine"
 import { useT } from "@/i18n"
 
 const explore: NavLink[] = [
@@ -29,12 +30,12 @@ export default function Footer() {
     <footer className="border-t border-line bg-paper pb-28 pt-14 md:pb-10 lg:pt-20">
       <div className="page-container">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr] lg:gap-8">
-          <div>
-            <a href="#/" className="flex items-center gap-4 text-base font-semibold leading-6 text-ink">
-              <img src={logo} alt="" width={396} height={336} className="h-[112px] w-auto shrink-0" />
-              <span className="min-w-0 max-w-[14rem] text-balance">{t("brand.name")}</span>
+          <div className="brand-space">
+            <a href="#/" className="block text-base font-semibold leading-6 text-ink">
+              <img src={logo} alt="" width={396} height={336} className="h-[112px] w-auto" />
+              <span className="mt-4 block"><BrandLine /></span>
             </a>
-            <p className="m-0 mt-5 max-w-sm text-[15px] leading-6 text-body">{t("footer.description")}</p>
+            <p className="m-0 mt-2 max-w-sm text-[15px] leading-6 text-body">{t("footer.description")}</p>
           </div>
 
           <div>
@@ -81,8 +82,9 @@ export default function Footer() {
             <address className="mt-1.5 text-[15px] not-italic leading-6 text-body">{t("footer.address")}</address>
           </div>
         </div>
-        <p className="t-small mt-12 border-t border-line pt-6 lg:mt-16">
-          © {new Date().getFullYear()} {t("brand.name")} · Pleiku, Gia Lai
+        <p className="t-small brand-space mt-12 border-t border-line pt-6 lg:mt-16">
+          <span className="block sm:inline"><BrandLine /></span>{" "}
+          <span className="hidden sm:inline">· </span>© {new Date().getFullYear()} · Pleiku, Gia Lai
         </p>
       </div>
     </footer>

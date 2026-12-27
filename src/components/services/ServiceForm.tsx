@@ -6,6 +6,7 @@ import {
   submitServiceSubmission,
 } from "@/lib/submitServiceSubmission"
 import type { ServiceSubmissionKey } from "@/lib/submitServiceSubmission"
+import BrandLine from "@/components/ui/BrandLine"
 import { useT } from "@/i18n"
 
 export const FORM_ID = "yeu-cau"
@@ -100,8 +101,8 @@ function ConsentField() {
         type="checkbox"
         className="mt-0.5 size-5 shrink-0 accent-forest"
       />
-      <span className="md:max-w-[720px]">
-        {t("form.consent")}
+      <span className="brand-space flex-1 md:max-w-[720px]">
+        <BrandLine text={t("form.consent")} />
       </span>
     </label>
   )

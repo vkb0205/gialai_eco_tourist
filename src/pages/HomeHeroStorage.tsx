@@ -1,14 +1,11 @@
 import { useState } from "react"
 import type { FormEvent } from "react"
 import { CaretDown, MagnifyingGlass } from "@phosphor-icons/react"
-import MediaImage from "@/lib/MediaImage"
+import HeroPhotos from "@/components/home/HeroPhotos"
 import { zaloUrl } from "@/data/contacts"
-import { mediaUrl } from "@/data/siteMedia"
 import { navigateTo } from "@/lib/useHashRoute"
 import { useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
-
-const heroImage = mediaUrl("home/hero.webp") ?? ""
 
 const regionOptions: { value: string; label: MessageKey }[] = [
   { value: "tay-nguyen", label: "home.region.tayNguyen" },
@@ -88,27 +85,14 @@ export default function HomeHero() {
 
   return (
     <section id="home" className="pt-[72px] xl:pt-[88px]">
-      {/* Phones: photo, then copy on white. From lg up the copy sits on the
-          dark water at the left of the photo, over a scrim that keeps it
-          readable. */}
-      <div className="relative lg:flex lg:min-h-[min(600px,calc(100dvh-220px))] lg:items-end">
-        <MediaImage
-          src={heroImage}
-          slug="home-hero"
-          alt={t("home.hero.altBienHo")}
-          width={1600}
-          height={900}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-          className="aspect-[5/4] w-full object-cover object-[46%_50%] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-[50%_62%]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-ink/75 via-ink/35 via-45% to-transparent to-70% lg:block" />
-        <div className="page-container relative pt-6 lg:pb-14 lg:pt-14">
-          <div className="max-w-[36rem]">
-            <h1 className="t-h1 lg:text-paper">{t("home.hero.heading")}</h1>
-            <p className="t-body mt-3 lg:mt-5 lg:text-paper">{t("home.hero.description")}</p>
-            <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
+      <HeroPhotos />
+
+      <div className="page-container pt-4 lg:pt-6">
+        <div className="lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-16">
+          <h1 className="t-h1 lg:text-[44px] lg:leading-[54px]">{t("home.hero.heading")}</h1>
+          <div>
+            <p className="t-body mt-3 lg:mt-2">{t("home.hero.description")}</p>
+            <div className="mt-6 flex flex-wrap gap-3 lg:mt-5">
               <a
                 href="#/explore"
                 onClick={(event) => {
@@ -136,7 +120,7 @@ export default function HomeHero() {
         <form
           onSubmit={submit}
           aria-label={t("home.hero.searchAria")}
-          className="mt-10 flex flex-col gap-4 border-line lg:mt-0 lg:flex-row lg:items-center lg:gap-6 lg:border-b lg:py-6"
+          className="mt-10 flex flex-col gap-4 border-line lg:mt-8 lg:flex-row lg:items-center lg:gap-6 lg:border-y lg:py-6"
         >
           <SearchSelect
             label={t("home.hero.destination")}
