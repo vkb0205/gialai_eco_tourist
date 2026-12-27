@@ -2,7 +2,7 @@
 // their own device until they send them. Nothing here can read what others wrote.
 (async () => {
   const $ = (i) => document.getElementById(i), frame = document.querySelector("iframe"), stage = $("stage")
-  const wide = matchMedia("(min-width:900px)")
+  const wide = matchMedia("(min-width:1620px)")
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem("gopy:" + k)) ?? d } catch { return d } },
     set(k, v) { try { localStorage.setItem("gopy:" + k, JSON.stringify(v)) } catch {} },
@@ -22,7 +22,7 @@
 
   const STOPS = R.changes.flatMap((c) => (c.spots ? c.spots.map((s, i) => ({ ...c, ...s, spots: null, key: `${c.n}-${i}`, name: s.name })) : [{ ...c, key: String(c.n) }])).map((s) => ({ ...s, old: s.r < R.round }))
   let notes = store.get("notes", []), sent = store.get("sent", []), ok = store.get("ok", 0)
-  let desk = wide.matches, zoom = 1, cur = "", writing = null, path = "/", busy = false
+  let desk = innerWidth >= 900, zoom = 1, cur = "", writing = null, path = "/", busy = false
   const tell = (m) => frame.contentWindow.postMessage(m, "*")
   const handled = (batch) => (R.handled || []).includes(batch)
   const waiting = () => sent.some((b) => !handled(b.id))
@@ -227,7 +227,7 @@
 
   // ---- the frame ----
   const fit = () => {
-    const w = stage.clientWidth, h = stage.clientHeight, W = desk ? Math.max(1360, w) : Math.min(390, w), z = zoom = desk ? Math.max(w / W, 0.5) : 1
+    const w = stage.clientWidth, h = stage.clientHeight, W = desk ? Math.max(1280, w) : Math.min(390, w), z = zoom = desk ? Math.max(w / W, 0.5) : 1
     Object.assign(frame.style, { width: W + "px", height: h / z + "px", transform: `scale(${z})`, margin: desk ? "0" : "0 auto", marginRight: desk ? -(W - W * z) + "px" : "auto" })
     $("desk").setAttribute("aria-pressed", desk); $("phone").setAttribute("aria-pressed", !desk)
   }

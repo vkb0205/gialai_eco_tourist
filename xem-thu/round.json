@@ -1,52 +1,31 @@
 {
-  "round": 5,
+  "round": 6,
   "date": "27/12/2026",
-  "commit": "862d1eed9e8c696c5eef2077e5f7b3bcb5ff837d",
-  "siteSha256": "e0cdc8c1439374fc0b1050611c4bb47401cead6cdd9f85652f6263467008fb42",
+  "commit": "426c15bb9dc92efc538ced310fb565dc3fce6d2e",
+  "siteSha256": "bf4bcb4570cbcb5083eb9197bc40464475bf2c016ade6f3cfd7b68e03e20497e",
   "changes": [
     {
-      "n": 14,
-      "r": 5,
-      "title": "Thanh menu cao gấp đôi, logo và chữ to hơn",
+      "n": 18,
+      "r": 6,
+      "title": "Thanh menu to thêm lần nữa",
       "page": "*",
       "at": [
         "header nav a[href=\"#about\"]",
         "header a[aria-label] img"
       ],
       "corner": "under-right",
-      "note": "Thanh trên máy tính cao gấp đôi, logo to hơn, chữ menu to thêm nữa mà vẫn nằm trên một dòng. Khi cuộn xuống, thanh tự gọn lại để dễ xem trang."
+      "note": "Thanh cao hơn, logo, tên công ty và chữ menu đều to thêm, menu vẫn nằm trên một dòng. Màn hình càng rộng, chữ càng to. Khi cuộn xuống, thanh gọn lại."
     },
     {
-      "n": 15,
-      "r": 5,
-      "title": "Thêm tên tiếng Anh và số giấy phép",
-      "page": "*",
+      "n": 19,
+      "r": 6,
+      "title": "Mở trang là thấy ảnh lớn, ảnh lướt ngang",
+      "page": "/",
       "at": [
-        "header .brand-details",
-        "header .brand-line"
+        "#home [role=\"group\"] button:last-child"
       ],
-      "corner": "right",
-      "note": "Dưới tên công ty có thêm GIALAI ECOTOURIST CO., LTD và số giấy phép KDLHQT, mỗi dòng nằm gọn một hàng. Tên tiếng Việt viết là GIA LAI, có dấu cách. Cuối trang cũng vậy."
-    },
-    {
-      "n": 16,
-      "r": 5,
-      "title": "Thêm Zalo của Phương Nga",
-      "page": "*",
-      "at": [
-        "footer a[href=\"https://zalo.me/0913157462\"]"
-      ],
-      "note": "Phần Liên hệ cuối trang có Zalo của cả Hoàng Anh và Phương Nga. Các nút Zalo lớn vẫn mở số của Hoàng Anh."
-    },
-    {
-      "n": 17,
-      "r": 5,
-      "title": "Thêm email ở phần Liên hệ",
-      "page": "*",
-      "at": [
-        "footer a[href^=\"mailto:\"]"
-      ],
-      "note": "Bấm vào là mở thư gửi info@gialaiecotourist.com, có sẵn C/c cho hoanganhpktour@gmail.com."
+      "note": "Màn hình đầu chỉ có thanh menu và ảnh tràn hai bên. Ảnh tự lướt ngang, trên điện thoại vuốt được. Cuộn xuống mới đến phần Khám phá Việt Nam.",
+      "corner": "right"
     }
   ],
   "notes": {
