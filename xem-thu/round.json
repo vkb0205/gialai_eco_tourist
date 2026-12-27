@@ -148,7 +148,8 @@
       "at": [
         "#home [role=\"group\"] img"
       ],
-      "note": "Đã bỏ ảnh Biển Hồ tối màu, thay bằng ảnh sáng. Chữ nằm bên dưới nên ảnh không bị phủ tối."
+      "note": "Đã bỏ ảnh Biển Hồ tối màu, thay bằng ảnh sáng. Chữ nằm bên dưới nên ảnh không bị phủ tối.",
+      "corner": "bottom"
     },
     {
       "n": 11,
