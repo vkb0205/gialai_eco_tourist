@@ -1,8 +1,8 @@
 {
-  "round": 3,
+  "round": 4,
   "date": "27/12/2026",
-  "commit": "a6fae3f2d420353a33aff4667cedab3cc8ae1b01",
-  "siteSha256": "d94b069323cf0dab64f4e88c239aef21d624c50d0abe66f06352e32093c10324",
+  "commit": "ca6467257827bbb543fd4573fd5f8f10646fb464",
+  "siteSha256": "10bac6c377a0d79e406f03e28fc31444aa9d50f374e32b14c4de7c65b7c06548",
   "changes": [
     {
       "n": 1,
@@ -184,6 +184,18 @@
       ],
       "corner": "under-right",
       "note": "Chữ to thêm hai cỡ, màn hình rộng thêm ba cỡ, cả menu vẫn nằm gọn trên một dòng. Trên điện thoại, chữ trong nút ba gạch cũng to hơn."
+    },
+    {
+      "n": 14,
+      "r": 4,
+      "title": "Thanh menu cao gấp đôi, logo và chữ to hơn",
+      "page": "*",
+      "at": [
+        "header nav a[href=\"#about\"]",
+        "header a[aria-label] img"
+      ],
+      "corner": "under-right",
+      "note": "Thanh trên máy tính cao gấp đôi, logo to hơn, chữ menu to thêm nữa mà vẫn nằm trên một dòng. Khi cuộn xuống, thanh tự gọn lại để dễ xem trang."
     }
   ],
   "notes": {
