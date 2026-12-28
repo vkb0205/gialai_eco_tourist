@@ -11,11 +11,11 @@ import { setLang, useLang, useT } from "@/i18n"
 import type { MessageKey } from "@/i18n"
 
 /** Top-level item in the computer menu. Home is the logo there.
-    The sizes are the most that keep all seven on one line in Vietnamese at each width. */
+    The size is set by .menu-row in index.css, so all seven stay on one line. */
 const navItem =
   "flex min-h-10 items-center whitespace-nowrap font-medium leading-[1.4] text-ink hover:text-forest aria-[current=page]:text-forest"
 /** Row in the phone menu. */
-const menuRow = "flex min-h-14 items-center border-b border-line text-[22px] font-medium text-ink hover:text-forest"
+const menuRow = "flex min-h-14 items-center border-b border-line text-[20px] font-medium text-ink hover:text-forest"
 
 export type NavLink = { label: MessageKey | ""; path: RoutePath; query?: string; section?: string }
 
@@ -107,7 +107,7 @@ function LanguageSwitch() {
       lang={code}
       aria-pressed={lang === code}
       onClick={() => setLang(code)}
-      className={`inline-flex size-11 items-center justify-center rounded-button text-[16px] xl:text-[20px] ${lang === code ? "font-semibold text-ink underline decoration-forest decoration-2 underline-offset-8" : "font-medium text-subtle hover:text-forest"}`}
+      className={`inline-flex size-11 items-center justify-center rounded-button text-[16px] ${lang === code ? "font-semibold text-ink underline decoration-forest decoration-2 underline-offset-8" : "font-medium text-subtle hover:text-forest"}`}
     >
       {code.toUpperCase()}
     </button>
@@ -230,7 +230,7 @@ export default function Navigation() {
             aria-label={t(item.label)}
             className={`absolute top-full z-50 grid ${panelColumns} gap-1 rounded-panel border border-line bg-paper p-3 shadow-overlay ${id === "international" ? "w-[min(42rem,calc(100vw-2rem))]" : id === "services" ? "right-0 w-72" : "left-0 w-80"}`}
           >
-            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[18px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
+            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[16px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
           </div>
         )}
       </div>
@@ -243,7 +243,7 @@ export default function Navigation() {
     return (
       <section key={id} className="border-b border-line">
         <div className="flex min-h-14 items-center gap-2">
-          {link(item.link, "flex min-h-14 flex-1 items-center text-[22px] font-medium text-ink hover:text-forest")}
+          {link(item.link, "flex min-h-14 flex-1 items-center text-[20px] font-medium text-ink hover:text-forest")}
           <button
             type="button"
             aria-label={t("nav.showSubmenu", { label: t(item.label) })}
@@ -257,7 +257,7 @@ export default function Navigation() {
         </div>
         {expanded && (
           <div id={`${id}-mobile-panel`} className={`grid gap-1 pb-3 ${id === "international" ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`}>
-            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[18px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
+            {item.children.map((child) => link(child, "flex min-h-11 items-center rounded-field px-3 text-[16px] text-body hover:bg-leaf hover:text-forest", `${child.path}-${child.query ?? child.label}`))}
           </div>
         )}
       </section>
@@ -273,16 +273,16 @@ export default function Navigation() {
   return (
     <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
       {/* The company name keeps one line. Phones: above the logo and buttons. Computers: beside the logo, with the menu on its own full row. */}
-      <div className={`mx-auto grid w-[calc(100%-32px)] gap-x-2 transition-[height,grid-template-rows] duration-200 motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 md:w-[calc(100%-64px)] xl:w-[min(calc(100%-48px),1880px)] xl:gap-x-6 ${compact ? "h-[var(--bar-min)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_42px] sm:grid-rows-[72px] xl:grid-rows-[72px_64px]" : "h-[var(--bar)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[68px_100px] sm:grid-rows-[96px] lg:grid-rows-[128px] xl:grid-rows-[calc(var(--bar)*0.68)_calc(var(--bar)*0.32)]"}`}>
+      <div className={`mx-auto grid w-[calc(100%-32px)] gap-x-2 transition-[height,grid-template-rows] duration-200 motion-reduce:transition-none sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 md:w-[calc(100%-64px)] lg:w-[min(calc(100%-80px),1200px)] xl:gap-x-5 ${compact ? "h-[var(--bar-min)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[30px_42px] sm:grid-rows-[72px] xl:grid-rows-[60px_48px]" : "h-[var(--bar)] grid-cols-[auto_minmax(0,1fr)] grid-rows-[66px_78px] sm:grid-rows-[88px] lg:grid-rows-[96px] xl:grid-rows-[92px_52px]"}`}>
         <a href="#/" aria-label={t("brand.name")} onClick={goHome} className={`col-start-1 self-center rounded-button sm:row-span-1 sm:row-start-1 ${compact ? "row-span-2 row-start-1" : "row-start-2"}`}>
-          <img src={logo} alt="" width={396} height={336} className={`aspect-[396/300] w-auto object-cover transition-[height] duration-200 motion-reduce:transition-none ${compact ? "h-[64px] sm:h-[66px]" : "h-[96px] sm:h-[88px] lg:h-[118px] xl:h-[calc(var(--bar)*0.64)]"}`} />
+          <img src={logo} alt="" width={396} height={336} className={`aspect-[396/300] w-auto object-cover transition-[height] duration-200 motion-reduce:transition-none ${compact ? "h-[64px] xl:h-[54px]" : "h-[74px] sm:h-[78px] lg:h-[84px]"}`} />
         </a>
-        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`brand-space row-start-1 font-semibold leading-5 tracking-[-0.02em] [--brand-fit:23.5] sm:col-span-1 sm:col-start-2 sm:self-center sm:tracking-normal sm:[--brand-fit:24.5] ${compact ? "col-start-2 self-end text-[14px] sm:text-[15px] xl:text-[22px] xl:leading-[26px]" : "col-span-2 col-start-1 self-end text-[17px] sm:text-[19px] sm:leading-6 lg:text-[24px] lg:leading-[30px] xl:text-[calc(var(--bar)*0.165)] xl:leading-[1.2]"}`}>
+        <a href="#/" aria-hidden="true" tabIndex={-1} onClick={goHome} className={`brand-space row-start-1 font-semibold leading-5 tracking-[-0.02em] [--brand-fit:23.5] sm:col-span-1 sm:col-start-2 sm:self-center sm:tracking-normal sm:[--brand-fit:24.5] ${compact ? "col-start-2 self-end text-[14px] sm:text-[15px] xl:text-[17px]" : "col-span-2 col-start-1 self-end text-[17px] sm:text-[19px] sm:leading-6 lg:text-[24px] lg:leading-[30px]"}`}>
           <span className="block"><BrandLine /></span>
           <span className={`brand-details w-fit ${compact ? "hidden sm:block" : "block"}`}>
             <BrandDetails
-              secondClass={compact ? "text-[13px] leading-4 xl:text-[16px] xl:leading-5" : "text-[14px] leading-[18px] sm:text-[15px] sm:leading-5 lg:text-[18px] lg:leading-6 xl:text-[calc(var(--bar)*0.105)] xl:leading-[1.35]"}
-              licenseClass={compact ? "text-[12px] leading-4 xl:text-[14px] xl:leading-[18px]" : "text-[13px] leading-[18px] tracking-normal lg:text-[15px] lg:leading-5 xl:text-[calc(var(--bar)*0.08)] xl:leading-[1.4]"}
+              secondClass={compact ? "text-[13px] leading-4" : "text-[14px] leading-[18px] sm:text-[15px] sm:leading-5 lg:text-[16px] lg:leading-[22px]"}
+              licenseClass={compact ? "text-[12px] leading-4" : "text-[13px] leading-[18px] tracking-normal lg:text-[14px] lg:leading-5"}
             />
           </span>
         </a>
@@ -299,7 +299,7 @@ export default function Navigation() {
 
         <div className="col-start-2 row-start-2 flex items-center justify-self-end sm:col-start-3 sm:row-start-1 xl:gap-3">
           <LanguageSwitch />
-          <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} title={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="hidden size-14 items-center justify-center rounded-button bg-forest text-paper hover:bg-forest-hover xl:flex"><Phone size={26} aria-hidden="true" /></a>
+          <a href={primaryContact.tel} aria-label={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} title={t("common.callContact", { name: primaryContact.name, phone: primaryContact.phone })} className="hidden size-11 items-center justify-center rounded-button bg-forest text-paper hover:bg-forest-hover xl:flex"><Phone size={20} aria-hidden="true" /></a>
           <button ref={toggle} type="button" aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className="-mr-2 flex size-12 shrink-0 items-center justify-center rounded-button hover:bg-leaf xl:hidden">{open ? <X size={30} /> : <List size={30} />}</button>
         </div>
       </div>
