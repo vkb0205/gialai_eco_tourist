@@ -1,31 +1,20 @@
 {
-  "round": 6,
-  "date": "27/12/2026",
-  "commit": "426c15bb9dc92efc538ced310fb565dc3fce6d2e",
-  "siteSha256": "bf4bcb4570cbcb5083eb9197bc40464475bf2c016ade6f3cfd7b68e03e20497e",
+  "round": 7,
+  "date": "28/12/2026",
+  "commit": "0d26c923e9451345c6a232abcd83d6f006e988c7",
+  "siteSha256": "927662d8c04e95af1aeffb71cfaa21a25393c5ccd19579e5cb4e97fd52ed7e77",
   "changes": [
     {
-      "n": 18,
-      "r": 6,
-      "title": "Thanh menu to thêm lần nữa",
+      "n": 20,
+      "r": 7,
+      "title": "Thanh menu gọn lại",
       "page": "*",
       "at": [
         "header nav a[href=\"#about\"]",
         "header a[aria-label] img"
       ],
       "corner": "under-right",
-      "note": "Thanh cao hơn, logo, tên công ty và chữ menu đều to thêm, menu vẫn nằm trên một dòng. Màn hình càng rộng, chữ càng to. Khi cuộn xuống, thanh gọn lại."
-    },
-    {
-      "n": 19,
-      "r": 6,
-      "title": "Mở trang là thấy ảnh lớn, ảnh lướt ngang",
-      "page": "/",
-      "at": [
-        "#home [role=\"group\"] button:last-child"
-      ],
-      "note": "Màn hình đầu chỉ có thanh menu và ảnh tràn hai bên. Ảnh tự lướt ngang, trên điện thoại vuốt được. Cuộn xuống mới đến phần Khám phá Việt Nam.",
-      "corner": "right"
+      "note": "Thanh menu thấp hơn, logo, tên công ty và chữ menu nhỏ lại cho cân với trang. Menu vẫn nằm trên một dòng, ảnh đầu trang được nhiều chỗ hơn."
     }
   ],
   "notes": {
