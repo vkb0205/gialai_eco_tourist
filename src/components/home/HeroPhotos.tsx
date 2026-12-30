@@ -65,7 +65,7 @@ function BannerSlide({ photo, banner }: { photo: Photo; banner: NonNullable<Phot
   const portrait = useSyncExternalStore(watchPortrait, () => window.matchMedia(portraitQuery).matches)
   return (
     <div className="absolute inset-0 bg-[#005c01]">
-      <div className="absolute inset-x-0 top-0 bottom-[140px] flex justify-center overflow-hidden [container-type:size] md:bottom-20">
+      <div className="absolute inset-x-0 top-0 bottom-[148px] flex justify-center overflow-hidden [container-type:size] md:bottom-20">
         <img src={photo.src} alt="" aria-hidden="true" decoding="async" className="absolute inset-0 size-full scale-110 object-fill blur-2xl" />
         {portrait ? (
           <div style={phoneBannerWidth} className="relative flex h-full w-[var(--banner)] flex-col bg-[#005c01]">
