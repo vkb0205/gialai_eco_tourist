@@ -75,6 +75,8 @@ const vi = {
   "home.hero.zaloCta": "Nhắn Zalo tư vấn",
   "home.hero.photosAria": "Ảnh các điểm đến",
   "home.hero.photo.church": "Nhà thờ gỗ Kon Tum",
+  "home.hero.photo.tayNguyen": "Tây Nguyên Đại Ngàn",
+  "home.hero.photo.tayNguyenAlt": "Tây Nguyên Đại Ngàn: Pleiku, Kon Tum, Măng Đen. Tour 1 ngày, 2 ngày 1 đêm, 3 ngày 2 đêm. Liên hệ 0976144977 Ms. Hoàng Anh, 0913157462 Ms. Phương Nga",
   "home.hero.photo.konPring": "Làng Kon Pring, Măng Đen",
   "home.hero.photo.coffee": "Cà phê Buôn Ma Thuột",
   "home.hero.photo.buonDon": "Buôn Đôn, Đắk Lắk",

@@ -75,6 +75,8 @@ const en = {
   "home.hero.zaloCta": "Chat with us on Zalo",
   "home.hero.photosAria": "Photos of our destinations",
   "home.hero.photo.church": "Kon Tum Wooden Church",
+  "home.hero.photo.tayNguyen": "Central Highlands",
+  "home.hero.photo.tayNguyenAlt": "Central Highlands tours: Pleiku, Kon Tum, Măng Đen. 1 day, 2 days 1 night, 3 days 2 nights. Contact 0976144977 Ms. Hoàng Anh, 0913157462 Ms. Phương Nga",
   "home.hero.photo.konPring": "Kon Pring village, Măng Đen",
   "home.hero.photo.coffee": "Coffee in Buôn Ma Thuột",
   "home.hero.photo.buonDon": "Buôn Đôn, Đắk Lắk",

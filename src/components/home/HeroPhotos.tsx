@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react"
-import type { TouchEvent } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import type { CSSProperties, TouchEvent } from "react"
 import { Pause, Play } from "@phosphor-icons/react"
 import MediaImage from "@/lib/MediaImage"
 import { mediaUrl } from "@/data/siteMedia"
@@ -17,10 +17,23 @@ type Photo = {
   /** Keeps the subject in view when the banner is very wide. */
   position: string
   credit?: { label: string; href: string }
+  /** A designed banner with words on it: shown whole, never cropped, with nothing laid over it. */
+  banner?: { alt: MessageKey; phoneTop: string; phoneBottom: string }
 }
 
 const photos: Photo[] = [
   { src: church, slug: "home-banner-church", label: "home.hero.photo.church", position: "object-[50%_32%]", credit: imageCredits.konTumChurch },
+  {
+    src: mediaUrl("home/tay-nguyen-dai-ngan.webp") ?? "",
+    slug: "home-banner-tay-nguyen",
+    label: "home.hero.photo.tayNguyen",
+    position: "",
+    banner: {
+      alt: "home.hero.photo.tayNguyenAlt",
+      phoneTop: mediaUrl("home/tay-nguyen-dai-ngan-phone-top.webp") ?? "",
+      phoneBottom: mediaUrl("home/tay-nguyen-dai-ngan-phone-bottom.webp") ?? "",
+    },
+  },
   { src: buonDon, slug: "home-banner-buon-don", label: "home.hero.photo.buonDon", position: "object-[66%_72%] sm:object-[50%_72%]", credit: imageCredits.buonDon },
   { src: coffee, slug: "home-banner-coffee", label: "home.hero.photo.coffee", position: "object-[50%_50%]", credit: imageCredits.coffee },
   { src: mediaUrl("home/kon-pring-village.webp") ?? "", slug: "home-banner-kon-pring", label: "home.hero.photo.konPring", position: "object-[50%_55%]" },
@@ -31,6 +44,59 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
 
 /** Where a photo waits: on screen, one step to the right, or one step to the left. */
 const place = (offset: number, count: number) => (offset === 0 ? 0 : offset === count - 1 ? -100 : 100)
+
+const portraitQuery = "(orientation: portrait)"
+const watchPortrait = (notify: () => void) => {
+  const query = window.matchMedia(portraitQuery)
+  query.addEventListener("change", notify)
+  return () => query.removeEventListener("change", notify)
+}
+
+/** As wide as the space allows while the title and the green band both stay whole. */
+const phoneBannerWidth = { "--banner": "min(100cqw, calc(100cqh / 0.845))" } as CSSProperties
+
+/**
+ * A banner with words on it. Wide screens get the original picture. Upright screens get the same parts stacked:
+ * the title over the photo (only the foot of the photo may be cropped), then the green band.
+ * The strip left free at the bottom holds the caption and the slide buttons.
+ */
+function BannerSlide({ photo, banner }: { photo: Photo; banner: NonNullable<Photo["banner"]> }) {
+  const t = useT()
+  const portrait = useSyncExternalStore(watchPortrait, () => window.matchMedia(portraitQuery).matches)
+  return (
+    <div className="absolute inset-0 bg-[#005c01]">
+      <div className="absolute inset-x-0 top-0 bottom-[140px] flex justify-center overflow-hidden [container-type:size] md:bottom-20">
+        <img src={photo.src} alt="" aria-hidden="true" decoding="async" className="absolute inset-0 size-full scale-110 object-fill blur-2xl" />
+        {portrait ? (
+          <div style={phoneBannerWidth} className="relative flex h-full w-[var(--banner)] flex-col bg-[#005c01]">
+            <MediaImage
+              src={banner.phoneTop}
+              slug={`${photo.slug}-phone-top`}
+              alt={t(banner.alt)}
+              width={1080}
+              height={1294}
+              loading="eager"
+              fetchPriority="low"
+              className="max-h-[calc(var(--banner)*1.198)] min-h-0 w-full flex-1 object-cover object-top"
+            />
+            <MediaImage src={banner.phoneBottom} slug={`${photo.slug}-phone-bottom`} alt="" width={1080} height={250} loading="eager" fetchPriority="low" className="h-auto w-full shrink-0" />
+          </div>
+        ) : (
+          <MediaImage
+            src={photo.src}
+            slug={photo.slug}
+            alt={t(banner.alt)}
+            width={1774}
+            height={887}
+            loading="eager"
+            fetchPriority="low"
+            className="relative size-full object-contain"
+          />
+        )}
+      </div>
+    </div>
+  )
+}
 
 /** The first screen of the home page: photos slide sideways by themselves, and people can swipe, pick or pause. */
 export default function HeroPhotos() {
@@ -115,17 +181,21 @@ export default function HeroPhotos() {
             style={{ transform: `translateX(calc(${place(offset, photos.length)}% + ${drag ?? 0}px))` }}
             className={`absolute inset-0 ${moving || beside ? "" : "invisible"} ${moving && !dragging ? "transition-transform duration-700 ease-[cubic-bezier(0.22,0.7,0.2,1)] motion-reduce:transition-none" : ""}`}
           >
-            <MediaImage
-              src={photo.src}
-              slug={photo.slug}
-              alt={t(photo.label)}
-              width={1600}
-              height={1000}
-              loading="eager"
-              fetchPriority={index === 0 ? "high" : "low"}
-              decoding="async"
-              className={`size-full object-cover ${photo.position}`}
-            />
+            {photo.banner ? (
+              <BannerSlide photo={photo} banner={photo.banner} />
+            ) : (
+              <MediaImage
+                src={photo.src}
+                slug={photo.slug}
+                alt={t(photo.label)}
+                width={1600}
+                height={1000}
+                loading="eager"
+                fetchPriority={index === 0 ? "high" : "low"}
+                decoding="async"
+                className={`size-full object-cover ${photo.position}`}
+              />
+            )}
           </div>
         )
       })}
